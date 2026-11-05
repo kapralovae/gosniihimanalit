@@ -7,6 +7,10 @@
       <div v-if="loading" class="loading">
         Загрузка...
       </div>
+
+      <div v-else-if="error" class="empty">
+        Не удалось загрузить каталог продукции
+      </div>
       
       <!-- Пусто -->
       <div v-else-if="products.length === 0" class="empty">
@@ -62,41 +66,29 @@
   </div>
 </template>
 
+
 <script setup>
-import { ref, onMounted } from 'vue'
+useSeoMeta({
+  title: 'Продукция — приборы химического контроля | ГосНИИХиманалит',
+  description: 'Продукция АО «ГосНИИХиманалит»: приборы газового и химического контроля, газоопределители, газосигнализаторы и измерительное оборудование.'
+})
 
-const products = ref([])
-const loading = ref(true)
-
-onMounted(async () => {
-  try {
-    const data = await $fetch('/api/products')
-    products.value = data || []
-  } catch (error) {
-    console.error('Ошибка:', error)
-    products.value = []
-  } finally {
-    loading.value = false
-  }
+// Загрузка продукции с поддержкой SSR
+const {
+  data: products,
+  pending: loading,
+  error
+} = await useFetch('/api/products', {
+  default: () => []
 })
 
 function getProductLink(product) {
-  // Если есть slug — используем его, иначе ID
-  return product.slug 
-    ? `/produkciya/${product.slug}` 
+  return product.slug
+    ? `/produkciya/${product.slug}`
     : `/produkciya/${product.id}`
 }
-
-useHead({
-  title: 'Продукция - ГосНИИХиманалит',
-  meta: [
-    { 
-      name: 'description', 
-      content: 'Каталог продукции ГосНИИХиманалит' 
-    }
-  ]
-})
 </script>
+
 
 <style scoped>
 .products-page {

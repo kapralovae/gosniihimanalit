@@ -16,7 +16,6 @@
           :to="section.path"
           class="section-card"
         >
-          <span class="section-icon">{{ section.icon }}</span>
           <h2>{{ section.title }}</h2>
           <p>{{ section.description }}</p>
           <span class="section-link-text">Перейти →</span>
@@ -40,10 +39,6 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
-
-const currentSlide = ref(0)
-let timer = null
 
 const sections = [
   {
@@ -85,22 +80,6 @@ const developments = [
     image: '/images/developments/portable.jpg'
   }
 ]
-
-function nextSlide() {
-  currentSlide.value = (currentSlide.value + 1) % developments.length
-}
-
-function prevSlide() {
-  currentSlide.value = (currentSlide.value - 1 + developments.length) % developments.length
-}
-
-onMounted(() => {
-  timer = setInterval(nextSlide, 4000)
-})
-
-onBeforeUnmount(() => {
-  clearInterval(timer)
-})
 
 useHead({
   title: 'Конструкторское бюро - ГосНИИхиманалит',

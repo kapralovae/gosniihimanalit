@@ -292,6 +292,13 @@
 <script setup>
 import { ref } from 'vue'
 
+
+useSeoMeta({
+  title: 'Поверка средств измерений и метрология — ГосНИИХиманалит',
+  description: 'Поверка средств измерений, метрологические работы и услуги АО «ГосНИИХиманалит». Информация о направлениях деятельности метрологического центра.'
+})
+
+
 const selectedCertificate = ref(null)
 const selectedCertificate2 = ref(null)
 
@@ -311,15 +318,6 @@ const certificates2 = [
   }
 ]
 
-useHead({
-  title: 'Метрология и поверка - ГосНИИХиманалит',
-  meta: [
-    { 
-      name: 'description', 
-      content: 'Метрологический центр ГосНИИХиманалит: аттестация испытательного оборудования, поверка средств измерений, утверждение типа' 
-    }
-  ]
-})
 </script>
 
 <style scoped>

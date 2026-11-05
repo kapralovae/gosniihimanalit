@@ -17,8 +17,22 @@
           Присоединяйтесь к команде профессионалов АО "ГосНИИхиманалит"!
         </p>
         
+        
         <!-- Список вакансий -->
-        <div class="vacancies-grid">
+        <div v-if="vacanciesError" class="empty">
+          Не удалось загрузить вакансии
+        </div>
+
+        <div v-else-if="loading" class="loading">
+          Загрузка вакансий...
+        </div>
+
+        <div v-else-if="vacancies.length === 0" class="empty">
+          В настоящее время открытых вакансий нет
+        </div>
+
+        <div v-else class="vacancies-grid">
+
           <div 
             v-for="vacancy in vacancies" 
             :key="vacancy.id"
@@ -127,11 +141,26 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed } from 'vue'
 
-const vacancies = ref([])
-const loading = ref(true)
 const dialogVisible = ref(false)
+
+// Загружаем вакансии с поддержкой SSR
+const {
+  data: vacanciesData,
+  pending: loading,
+  error: vacanciesError
+} = await useFetch('/api/vacancies', {
+  default: () => []
+})
+
+// Показываем только активные вакансии
+const vacancies = computed(() => {
+  if (!Array.isArray(vacanciesData.value)) return []
+
+  return vacanciesData.value.filter(v => v.active)
+})
+
 
 const benefits = [
   {
@@ -200,18 +229,6 @@ const benefits = [
   },
 ]
 
-onMounted(async () => {
-  try {
-    const data = await $fetch('/api/vacancies') || []
-    // Показываем только активные
-    vacancies.value = data.filter(v => v.active)
-  } catch (e) {
-    console.error('Ошибка загрузки вакансий:', e)
-    vacancies.value = []
-  } finally {
-    loading.value = false
-  }
-})
 
 const applyForm = ref({
   vacancy: '',

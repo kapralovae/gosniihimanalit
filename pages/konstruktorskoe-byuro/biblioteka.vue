@@ -40,11 +40,23 @@
             </select>
           </div>
         </div>
-      
         
         <!-- Список документов -->
         <h2 class="section-subtitle">Документы</h2>
-        <div class="documents-table">
+
+        <p v-if="documentsError">
+          Не удалось загрузить электронную библиотеку
+        </p>
+
+        <p v-else-if="loading">
+          Загрузка документов...
+        </p>
+
+        <p v-else-if="filteredDocuments.length === 0">
+          Документы не найдены
+        </p>
+
+        <div v-else class="documents-table">
           <div class="table-header">
             <span class="col-title">Название</span>
             <span class="col-author">Автор</span>
@@ -75,14 +87,16 @@
               </span>
             </span>
             <span class="col-download">
-              <button 
-                v-if="doc.file_url" 
-                @click.stop="downloadDocument(doc)" 
+              <a
+                v-if="doc.file_url"
+                :href="doc.file_url"
+                target="_blank"
+                rel="noopener noreferrer"
                 class="download-btn"
-                title="Скачать PDF"
+                @click.stop
               >
                 📥 Скачать
-              </button>
+              </a>
             </span>
 
           </div>
@@ -133,26 +147,23 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+
+import { ref, computed } from 'vue'
 
 const searchQuery = ref('')
 const selectedType = ref('')
 const dialogVisible = ref(false)
 const selectedDocument = ref(null)
-const documents = ref([])
 
-const loading = ref(true)
-
-onMounted(async () => {
-  try {
-    documents.value = await $fetch('/api/books') || []
-  } catch (e) {
-    console.error('Ошибка загрузки книг:', e)
-    documents.value = []
-  } finally {
-    loading.value = false
-  }
+// Загрузка документов с поддержкой SSR
+const {
+  data: documents,
+  pending: loading,
+  error: documentsError
+} = await useFetch('/api/books', {
+  default: () => []
 })
+
 
 const filteredDocuments = computed(() => {
   return documents.value.filter(doc => {

@@ -51,10 +51,24 @@
             </select>
           </div>
         </div>
-        
+
         <!-- Сетка моделей -->
         <h2 class="section-subtitle">Доступные модели</h2>
-        <div class="models-grid">
+
+        <p v-if="modelsError">
+          Не удалось загрузить библиотеку 3D-моделей
+        </p>
+
+        <p v-else-if="loading">
+          Загрузка моделей...
+        </p>
+
+        <p v-else-if="filteredModels.length === 0">
+          Модели не найдены
+        </p>
+
+        <div v-else class="models-grid">
+
           <div 
             v-for="model in filteredModels" 
             :key="model.id"
@@ -106,24 +120,23 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+
+import { ref, computed } from 'vue'
 
 const searchQuery = ref('')
 const selectedFormat = ref('')
 const selectedCategory = ref('')
-const models = ref([])
-const loading = ref(true)
 
-onMounted(async () => {
-  try {
-    models.value = await $fetch('/api/models-3d') || []
-  } catch (e) {
-    console.error('Ошибка загрузки 3D-моделей:', e)
-    models.value = []
-  } finally {
-    loading.value = false
-  }
+// Загружаем модели на сервере через Nuxt SSR
+const {
+  data: models,
+  pending: loading,
+  error: modelsError
+} = await useFetch('/api/models-3d', {
+  default: () => [],
+  deep: true
 })
+
 
 // Динамический список категорий (уникальные значения из моделей)
 const categories = computed(() => {

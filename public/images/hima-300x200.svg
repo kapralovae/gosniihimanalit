@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet">
+ <style>line, path {stroke: #db1111; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; fill: none;}</style>
+ <g transform="translate(0,200) scale(10,-10)">
+  <path d="M14 1 L10 1 A9 9 0 0 0 10 19 L20 19 A9 9 0 0 0 20 1 L16 1 M4 13 L8 7 M4 7 L8 13 M10 13 L10 7 L14 13 L14 1 M16 1 L16 13 L19 7 L22 13 M22 7 L22 13 L26 7 M22 9 L24.5 9"/>
+ </g>
+</svg>

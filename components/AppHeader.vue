@@ -196,6 +196,7 @@
               <span class="company-parent">ГК «Ростех»</span>
               <span class="company-name">{{ contacts?.site_title || 'АО «Государственный научно-исследовательский химико-аналитический институт»' }}</span>
               <span class="company-subtitle">{{ contacts?.hero_title || 'Приборы. Химический контроль. Услуги' }}</span>
+              <!-- <img src="/images/hima-300x200.svg" alt="Лого ХИМА"> -->
             </div>
           </div>
           
@@ -548,7 +549,7 @@ function formatAddress(address, isMobile = false) {
 
 .logo {
   display: flex;
-  align-items: center;
+  align-items: top;
   gap: 12px;
   text-decoration: none;
   flex-shrink: 0;
@@ -663,7 +664,17 @@ function formatAddress(address, isMobile = false) {
   display: flex;
   flex-direction: column;
   max-width: 550px;
+  justify-content: center;
 }
+
+/* .logo-text img {
+  display: block;
+  width: 100%;
+  max-width: 100px; 
+  height: auto;
+  margin-top: 10px; 
+  object-fit: contain;
+} */
 
 .company-parent {
   font-size: 16px;

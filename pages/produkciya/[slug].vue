@@ -181,17 +181,24 @@ if (!product.value) {
   throw createError({ statusCode: 404, message: 'Товар не найден', fatal: true })
 }
 
-useHead({
-  title: product.value 
-    ? `${product.value.title} - ГосНИИХиманалит` 
-    : 'Товар - ГосНИИХиманалит',
-  meta: [
-    { 
-      name: 'description', 
-      content: product.value?.description || 'Каталог продукции ГосНИИХиманалит' 
-    }
-  ]
+
+const seoDescription = computed(() => {
+  const text = (
+    product.value?.description ||
+    product.value?.purpose ||
+    `Технические характеристики и описание ${product.value?.title || 'продукции'} АО «ГосНИИХиманалит».`
+  ).replace(/\s+/g, ' ').trim()
+
+  if (text.length <= 170) return text
+
+  return text.slice(0, 169).replace(/\s+\S*$/, '') + '…'
 })
+
+useSeoMeta({
+  title: () => `${product.value?.title || 'Продукция'} — ГосНИИХиманалит`,
+  description: () => seoDescription.value
+})
+
 
 /**
  * Преобразует список строк таблицы в массив с учётом rowspan/colspan.

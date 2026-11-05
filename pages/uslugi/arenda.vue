@@ -3,8 +3,19 @@
     <div class="container">
       <h1 class="page-title">Аренда помещений</h1>
       
-      <div v-if="loading" class="loading">Загрузка...</div>
-      <div v-else-if="items.length === 0" class="empty">Помещения не найдены</div>
+      
+      <div v-if="loading" class="loading">
+        Загрузка помещений...
+      </div>
+
+      <div v-else-if="arendaError" class="empty">
+        Не удалось загрузить информацию о помещениях
+      </div>
+
+      <div v-else-if="items.length === 0" class="empty">
+        Помещения не найдены
+      </div>
+
       
       <!-- Список помещений -->
       <div v-else class="arenda-grid">
@@ -171,40 +182,36 @@
   </div>
 </template>
 
-<script setup>
-import { ref, onMounted } from 'vue'
 
-const items = ref([])
-const loading = ref(true)
+<script setup>
+import { ref } from 'vue'
+
+// SEO
+useSeoMeta({
+  title: 'Аренда производственных и офисных помещений — ГосНИИХиманалит',
+  description: 'Аренда производственных, офисных и складских помещений АО «ГосНИИХиманалит». Площади, характеристики, условия аренды и контактная информация.'
+})
+
+// Состояние модального окна
 const dialogVisible = ref(false)
 const selectedItem = ref(null)
 
-onMounted(async () => {
-  try {
-    items.value = await $fetch('/api/arenda') || []
-  } catch (e) {
-    console.error('Ошибка загрузки аренды:', e)
-    items.value = []
-  } finally {
-    loading.value = false
-  }
+// Загрузка помещений с поддержкой SSR
+const {
+  data: items,
+  pending: loading,
+  error: arendaError
+} = await useFetch('/api/arenda', {
+  default: () => []
 })
 
+// Открытие подробной информации
 function showDetails(item) {
   selectedItem.value = item
   dialogVisible.value = true
 }
-
-useHead({
-  title: 'Аренда помещений - ГосНИИХиманалит',
-  meta: [
-    { 
-      name: 'description', 
-      content: 'Аренда производственных, офисных и складских помещений от АО «ГосНИИХиманалит»' 
-    }
-  ]
-})
 </script>
+
 
 <style scoped>
 .arenda-page {

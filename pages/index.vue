@@ -21,35 +21,42 @@
           <ServicesCarousel :services="services" :interval="5000" :visible-count="3" />
         </div>
       </div>
-    </section>
+
+      <!-- ГАЛЕРЕЯ ПРОЦЕССА -->
+      <!-- <div class="gallery-section">
+        <div class="container">
+          <GalleryCarousel :images="processImages" :interval="6000" />
+        </div>
+      </div> -->
+    
     
 
-    <!-- Об организации -->
-    <section class="about-section block">
-      <div class="container">
-        <h2 class="section-title">Об организации</h2>
-        <div class="about-content">
-          <p>
-            <strong>АО «ГосНИИхиманалит»</strong> — научно-производственное предприятие,
-            специализирующееся на разработке и производстве технических средств
-            химического контроля, проведении испытаний и метрологических работ.
-          </p>
-          <p>
-            Предприятие основано в 1936 году и с тех пор является одним из ведущих
-            центров в области аналитического приборостроения и химического анализа
-            в России.
-          </p>
-          <p>
-            Мы выполняем полный цикл работ: от научных исследований и проектирования
-            до серийного производства и сервисного обслуживания.
-          </p>
-          <NuxtLink to="/about/kontakty"  class="about-link">
-            Подробнее о нас →
-          </NuxtLink>
+      <!-- Об организации -->
+      <!-- <section class="about-section block">
+        <div class="container">
+          <h2 class="section-title">Об организации</h2>
+          <div class="about-content">
+            <p>
+              <strong>АО «ГосНИИхиманалит»</strong> — научно-производственное предприятие,
+              специализирующееся на разработке и производстве технических средств
+              химического контроля, проведении испытаний и метрологических работ.
+            </p>
+            <p>
+              Предприятие основано в 1936 году и с тех пор является одним из ведущих
+              центров в области аналитического приборостроения и химического анализа
+              в России.
+            </p>
+            <p>
+              Мы выполняем полный цикл работ: от научных исследований и проектирования
+              до серийного производства и сервисного обслуживания.
+            </p>
+            <NuxtLink to="/about/kontakty"  class="about-link">
+              Подробнее о нас →
+            </NuxtLink>
+          </div>
         </div>
-      </div>
+      </section> -->
     </section>
-    
     <!-- Наши партнеры -->
     <div class="partners-section">
       <div class="container">
@@ -64,6 +71,7 @@
 <script setup>
 import { computed } from 'vue'
 import ServicesCarousel from '~/components/ServicesCarousel.vue'
+import ProcessCarousel from '~/components/GalleryCarousel.vue'
 
 
 const partners = [
@@ -84,39 +92,50 @@ const partners = [
 const services = [
   {
     title: 'Испытательная лаборатория',
-    description: 'Испытания, поверка, аттестация оборудования',
-    path: '/uslugi/ispytatelnaya-laboratory'
+    path: '/uslugi/ispytatelnaya-laboratory',
+    image: '/images/services/02_testing.png'
   },
   {
     title: 'Метрология и поверка средств измерений',
-    description: 'Поверка СИ, метрологические услуги',
-    path: '/uslugi/metrologiya-i-poverka'
+    path: '/uslugi/metrologiya-i-poverka',
+    image: '/images/services/01_metrology.png'
   },
   {
     title: 'Аналитическая химия',
-    description: 'Химический анализ, экологический мониторинг',
-    path: '/uslugi/analiticheskaya-himiya'
+    path: '/uslugi/analiticheskaya-himiya',
+    image: '/images/services/03_analytical_chemistry.png'
   },
   {
     title: 'Разработка приборов и систем',
-    description: 'Разработка приборов и систем',
-    path: '/konstruktorskoe-byuro'
+    path: '/konstruktorskoe-byuro',
+    image: '/images/services/04_instrument_development.png'
   },
   {
     title: 'Разработка стандартов',
-    description: 'Разработка стандартов и документации',
-    path: '/uslugi/standartizaciya'
+    path: '/uslugi/standartizaciya',
+    image: '/images/services/06_standards.png'
   },
   {
     title: 'Производство',
-    description: 'Производство приборов и узлов химического контроля',
-    path: '/uslugi/proizvodstvo'
+    path: '/uslugi/proizvodstvo',
+    image: '/images/services/05_manufacturing.png'
   },
   {
     title: 'Аренда',
-    description: 'Аренда производственных и офисных помещений',
-    path: '/uslugi/arenda'
+    path: '/uslugi/arenda',
+    image: '/images/services/07_premises_rental.png'
   }
+]
+
+const processImages = [
+  '/images/process/photo-1.png',
+  '/images/process/photo-2.png',
+  '/images/process/photo-3.png',
+  '/images/process/photo-4.png',
+  '/images/process/photo-5.png',
+  '/images/process/photo-6.png',
+  '/images/process/photo-7.png',
+
 ]
 
 const { data: carouselProducts } = await useFetch('/api/products/carousel')
@@ -132,15 +151,11 @@ const slides = computed(() => {
 })
 
 
-useHead({
-  title: 'ГосНИИхиманалит - Научно-производственное предприятие',
-  meta: [
-    { 
-      name: 'description', 
-      content: 'Разработка и производство технических средств химического контроля, испытания, метрология' 
-    }
-  ]
+useSeoMeta({
+  title: 'ГосНИИХиманалит — разработка приборов, испытания и метрология',
+  description: 'АО «ГосНИИХиманалит»: разработка и производство приборов химического контроля, аналитическая химия, испытания и поверка средств измерений.'
 })
+
 
 </script>
 
@@ -169,23 +184,34 @@ useHead({
   padding: 0 20px;
 }
 
+
 .hero-block {
   position: relative;
+  display: flow-root;
+  width: 100%;
+  height: auto;
   padding: 3rem 0;
-  background-image: url('/images/fon1.png');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  isolation: isolate;
 }
 
+/* Только фоновое изображение */
 .hero-block::before {
   content: '';
   position: absolute;
   inset: 0;
-  /* background: rgba(255, 255, 255, 0); */
-  z-index: 0;
+
+  /* background-image: url('/images/test224.png'); */
+  background-image: url('/images/test229.png');
+  background-size: cover;
+  background-position: auto center;
+  background-repeat: no-repeat;
+
+  opacity: 0.9;
+
+  z-index: -1;
   pointer-events: none;
 }
+
 
 .hero-block > * {
   position: relative;
@@ -230,16 +256,6 @@ useHead({
   width: 100%;
 }
 
-@media (max-width: 768px) {
-  .carousel-section {
-    padding: 2rem 0 1.5rem;
-  }
-  
-  .carousel-title {
-    font-size: 1.5rem;
-    margin-bottom: 1.5rem;
-  }
-}
 
 .services-section {
   padding: 3rem 0 0 0;
@@ -261,52 +277,13 @@ useHead({
   color: #4cc94a;
 }
 
-@media (max-width: 768px) {
-  .services-section {
-    padding: 2rem 0;
-  }
-  
-  .services-title {
-    font-size: 1.5rem;
-    margin-bottom: 1.5rem;
-  }
-  
-  .services-list {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-  
-  .service-item {
-    padding: 0.875rem 1.25rem;
-  }
+.gallery-section {
+  padding: 2rem 0;
 }
 
-@media (max-width: 1024px) {
-  .services-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 768px) {
-  .services-section {
-    padding: 2rem 0;
-  }
-  
-  .services-title {
-    font-size: 1.5rem;
-  }
-  
-  .services-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.about-section {
+/* .about-section {
   padding: 4rem 0;
   position: relative;
-  background-image: url('/images/gosnii.webp');
-  background-size: cover;
-  background-position: center;
   color: #fff;
 }
 
@@ -317,9 +294,6 @@ useHead({
   left: 0;
   right: 0;
   bottom: 0;
-  /* background: rgba(0, 87, 0, 0.75); */
-  /* background: rgba(123, 171, 90, 0.8); */
-  background: rgba(122, 185, 79, 0.8);
   z-index: 0;
 }
 
@@ -357,7 +331,8 @@ useHead({
 .about-link:hover {
   color: #fff;
   text-decoration: underline;
-}
+} */
+
 
 /* Блок партнеров */
 .partners-section {
@@ -376,9 +351,79 @@ useHead({
   position: relative;
 }
 
+
+/* ==========================================
+   ПЛАНШЕТЫ — до 1024px
+   ========================================== */
+@media (max-width: 1024px) {
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================
+   МОБИЛЬНЫЕ УСТРОЙСТВА — до 768px
+   ========================================== */
+
 @media (max-width: 768px) {
+
+  /* Общий фон */
+  .hero-block {
+    background-image: url('/images/mobile1.png');
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+
+    display: flow-root;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 2rem 0;
+  }
+
+  /* Продукция */
+  .carousel-section {
+    padding: 2rem 0 1.5rem;
+  }
+
+  .carousel-title {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Услуги */
+  .services-section {
+    padding: 2rem 0;
+  }
+
+  .services-title {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .services-list {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .service-item {
+    padding: 0.875rem 1.25rem;
+  }
+
+  /* Об организации */
+  .about-section {
+    padding: 3rem 0;
+  }
+
+  /* Наши партнёры */
   .partners-title {
     font-size: 1.5rem;
   }
 }
+
 </style>

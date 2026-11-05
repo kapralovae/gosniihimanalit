@@ -331,6 +331,14 @@
 <script setup>
 import { ref } from 'vue'
 
+
+useSeoMeta({
+  title: 'Испытательная лаборатория — ГосНИИХиманалит',
+
+  description: 'Испытания и аттестация испытательного оборудования в ГосНИИХиманалит. Информация об услугах испытательной лаборатории.'
+})
+
+
 const selectedCertificate = ref(null)
 
 const certificates = [

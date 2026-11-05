@@ -7,6 +7,7 @@
     </main>
     
     <AppFooter />
+    <CookieBanner />
   </div>
 </template>
 
