@@ -1,43 +1,110 @@
+
 <template>
-  <div class="simple-carousel">
-    <div class="carousel-container"
-      @mouseenter="onMouseEnter"
-      @mouseleave="onMouseLeave"
-    >
-      <TransitionGroup name="slide" tag="div" class="carousel-slide">
-        <template v-for="(slide, index) in getCurrentSlides()" :key="slide.id || `${currentIndex}-${index}`">
-          <NuxtLink 
-            v-if="slide.link" 
-            :to="slide.link" 
+  <div
+    class="simple-carousel"
+    @mouseenter="onMouseEnter"
+    @mouseleave="onMouseLeave"
+  >
+    <div class="carousel-container">
+      <div
+        ref="scrollContainer"
+        class="carousel-scroll"
+        @scroll.passive="onScroll"
+      >
+        <template
+          v-for="(slide, index) in slides"
+          :key="slide.id ?? slide.link ?? index"
+        >
+          <NuxtLink
+            v-if="slide.link"
+            :to="slide.link"
             class="slide-item"
           >
-            <img :src="slide.image" :alt="slide.title || 'Слайд'" class="carousel-image" />
-            <div v-if="slide.title" class="slide-title">{{ slide.title }}</div>
+            <img
+              :src="slide.image"
+              :alt="slide.title || 'Слайд'"
+              class="carousel-image"
+            />
+            <div v-if="slide.title" class="slide-title">
+              {{ slide.title }}
+            </div>
           </NuxtLink>
+
           <div v-else class="slide-item">
-            <img :src="slide.image" :alt="slide.title || 'Слайд'" class="carousel-image" />
-            <div v-if="slide.title" class="slide-title">{{ slide.title }}</div>
+            <img
+              :src="slide.image"
+              :alt="slide.title || 'Слайд'"
+              class="carousel-image"
+            />
+            <div v-if="slide.title" class="slide-title">
+              {{ slide.title }}
+            </div>
           </div>
         </template>
-      </TransitionGroup>
+      </div>
     </div>
-    
+
     <!-- Стрелки -->
-    <button type="button" class="carousel-arrow left" @click="handlePrev"  @mouseenter="onMouseEnter" @mouseleave="onMouseLeave" aria-label="Предыдущий слайд">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <button
+      type="button"
+      class="carousel-arrow left"
+      :disabled="totalPages <= 1"
+      aria-label="Предыдущий слайд"
+      @click="handlePrev"
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M15 18L9 12L15 6"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
       </svg>
     </button>
-    <button type="button" class="carousel-arrow right" @click="handleNext" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave" aria-label="Следующий слайд">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <button
+      type="button"
+      class="carousel-arrow right"
+      :disabled="totalPages <= 1"
+      aria-label="Следующий слайд"
+      @click="handleNext"
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M9 6L15 12L9 18"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
       </svg>
     </button>
+
+    <!-- Точки положения -->
+    <div v-if="slides.length" class="carousel-dots">
+      <button
+        v-for="i in totalPages"
+        :key="i"
+        type="button"
+        :class="['dot', { active: currentIndex === i - 1 }]"
+        :aria-label="`Позиция ${i}`"
+        :aria-current="currentIndex === i - 1 ? 'true' : undefined"
+        @click="scrollToSlide(i - 1)"
+      />
+    </div>
   </div>
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import {
+  ref,
+  computed,
+  watch,
+  nextTick,
+  onMounted,
+  onBeforeUnmount
+} from 'vue'
 
 const props = defineProps({
   slides: {
@@ -50,65 +117,138 @@ const props = defineProps({
   }
 })
 
+const scrollContainer = ref(null)
 const currentIndex = ref(0)
-let timer = null
 const windowWidth = ref(1200)
 const isPaused = ref(false)
 
-const slidesPerView = computed(() => {
-  if (windowWidth.value <= 480) return 1
-  if (windowWidth.value <= 768) return 2
+let timer = null
+let scrollEndTimer = null
+let mounted = false
+
+// Такое же количество карточек, как у услуг
+const visibleCount = computed(() => {
+  if (windowWidth.value <= 640) return 1
+  if (windowWidth.value <= 1024) return 2
   return 3
 })
 
-const totalSlides = computed(() => {
-  return Math.ceil(props.slides.length / slidesPerView.value)
+// Количество положений карусели
+const totalPages = computed(() => {
+  return Math.max(
+    1,
+    props.slides.length - visibleCount.value + 1
+  )
 })
 
-function getCurrentSlides() {
-  const start = currentIndex.value * slidesPerView.value
-  const end = start + slidesPerView.value
-  return props.slides.slice(start, end)
+// Плавный переход к выбранной карточке
+function scrollToSlide(index, behavior = 'smooth') {
+  const container = scrollContainer.value
+  if (!container) return
+
+  const cards = container.querySelectorAll('.slide-item')
+  if (!cards.length) return
+
+  const safeIndex = Math.max(
+    0,
+    Math.min(index, totalPages.value - 1)
+  )
+
+  const first = cards[0]
+  const target = cards[safeIndex]
+
+  if (!target) return
+
+  container.scrollTo({
+    left: target.offsetLeft - first.offsetLeft,
+    behavior
+  })
+
+  currentIndex.value = safeIndex
 }
 
+// Определение положения после прокрутки
+function updateIndex() {
+  const container = scrollContainer.value
+  if (!container) return
+
+  const cards = container.querySelectorAll('.slide-item')
+  if (!cards.length) return
+
+  const step = cards.length > 1
+    ? cards[1].offsetLeft - cards[0].offsetLeft
+    : cards[0].offsetWidth
+
+  if (step <= 0) return
+
+  const maxScroll = container.scrollWidth - container.clientWidth
+
+  let index = Math.round(container.scrollLeft / step)
+
+  if (container.scrollLeft >= maxScroll - 5) {
+    index = totalPages.value - 1
+  }
+
+  currentIndex.value = Math.max(
+    0,
+    Math.min(index, totalPages.value - 1)
+  )
+}
+
+function onScroll() {
+  if (scrollEndTimer) clearTimeout(scrollEndTimer)
+
+  scrollEndTimer = setTimeout(() => {
+    updateIndex()
+  }, 100)
+}
+
+function nextSlide() {
+  const next = currentIndex.value >= totalPages.value - 1
+    ? 0
+    : currentIndex.value + 1
+
+  scrollToSlide(next)
+}
+
+function prevSlide() {
+  const prev = currentIndex.value <= 0
+    ? totalPages.value - 1
+    : currentIndex.value - 1
+
+  scrollToSlide(prev)
+}
+
+// Автоматическое перелистывание
 function startTimer() {
   stopTimer()
-  if (props.interval > 0 && !isPaused.value) {
+
+  if (
+    props.interval > 0 &&
+    totalPages.value > 1 &&
+    !isPaused.value
+  ) {
     timer = setInterval(nextSlide, props.interval)
   }
 }
 
 function stopTimer() {
-  if (timer) {
+  if (timer !== null) {
     clearInterval(timer)
     timer = null
   }
 }
 
-function resetTimer() {
-  startTimer()
-}
-
-function nextSlide() {
-  currentIndex.value = (currentIndex.value + 1) % totalSlides.value
-}
-
-function prevSlide() {
-  currentIndex.value = (currentIndex.value - 1 + totalSlides.value) % totalSlides.value
-}
-
-// Ручное переключение — сбрасываем таймер
 function handleNext() {
   nextSlide()
-  resetTimer()
+  startTimer()
 }
 
 function handlePrev() {
   prevSlide()
-  resetTimer()
+  startTimer()
 }
 
-// Пауза при наведении
 function onMouseEnter() {
   isPaused.value = true
   stopTimer()
@@ -122,16 +262,38 @@ function onMouseLeave() {
 function handleResize() {
   windowWidth.value = window.innerWidth
   currentIndex.value = 0
+
+  nextTick(() => {
+    scrollToSlide(0, 'auto')
+    startTimer()
+  })
 }
 
+// Если данные каталога изменились
+watch(() => props.slides.length, () => {
+  if (!mounted) return
+
+  nextTick(() => {
+    currentIndex.value = 0
+    scrollToSlide(0, 'auto')
+    startTimer()
+  })
+})
+
 onMounted(() => {
+  mounted = true
   windowWidth.value = window.innerWidth
+
   window.addEventListener('resize', handleResize)
   startTimer()
 })
 
 onBeforeUnmount(() => {
+  mounted = false
   stopTimer()
+
+  if (scrollEndTimer) clearTimeout(scrollEndTimer)
+
   window.removeEventListener('resize', handleResize)
 })
 </script>
@@ -140,200 +302,234 @@ onBeforeUnmount(() => {
 .simple-carousel {
   position: relative;
   width: 100%;
-  max-width: 1200px;
+  max-width: 1320px;
   margin: 0 auto;
-  height: 450px;
-  overflow: hidden;
 }
 
 .carousel-container {
-  width: 100%;
-  height: 100%;
   overflow: hidden;
+  padding: 10px 60px 0;
 }
 
-.carousel-slide {
+.carousel-scroll {
   display: flex;
   gap: 20px;
-  width: 100%;
-  height: 100%;
-  padding: 0 80px;
-  position: relative;
-  overflow: hidden;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 12px 0 14px;
 }
 
+.carousel-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Карточка продукции */
 .slide-item {
-  flex: 1;
+  box-sizing: border-box;
+  flex: 0 0 calc((100% - 40px) / 3);
   min-width: 0;
+  height: 410px;
+
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  height: 100%;
+  align-items: center;
+
+  padding: 10px 8px;
+  scroll-snap-align: start;
+
+  background: transparent;
+  color: #f4f2eb;
   text-decoration: none;
-  color: inherit;
+
+  border: 1px solid transparent;
+  border-radius: 2px;
   cursor: pointer;
-  transition: all 0.3s ease;
-  padding: 6px;
-  border-radius: 12px;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-.slide-item:hover {
-  /* transform: translateY(-6px) scale(1.03); */
-  background: rgba(255, 255, 255, 0.3);
-  box-shadow: 0 12px 28px rgba(0, 87, 0, 0.25);
-}
+/* Одинаковое выделение с услугами */
+.slide-item:hover,
+.slide-item:focus-visible {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.14);
 
-.slide-item:active {
-  transform: translateY(-2px) scale(1.01);
-  transition: all 0.1s;
+  outline: 3px solid #f3db02;
+  outline-offset: -3px;
+
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
 }
 
 .carousel-image {
+  display: block;
   width: 100%;
+  height: 0;
   flex: 1;
   min-height: 0;
   object-fit: contain;
-  display: block;
-  border-radius: 8px;
-  
+
+  transition: transform 0.35s ease;
 }
 
-.carousel-image:hover {
-  box-shadow: 0 12px 28px rgba(0, 87, 0, 0.25);
-  outline: 3px solid #f3db02;
-  outline-offset: 2px;
+.slide-item:hover .carousel-image,
+.slide-item:focus-visible .carousel-image {
+  transform: scale(1.035);
 }
 
+/* Подпись */
 .slide-title {
-  text-align: center;
-  font-size: 14px;
-  font-weight: 600;
-  color: #005700;
-  padding: 8px 10px;
-  background: #f0f5f0;
-  border-radius: 4px;
-  line-height: 1.3;
+  box-sizing: border-box;
   flex-shrink: 0;
-  height: 50px;                 /* ← фиксированная высота */
+  min-height: 80px;
+  width: 100%;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;             /* ← если текст не влезает, обрезается */
+
+  padding: 8px 6px;
+  margin: 0;
+
+  color: #f4f2eb;
+  background: transparent;
+
+  font-family: 'PT Serif', Georgia, 'Times New Roman', serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: center;
 }
 
+/* Стрелки */
 .carousel-arrow {
   position: absolute;
-  top: 50%;
+  top: 44%;
   transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
-  background: #fff;
-  color: #005700;
-  border: 2px solid #005700;
-  border-radius: 50%;
-  cursor: pointer;
   z-index: 10;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  width: 40px;
+  height: 40px;
+  padding: 0;
+
+  color: #f4f2eb;
+  background: rgba(25, 30, 31, 0.85);
+
+  border: 1px solid rgba(244, 242, 235, 0.8);
+  border-radius: 50%;
+  cursor: pointer;
+
+  transition: background 0.2s ease;
 }
 
 .carousel-arrow:hover {
-  background: #005700;
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(0, 87, 0, 0.3);
+  background: #103d33;
 }
 
-.carousel-arrow:active {
-  transform: translateY(-50%) scale(0.95);
+.carousel-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
 .carousel-arrow.left {
-  left: 15px;
+  left: 12px;
 }
 
 .carousel-arrow.right {
-  right: 15px;
+  right: 12px;
 }
 
-/* Анимация сдвига */
-.slide-enter-active,
-.slide-leave-active {
-  transition: all 1s ease;
+/* Точки — как у услуг */
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 18px;
 }
 
-.slide-enter-from {
-  opacity: 0;
-  transform: translateX(100%);
+.dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+
+  background: rgba(244, 242, 235, 0.4);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+
+  transition: background 0.25s ease;
 }
 
-.slide-leave-to {
-  opacity: 0;
-  transform: translateX(-100%);
+.dot.active {
+  background: #f4f2eb;
 }
 
-/* Важно: leave-элементы должны быть absolute, чтобы не толкать других */
-.slide-leave-active {
-  position: absolute;
-  width: calc(33% - 20px);   /* под slidesPerView */
+.dot:hover {
+  background: #d7c8aa;
 }
 
 /* Планшеты */
-@media (max-width: 768px) {
-  .carousel-slide {
-    gap: 10px;
-    padding: 0 50px;
+@media (max-width: 1024px) {
+  .carousel-container {
+    padding: 10px 44px 0;
   }
-  
-  .simple-carousel {
-    height: 320px;
+
+  .slide-item {
+    flex-basis: calc((100% - 20px) / 2);
+    height: 350px;
   }
-  
+
   .slide-title {
-    font-size: 12px;
-    padding: 4px 8px;
-  }
-  
-  .carousel-arrow {
-    width: 36px;
-    height: 36px;
-  }
-  
-  .carousel-arrow svg {
-    width: 20px;
-    height: 20px;
+    font-size: 1.05rem;
+    min-height: 74px;
   }
 }
 
-/* Мобильные */
-@media (max-width: 480px) {
-  .carousel-slide {
-    gap: 0;
-    padding: 0 40px;
+/* Телефоны */
+@media (max-width: 640px) {
+  .carousel-container {
+    padding: 8px 40px 0;
   }
-  
-  .simple-carousel {
-    height: 260px;
+
+  .slide-item {
+    flex-basis: 100%;
+    height: 315px;
   }
-  
+
   .slide-title {
-    font-size: 11px;
-    padding: 3px 6px;
+    font-size: 1rem;
+    min-height: 70px;
   }
-  
+
   .carousel-arrow {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
   }
-  
+
   .carousel-arrow.left {
-    left: 5px;
+    left: 4px;
   }
-  
+
   .carousel-arrow.right {
-    right: 5px;
+    right: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-item,
+  .carousel-image {
+    transition: none;
+  }
+
+  .carousel-scroll {
+    scroll-behavior: auto;
   }
 }
 </style>

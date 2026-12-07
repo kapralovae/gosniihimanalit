@@ -93,37 +93,37 @@ const services = [
   {
     title: 'Испытательная лаборатория',
     path: '/uslugi/ispytatelnaya-laboratory',
-    image: '/images/services/02_testing.png'
+    image: '/images/services/02_testing.webp'
   },
   {
     title: 'Метрология и поверка средств измерений',
     path: '/uslugi/metrologiya-i-poverka',
-    image: '/images/services/01_metrology.png'
+    image: '/images/services/01_metrology.webp'
   },
   {
     title: 'Аналитическая химия',
     path: '/uslugi/analiticheskaya-himiya',
-    image: '/images/services/03_analytical_chemistry.png'
+    image: '/images/services/03_analytical_chemistry.webp'
   },
   {
     title: 'Разработка приборов и систем',
     path: '/konstruktorskoe-byuro',
-    image: '/images/services/04_instrument_development.png'
+    image: '/images/services/04_instrument_development.webp'
   },
   {
     title: 'Разработка стандартов',
     path: '/uslugi/standartizaciya',
-    image: '/images/services/06_standards.png'
+    image: '/images/services/06_standards.webp'
   },
   {
     title: 'Производство',
     path: '/uslugi/proizvodstvo',
-    image: '/images/services/05_manufacturing.png'
+    image: '/images/services/05_manufacturing.webp'
   },
   {
     title: 'Аренда',
     path: '/uslugi/arenda',
-    image: '/images/services/07_premises_rental.png'
+    image: '/images/services/07_premises_rental.webp'
   }
 ]
 
@@ -160,6 +160,10 @@ useSeoMeta({
 </script>
 
 <style scoped>
+/* ==========================================
+   ОБЩАЯ СТРУКТУРА
+   ========================================== */
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -174,256 +178,213 @@ useSeoMeta({
 
 .home-page {
   min-height: 100vh;
-  background: #fff;
+  background: #f4f2eb;
 }
-
 
 .container {
-  max-width: 1200px;
+  width: 100%;
+  max-width: 1320px;
   margin: 0 auto;
   padding: 0 20px;
+  box-sizing: border-box;
 }
 
+
+/* ==========================================
+   ОБЩИЙ ФОН ПРОДУКЦИИ И УСЛУГ
+   ========================================== */
 
 .hero-block {
   position: relative;
   display: flow-root;
-  width: 100%;
-  height: auto;
-  padding: 3rem 0;
   isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  padding: 38px 0 34px;
+  background: #303437;
 }
 
-/* Только фоновое изображение */
 .hero-block::before {
   content: '';
   position: absolute;
   inset: 0;
-
-  /* background-image: url('/images/test224.png'); */
-  background-image: url('/images/test229.png');
+  z-index: 0;
+  background-image: url('/images/academic-lab-bg.webp');
   background-size: cover;
-  background-position: auto center;
+  background-position: left center;
   background-repeat: no-repeat;
-
-  opacity: 0.9;
-
-  z-index: -1;
+  opacity: 0.95;
   pointer-events: none;
 }
 
+.hero-block::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(19, 24, 26, 0.35),
+    rgba(37, 41, 43, 0.05) 55%,
+    rgba(19, 24, 26, 0.18)
+  );
+  pointer-events: none;
+}
 
 .hero-block > * {
   position: relative;
   z-index: 1;
 }
 
+
+/* ==========================================
+   ЗАГОЛОВКИ
+   ========================================== */
+
+.carousel-title,
+.services-title {
+  margin: 0 0 18px;
+  padding-bottom: 10px;
+  color: #f4f2eb;
+  font-family: 'PT Serif', Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.3rem, 4vw, 3.8rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-align: left;
+  border-bottom: 1px solid rgba(244, 242, 235, 0.7);
+}
+
+
+/* ==========================================
+   ПРОДУКЦИЯ
+   ========================================== */
+
 .carousel-section {
-  padding: 0 0 3rem 0;
-  /* border-bottom: 1px solid #e5e7eb; */
+  padding: 0 0 18px;
   background: transparent;
-}
-
-/* Белый оверлей — приглушает картинку */
-.carousel-section::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  /* background: rgba(255, 255, 255, 0.2); */
-  z-index: 0;
-  pointer-events: none;
-}
-
-/* Контент поверх фона */
-.carousel-section > * {
-  position: relative;
-  z-index: 1;
-}
-
-.carousel-title {
-  text-align: center;
-  font-size: 2rem;
-  font-weight: 700;
-  color: #fff;
-  /* color: #005700; */
-  margin-bottom: 2rem;
-  position: relative;
-  text-decoration: dashed;
-  /* border: 1px solid #000 */
 }
 
 .carousel-wrapper {
   width: 100%;
+  min-width: 0;
 }
 
 
+/* ==========================================
+   УСЛУГИ
+   ========================================== */
+
 .services-section {
-  padding: 3rem 0 0 0;
+  padding: 14px 0 0;
   background: transparent;
-  border-bottom: none;
 }
 
 .services-title {
-  text-align: center;
-  font-size: 2rem;
-  font-weight: 700;
-  /* color: #005700; */
-  color: #fff;
-  margin-bottom: 2rem;
+  margin-bottom: 14px;
 }
 
-.service-item:hover .service-arrow {
-  transform: translateX(4px);
-  color: #4cc94a;
-}
 
-.gallery-section {
-  padding: 2rem 0;
-}
+/* ==========================================
+   НАШИ ПАРТНЁРЫ
+   ========================================== */
 
-/* .about-section {
-  padding: 4rem 0;
-  position: relative;
-  color: #fff;
-}
-
-.about-section::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 0;
-}
-
-.about-section .container {
-  position: relative;
-  z-index: 1;
-}
-
-.about-section .section-title {
-  color: #fff;
-}
-
-.about-content {
-  max-width: 800px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.about-content p {
-  color: rgba(255, 255, 255, 0.9);
-  line-height: 1.8;
-  margin-bottom: 1rem;
-  font-size: 1.05rem;
-}
-
-.about-link {
-  display: inline-block;
-  margin-top: 1rem;
-  color: #4cc94a;
-  text-decoration: none;
-  font-weight: 600;
-  transition: color 0.3s;
-}
-
-.about-link:hover {
-  color: #fff;
-  text-decoration: underline;
-} */
-
-
-/* Блок партнеров */
 .partners-section {
-  padding: 40px 0;
-  background: var(--bg-section);
-  border-top: 1px solid #e5e7eb;
-  border-bottom: 1px solid #e5e7eb;
+  position: relative;
+  padding: 48px 0 54px;
+  background: #f4f2eb;
+  border-top: 1px solid #c9c4b8;
+  border-bottom: 1px solid #d6d1c5;
 }
 
 .partners-title {
-  text-align: center;
-  font-size: 2rem;
-  font-weight: 700;
-  color: #005700;
-  margin-bottom: 2rem;
   position: relative;
+  margin: 0 0 28px;
+  padding-bottom: 14px;
+
+  color: #103d33;
+  font-family: 'PT Serif', Georgia, 'Times New Roman', serif;
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-align: left;
+
+  border-bottom: 1px solid #b7b2a5;
 }
 
 
+
+
+
 /* ==========================================
-   ПЛАНШЕТЫ — до 1024px
+   ПЛАНШЕТЫ
    ========================================== */
+
 @media (max-width: 1024px) {
-  .services-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .hero-block {
+    padding-top: 30px;
+  }
+
+  .carousel-section {
+    padding-bottom: 24px;
+  }
+
+  .services-section {
+    padding-top: 22px;
+  }
+
+  .partners-section {
+    padding: 38px 0 44px;
   }
 }
 
+
 /* ==========================================
-   МОБИЛЬНЫЕ УСТРОЙСТВА — до 768px
+   МОБИЛЬНЫЕ УСТРОЙСТВА
    ========================================== */
 
 @media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
 
-  /* Общий фон */
   .hero-block {
-    background-image: url('/images/mobile1.png');
-    background-size: cover;
-    background-position: center top;
-    background-repeat: no-repeat;
-    background-attachment: scroll;
-
-    display: flow-root;
-    width: 100%;
-    height: auto;
-    min-height: 0;
-    padding: 2rem 0;
+    padding: 24px 0;
   }
 
-  /* Продукция */
+  .hero-block::before {
+    background-position: left center;
+    opacity: 0.45;
+  }
+
   .carousel-section {
-    padding: 2rem 0 1.5rem;
+    padding-bottom: 20px;
   }
 
-  .carousel-title {
-    font-size: 1.5rem;
-    margin-bottom: 1.5rem;
-  }
-
-  /* Услуги */
-  .services-section {
-    padding: 2rem 0;
-  }
-
+  .carousel-title,
   .services-title {
-    font-size: 1.5rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: 14px;
+    font-size: 2rem;
   }
 
-  .services-grid {
-    grid-template-columns: 1fr;
+  .services-section {
+    padding-top: 22px;
   }
 
-  .services-list {
-    grid-template-columns: 1fr;
-    gap: 8px;
+  .partners-section {
+    padding: 28px 0 36px;
   }
 
-  .service-item {
-    padding: 0.875rem 1.25rem;
-  }
-
-  /* Об организации */
-  .about-section {
-    padding: 3rem 0;
-  }
-
-  /* Наши партнёры */
   .partners-title {
-    font-size: 1.5rem;
+    margin-bottom: 20px;
+    font-size: 1.9rem;
   }
 }
+
+
+/* ==========================================
+   ДОСТУПНОСТЬ
+   ========================================== */
 
 </style>

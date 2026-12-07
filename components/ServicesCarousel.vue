@@ -198,177 +198,308 @@ onBeforeUnmount(() => {
 })
 </script>
 
+
 <style scoped>
+/* ==========================================
+   КАРУСЕЛЬ УСЛУГ
+   ========================================== */
+
 .services-carousel {
   position: relative;
   width: 100%;
-  max-width: 1200px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding-bottom: 20px;
+  padding-bottom: 16px;
 }
 
 .carousel-container {
   overflow: hidden;
-  padding: 10px 60px 0 60px;
+  padding: 10px 52px 0;
 }
 
-/* Контейнер для скролла с привязкой (snap) */
 .carousel-scroll {
   display: flex;
   gap: 20px;
   overflow-x: auto;
-  scroll-snap-type: x mandatory; /* Привязка карточек */
-  scrollbar-width: none; /* Скрываем скроллбар в Firefox */
-  -ms-overflow-style: none; /* Скрываем в IE/Edge */
-  padding-bottom: 10px; /* Место для тени */
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 12px 0 14px;
 }
 
 .carousel-scroll::-webkit-scrollbar {
-  display: none; /* Скрываем скроллбар в Chrome/Safari */
+  display: none;
 }
 
-/* ==================== КАРТОЧКА ==================== */
+
+/* ==========================================
+   КАРТОЧКИ УСЛУГ
+   ========================================== */
+
 .service-card {
-  flex: 0 0 calc((100% - 40px) / 3); /* 3 карточки в ряд */
-  scroll-snap-align: start; /* Привязка к началу */
+  box-sizing: border-box;
+  flex: 0 0 calc((100% - 40px) / 3);
   min-width: 0;
-  background: transparent;
-  border-radius: 12px;
-  text-decoration: none;
-  color: inherit;
+
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+
+  padding: 0;
+  scroll-snap-align: start;
+
+  background: #292e30;
+  color: #f4f2eb;
+  text-decoration: none;
+
+  border: 1px solid rgba(244, 242, 235, 0.55);
+  border-radius: 2px;
   cursor: pointer;
-  transition: background 0.3s ease, box-shadow 0.3s ease;
-  padding: 6px;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-.service-card:hover {
-  background: rgba(255, 255, 255, 0.3);
-  box-shadow: 0 12px 28px rgba(0, 87, 0, 0.25);
+/* Наведение и управление с клавиатуры */
+.service-card:hover,
+.service-card:focus-visible {
+  transform: translateY(-4px);
+
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #f3db02;
+
+  /* Рамка внутри карточки — не обрезается */
+  outline: 3px solid #f3db02;
+  outline-offset: -3px;
+
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
 }
 
-/* ==================== КАРТИНКА ==================== */
+
+/* ==========================================
+   ИЗОБРАЖЕНИЯ
+   ========================================== */
+
 .service-image-wrapper {
   width: 100%;
-  height: 200px;
-  background: transparent;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  height: 225px;
+  overflow: hidden;
+  background: #45494a;
 }
 
 .service-image {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  border-radius: 8px;
-  transition: all 0.3s ease;
+
+  object-fit: cover;
+
+  transition: transform 0.35s ease;
 }
 
-.service-card:hover .service-image {
-  box-shadow: 0 12px 28px rgba(0, 87, 0, 0.25);
-  outline: 3px solid #f3db02;
-  outline-offset: 2px;
+.service-card:hover .service-image,
+.service-card:focus-visible .service-image {
+  transform: scale(1.035);
 }
 
 .service-placeholder {
-  font-size: 3rem;
-  color: #9ca3af;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  color: #f4f2eb;
+  font-size: 2.5rem;
 }
 
-/* ==================== ТЕКСТ ==================== */
+
+/* ==========================================
+   ПОДПИСИ
+   ========================================== */
+
 .service-content {
-  padding: 8px 10px;
   display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  flex: 1;
-  background: #f0f5f0;
-  border-radius: 4px;
-  margin-top: 8px;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+  flex: 1;
+
+  min-height: 58px;
+  padding: 10px 12px;
+
+  background: #292e30;
+  border-top: 1px solid rgba(244, 242, 235, 0.25);
+
+  transition: background 0.25s ease;
+}
+
+.service-card:hover .service-content,
+.service-card:focus-visible .service-content {
+  background: #424647;
 }
 
 .service-name {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #005700;
   margin: 0;
-  line-height: 1.3;
+
+  color: #f4f2eb;
+  font-family: 'PT Serif', Georgia, 'Times New Roman', serif;
+  font-size: 1.08rem;
+  font-weight: 400;
+  line-height: 1.25;
   text-align: center;
 }
 
-/* ==================== СТРЕЛКИ ==================== */
+
+/* ==========================================
+   СТРЕЛКИ НАВИГАЦИИ
+   ========================================== */
+
 .carousel-arrow {
   position: absolute;
-  top: 50%;
+  top: 42%;
   transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
-  background: #fff;
-  color: #005700;
-  border: 2px solid #005700;
-  border-radius: 50%;
-  cursor: pointer;
   z-index: 10;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  width: 38px;
+  height: 38px;
+  padding: 0;
+
+  background: rgba(25, 30, 31, 0.9);
+  color: #f4f2eb;
+
+  border: 1px solid rgba(244, 242, 235, 0.7);
+  border-radius: 50%;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
 }
 
-.carousel-arrow:hover {
-  background: #005700;
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(0, 87, 0, 0.3);
+.carousel-arrow:hover,
+.carousel-arrow:focus-visible {
+  background: #103d33;
+  border-color: #f4f2eb;
 }
 
-.carousel-arrow.left { left: 0; }
-.carousel-arrow.right { right: 0; }
+.carousel-arrow.left {
+  left: 3px;
+}
 
-/* ==================== ТОЧКИ ==================== */
+.carousel-arrow.right {
+  right: 3px;
+}
+
+
+/* ==========================================
+   ИНДИКАТОРЫ ПОЛОЖЕНИЯ
+   ========================================== */
+
 .carousel-dots {
   display: flex;
+  align-items: center;
   justify-content: center;
-  gap: 8px;
-  margin-top: 20px;
+  gap: 9px;
+  margin-top: 18px;
 }
 
 .dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #d1d5db;
-  border: none;
-  cursor: pointer;
-  transition: all 0.3s;
+  width: 9px;
+  height: 9px;
   padding: 0;
+
+  background: rgba(244, 242, 235, 0.4);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
 }
 
-.dot:hover {
-  background: #9ca3af;
+.dot:hover,
+.dot:focus-visible {
+  background: #d7c8aa;
+  transform: scale(1.15);
 }
 
 .dot.active {
-  background: #005700;
-  width: 28px;
-  border-radius: 5px;
+  background: #f4f2eb;
 }
 
-/* ==================== АДАПТИВ ==================== */
+
+/* ==========================================
+   ПЛАНШЕТЫ — до 1024px
+   ========================================== */
+
 @media (max-width: 1024px) {
-  .carousel-container { padding: 10px 45px 0 45px; }
-  .service-card { flex: 0 0 calc((100% - 20px) / 2); } /* 2 карточки в ряд */
+  .carousel-container {
+    padding: 10px 44px 0;
+  }
+
+  .service-card {
+    flex-basis: calc((100% - 20px) / 2);
+  }
+
+  .service-image-wrapper {
+    height: 180px;
+  }
 }
+
+
+/* ==========================================
+   ТЕЛЕФОНЫ — до 640px
+   ========================================== */
 
 @media (max-width: 640px) {
-  .carousel-container { padding: 10px 40px 0 40px; }
-  .service-card { flex: 0 0 100%; } /* 1 карточка в ряд */
-  .service-image-wrapper { height: 160px; }
-  .carousel-arrow { width: 36px; height: 36px; }
-  .carousel-arrow svg { width: 20px; height: 20px; }
+  .carousel-container {
+    padding: 8px 40px 0;
+  }
+
+  .service-card {
+    flex-basis: 100%;
+  }
+
+  .service-image-wrapper {
+    height: 180px;
+  }
+
+  .service-name {
+    font-size: 1rem;
+  }
+
+  .carousel-arrow {
+    width: 34px;
+    height: 34px;
+  }
+
+  .carousel-arrow svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+
+/* ==========================================
+   УМЕНЬШЕННАЯ АНИМАЦИЯ
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .service-image,
+  .service-content,
+  .carousel-arrow,
+  .dot {
+    transition: none;
+  }
 }
 </style>
+
