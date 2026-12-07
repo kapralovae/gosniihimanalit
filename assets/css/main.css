@@ -3,22 +3,32 @@
 @tailwind utilities;
 
 :root {
-  --primary-color: #005700;
-  --primary-dark: #1e8a1c;
-  --primary-light: #4cc94a;
-  --accent-color: #005700;
-  --secondary-color: #67c23a;
-  --text-color: #333333;
-  --bg-light: #f5f7fa;
-  --bg-white: #ffffff;
-  --border-color: #e5e7eb;
+  /* Основная фирменная палитра */
+  --primary-color: #103D33;
+  --primary-dark: #0B2D25;
+  --primary-light: #386357;
 
-    /* Новые переменные для фонов */
-  --bg-section: #e8e8e8;       /* фон секций на главной, страниц */
-  --bg-card: #ffffff;           /* фон карточек */
-  --bg-hover: #f0f9f0;          /* hover-эффекты */
-  --bg-table-alt: #f7faf7;      /* чётные строки таблиц */
-  --bg-accent: #f0f5f0;         /* плашки, акценты */
+  /* Акцентные цвета */
+  --accent-color: #103D33;
+  --secondary-color: #A49470;
+  --brass-color: #A49470;
+
+  /* Текст */
+  --text-color: #252A2C;
+
+  /* Основные фоны */
+  --bg-light: #F4F2EB;
+  --bg-white: #FFFFFF;
+
+  /* Границы и разделители */
+  --border-color: #D8D2C4;
+
+  /* Фоны компонентов */
+  --bg-section: #F4F2EB;
+  --bg-card: #FFFFFF;
+  --bg-hover: #E8EDE7;
+  --bg-table-alt: #F8F6F0;
+  --bg-accent: #EDE6D6;
 }
 
 * {

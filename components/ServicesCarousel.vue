@@ -345,7 +345,7 @@ onBeforeUnmount(() => {
   margin: 0;
 
   color: #f4f2eb;
-  font-family: 'PT Serif', Georgia, 'Times New Roman', serif;
+  font-family: 'Noto Serif Display', serif;
   font-size: 1.08rem;
   font-weight: 400;
   line-height: 1.25;

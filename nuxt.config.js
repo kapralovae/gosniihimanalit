@@ -78,12 +78,42 @@ export default defineNuxtConfig({
     },
 
 
-    
+    '/ispytanie-sredstv-izmereniya-utverzhdenie-tipa': {
+      redirect: {
+        to: '/uslugi/metrologiya-i-poverka',
+        statusCode: 301
+      }
+    },
+
+    '/ispytaniya-na-vozdejstvie-klimaticheskih-faktorov-klimaticheskie-kamery': {
+      redirect: {
+        to: '/uslugi/ispytatelnaya-laboratory',
+        statusCode: 301
+      }
+    },
+
+    '/ispytaniya-na-vozdejstvie-mehanicheskih-faktorov-udarnyj-stend-vibrostend-1': {
+      redirect: {
+        to: '/uslugi/ispytatelnaya-laboratory',
+        statusCode: 301
+      }
+    },
+
+    '/ispytatelnaya-himiko-analiticheskaya-laboratoriya': {
+      redirect: {
+        to: '/uslugi/analiticheskaya-himiya',
+        statusCode: 301
+      }
+    },
+
   },
 
   
   css: [
-    '~/assets/css/main.css'
+    '~/assets/css/main.css',
+    '@fontsource/noto-serif-display/400.css',
+    '@fontsource/noto-serif-display/600.css',
+    '@fontsource/noto-serif-display/700.css'
   ],
 
   runtimeConfig: {

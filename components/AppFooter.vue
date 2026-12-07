@@ -1,83 +1,91 @@
 <template>
-  <footer class="app-footer">
-    <div class="container">
+  <footer class="site-footer">
+    <div class="footer-container">
       <div class="footer-grid">
-        <!-- Услуги -->
-        <div class="footer-col">
-          <NuxtLink to="/uslugi" class="footer-title-link">
-            <h4>Услуги</h4>
-          </NuxtLink>
-          <ul class="footer-links">
-            <li v-for="service in services" :key="service.path">
-              <NuxtLink :to="service.path">{{ service.title }}</NuxtLink>
-            </li>
-          </ul>
-        </div>
-        
-        <!-- Конструкторское бюро -->
-        <div class="footer-col">
-          <NuxtLink to="/konstruktorskoe-byuro/centr-razrabotki-crtshk" class="footer-title-link">
-            <h4>Конструкторское бюро</h4>
-          </NuxtLink>
-          <ul class="footer-links">
-            <li v-for="item in kbItems" :key="item.path">
-              <NuxtLink :to="item.path">{{ item.title }}</NuxtLink>
-            </li>
-          </ul>
-        </div>
-        
-        <!-- Контакты -->
-        <div class="footer-col">
-          <h4>Контакты</h4>
-          <div class="footer-contacts">
-            <div class="footer-contact-block">
-              <span class="footer-contact-title">{{ contacts?.commercial_label || 'Коммерческий отдел' }}</span>
-              <div v-if="contacts?.commercial_phone" class="footer-contact-item">
-                <span>📞</span>
-                <a :href="'tel:' + contacts.commercial_phone.replace(/[^0-9+]/g, '')" class="footer-contact-link">{{ contacts.commercial_phone }}</a>
-              </div>
-              <div v-if="contacts?.commercial_email" class="footer-contact-item">
-                <span>✉️</span>
-                <a :href="'mailto:' + contacts.commercial_email" class="footer-contact-link">{{ contacts.commercial_email }}</a>
-              </div>
-            </div>
-            
-            <div class="footer-contact-block">
-              <span class="footer-contact-title">{{ contacts?.secretary_label || 'Секретарь' }}</span>
-              <div v-if="contacts?.secretary_phone" class="footer-contact-item">
-                <span>📞</span>
-                <a :href="'tel:' + contacts.secretary_phone.replace(/[^0-9+]/g, '')" class="footer-contact-link">{{ contacts.secretary_phone }}</a>
-              </div>
-              <div v-if="contacts?.secretary_email" class="footer-contact-item">
-                <span>✉️</span>
-                <a :href="'mailto:' + contacts.secretary_email" class="footer-contact-link">{{ contacts.secretary_email }}</a>
-              </div>
-            </div>
-            
-            <div v-if="contacts?.show_address != 0" class="footer-contact-block">
-              <span class="footer-contact-title">{{ contacts?.address_label || 'Адрес' }}</span>
-              <div class="footer-contact-item">
-                <span>📍</span>
-                <span class="footer-contact-text" v-html="formatAddress(contacts?.address)"></span>
-              </div>
-            </div>
+        <section class="footer-column" aria-labelledby="footer-services-title">
+          <h2 id="footer-services-title" class="footer-heading">Услуги</h2>
+          <nav aria-label="Услуги">
+            <ul class="footer-links">
+              <li v-for="item in serviceLinks" :key="item.path">
+                <NuxtLink :to="item.path">{{ item.title }}</NuxtLink>
+              </li>
+            </ul>
+          </nav>
+        </section>
+
+        <section class="footer-column" aria-labelledby="footer-kb-title">
+          <h2 id="footer-kb-title" class="footer-heading">Конструкторское бюро</h2>
+          <nav aria-label="Конструкторское бюро">
+            <ul class="footer-links">
+              <li v-for="item in kbLinks" :key="item.path">
+                <NuxtLink :to="item.path">{{ item.title }}</NuxtLink>
+              </li>
+            </ul>
+          </nav>
+        </section>
+
+        <section class="footer-column" aria-labelledby="footer-contacts-title">
+          <h2 id="footer-contacts-title" class="footer-heading">Контакты</h2>
+
+          <div class="footer-contact-block">
+            <div class="footer-contact-label">{{ contacts?.commercial_label || 'Коммерческий отдел' }}</div>
+            <a class="footer-contact-line" :href="phoneHref(commercialPhone)">
+              <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.8 12.8 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>{{ commercialPhone }}</span>
+            </a>
+            <a class="footer-contact-line" :href="`mailto:${commercialEmail}`">
+              <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" />
+              </svg>
+              <span>{{ commercialEmail }}</span>
+            </a>
           </div>
-        </div>
+
+          <div class="footer-contact-block">
+            <div class="footer-contact-label">{{ contacts?.secretary_label || 'Секретарь' }}</div>
+            <a class="footer-contact-line" :href="phoneHref(secretaryPhone)">
+              <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.8 12.8 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>{{ secretaryPhone }}</span>
+            </a>
+            <a class="footer-contact-line" :href="`mailto:${secretaryEmail}`">
+              <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" />
+              </svg>
+              <span>{{ secretaryEmail }}</span>
+            </a>
+          </div>
+        </section>
       </div>
-      
-      <div class="footer-divider"></div>
-      
+
       <div class="footer-bottom">
-        <span>© {{ new Date().getFullYear() }} {{ contacts?.site_title || 'АО «ГосНИИхиманалит»' }}. Все права защищены.</span>
+        © {{ year }} АО «Государственный научно-исследовательский химико-аналитический институт». Все права защищены.
       </div>
     </div>
   </footer>
 </template>
 
 <script setup>
-const { data: contacts } = await useFetch('/api/contacts')
+import { computed } from 'vue'
 
-const services = [
+const { data: contacts } = await useFetch('/api/contacts')
+const year = new Date().getFullYear()
+
+const commercialPhone = computed(() => contacts.value?.commercial_phone || '+7 (812) 252-22-45')
+const secretaryPhone = computed(() => contacts.value?.secretary_phone || '+7 (812) 786-61-59')
+const commercialEmail = computed(() => contacts.value?.commercial_email || 'marketing@himanalit.ru')
+const secretaryEmail = computed(() => contacts.value?.secretary_email || 'mail@himanalit.ru')
+
+function phoneHref(phone) {
+  return `tel:${String(phone).replace(/[^\d+]/g, '')}`
+}
+
+const serviceLinks = [
   { title: 'Испытательная лаборатория', path: '/uslugi/ispytatelnaya-laboratory' },
   { title: 'Метрология и поверка средств измерений', path: '/uslugi/metrologiya-i-poverka' },
   { title: 'Аналитическая химия', path: '/uslugi/analiticheskaya-himiya' },
@@ -87,155 +95,118 @@ const services = [
   { title: 'Аренда', path: '/uslugi/arenda' }
 ]
 
-const kbItems = [
+const kbLinks = [
   { title: 'Центр разработки технических средств химического контроля', path: '/konstruktorskoe-byuro/centr-razrabotki-crtshk' },
   { title: 'Полезное для инженера', path: '/konstruktorskoe-byuro/spravochnik-inzhenera' },
   { title: 'Электронная библиотека', path: '/konstruktorskoe-byuro/biblioteka' },
   { title: 'Библиотека 3D моделей', path: '/konstruktorskoe-byuro/biblioteka-3d' }
 ]
-
-function formatAddress(address) {
-  if (!address) {
-    return '190020, Санкт-Петербург,<br>ул. Бумажная, 17'
-  }
-  const parts = address.split(',').map(s => s.trim())
-  if (parts.length >= 3) {
-    return parts[0] + ', ' + parts[1] + ',<br>' + parts.slice(2).join(', ')
-  }
-  if (parts.length === 2) {
-    return parts[0] + ',<br>' + parts[1]
-  }
-  return address
-}
 </script>
 
 <style scoped>
-.app-footer {
-  background: #1f2937;
-  color: #d1d5db;
-  padding: 3rem 0 1rem;
-  /* margin-top: 4rem; */
+.site-footer {
+  background: var(--academic-green-dark, #0b2f27);
+  color: var(--academic-ivory, #f3ebd9);
+  border-top: 2px solid var(--academic-brass, #a49470);
 }
 
-.container {
+.footer-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 48px 20px 20px;
+  box-sizing: border-box;
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
 }
 
-.footer-col {
-  min-width: 0;
-}
+.footer-column { min-width: 0; }
 
-.footer-title-link {
-  text-decoration: none;
-}
-
-h4 {
-  color: #fff;
-  margin-bottom: 1rem;
-  font-size: 1.125rem;
-  transition: color 0.3s;
-}
-
-.footer-title-link:hover h4 {
-  color: #4cc94a;
+.footer-heading {
+  margin: 0 0 22px;
+  color: var(--academic-ivory, #f3ebd9);
+  font-family: 'Noto Serif Display', Georgia, serif;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
 }
 
 .footer-links {
   list-style: none;
+  margin: 0;
   padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
 }
 
-.footer-links li {
-  margin-bottom: 0.5rem;
-}
-
-.footer-links a {
-  color: #d1d5db;
+.footer-links a,
+.footer-contact-line {
+  color: rgba(243, 235, 217, .88);
   text-decoration: none;
-  transition: all 0.3s;
-  font-size: 14px;
+  font-family: Arial, sans-serif;
+  font-size: .9rem;
+  line-height: 1.55;
+  transition: color .2s ease;
+  overflow-wrap: anywhere;
 }
 
-.footer-links a:hover {
-  color: #4cc94a;
-  padding-left: 5px;
+.footer-links a:hover,
+.footer-contact-line:hover { color: #fff; }
+
+.footer-links a:focus-visible,
+.footer-contact-line:focus-visible {
+  outline: 2px solid var(--academic-brass, #a49470);
+  outline-offset: 3px;
 }
 
-.footer-contacts {
-  margin-top: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
+.footer-contact-block { margin: 0 0 20px; }
 
-.footer-contact-block {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.footer-contact-title {
-  font-size: 12px;
-  color: #9ca3af;
-  font-weight: 600;
+.footer-contact-label {
+  margin-bottom: 5px;
+  color: rgba(243, 235, 217, .70);
+  font: 600 .73rem/1.5 Arial, sans-serif;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: .035em;
 }
 
-.footer-contact-item {
+.footer-contact-line {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  font-size: 14px;
-  color: #d1d5db;
+  gap: 9px;
+  margin-bottom: 5px;
 }
 
-.footer-contact-link {
-  color: #d1d5db;
-  text-decoration: none;
-  transition: color 0.3s;
-}
-
-.footer-contact-link:hover {
-  color: #4cc94a;
-}
-
-.footer-contact-text {
-  color: #d1d5db;
-  line-height: 1.4;
-}
-
-.footer-divider {
-  border-top: 1px solid #374151;
-  margin: 2rem 0 1rem;
+.footer-icon {
+  display: block;
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  margin-top: 2px;
+  color: var(--academic-ivory, #f3ebd9);
 }
 
 .footer-bottom {
+  border-top: 1px solid rgba(164, 148, 112, .38);
+  margin-top: 32px;
+  padding-top: 18px;
   text-align: center;
-  font-size: 14px;
-  color: #9ca3af;
+  color: rgba(243, 235, 217, .65);
+  font: 400 .8rem/1.6 Arial, sans-serif;
 }
 
-@media (max-width: 1024px) {
-  .footer-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-  }
+@media (max-width: 900px) {
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px; }
 }
 
-@media (max-width: 768px) {
-  .footer-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
+@media (max-width: 600px) {
+  .footer-container { padding: 34px 18px 20px; }
+  .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .footer-heading { font-size: 1.15rem; margin-bottom: 15px; }
+  .footer-bottom { margin-top: 26px; }
 }
 </style>

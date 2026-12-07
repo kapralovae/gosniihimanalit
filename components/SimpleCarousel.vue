@@ -394,13 +394,15 @@ onBeforeUnmount(() => {
   padding: 8px 6px;
   margin: 0;
 
-  color: #f4f2eb;
+  color: #f3ebd9;
   background: transparent;
 
-  font-family: 'PT Serif', Georgia, 'Times New Roman', serif;
-  font-size: 1.2rem;
+  font-family: 'Noto Serif Display', serif;
+  font-size: 1.15rem;
   font-weight: 400;
-  line-height: 1.3;
+  font-variant-numeric: lining-nums;
+  line-height: 1.45;
+  letter-spacing: 0;
   text-align: center;
 }
 

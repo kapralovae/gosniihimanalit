@@ -1,5 +1,5 @@
 <template>
-  <div class="home-page">
+  <div class="home-page academic-home">
     <h1 class="visually-hidden">
       АО «ГосНИИхиманалит» — научно-производственное предприятие
     </h1>
@@ -178,7 +178,7 @@ useSeoMeta({
 
 .home-page {
   min-height: 100vh;
-  background: #f4f2eb;
+  background: var(--academic-ivory, #f3ebd9);
 }
 
 .container {
@@ -245,14 +245,14 @@ useSeoMeta({
 .services-title {
   margin: 0 0 18px;
   padding-bottom: 10px;
-  color: #f4f2eb;
-  font-family: 'PT Serif', Georgia, 'Times New Roman', serif;
+  color: var(--academic-ivory, #f3ebd9);
+  font-family: 'Noto Serif Display', serif;
   font-size: clamp(2.3rem, 4vw, 3.8rem);
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: -0.02em;
   text-align: left;
-  border-bottom: 1px solid rgba(244, 242, 235, 0.7);
+  border-bottom: 1px solid rgba(243, 235, 217, 0.7);
 }
 
 
@@ -261,7 +261,7 @@ useSeoMeta({
    ========================================== */
 
 .carousel-section {
-  padding: 0 0 18px;
+  padding: 0 0 32px;
   background: transparent;
 }
 
@@ -276,7 +276,7 @@ useSeoMeta({
    ========================================== */
 
 .services-section {
-  padding: 14px 0 0;
+  padding: 22px 0 0;
   background: transparent;
 }
 
@@ -292,7 +292,7 @@ useSeoMeta({
 .partners-section {
   position: relative;
   padding: 48px 0 54px;
-  background: #f4f2eb;
+  background: var(--academic-ivory, #f3ebd9);
   border-top: 1px solid #c9c4b8;
   border-bottom: 1px solid #d6d1c5;
 }
@@ -302,8 +302,8 @@ useSeoMeta({
   margin: 0 0 28px;
   padding-bottom: 14px;
 
-  color: #103d33;
-  font-family: 'PT Serif', Georgia, 'Times New Roman', serif;
+  color: var(--academic-green, #103d33);
+  font-family: 'Noto Serif Display', serif;
   font-size: clamp(2rem, 3vw, 2.8rem);
   font-weight: 400;
   line-height: 1.2;
@@ -327,11 +327,11 @@ useSeoMeta({
   }
 
   .carousel-section {
-    padding-bottom: 24px;
+    padding-bottom: 28px;
   }
 
   .services-section {
-    padding-top: 22px;
+    padding-top: 24px;
   }
 
   .partners-section {
@@ -359,7 +359,7 @@ useSeoMeta({
   }
 
   .carousel-section {
-    padding-bottom: 20px;
+    padding-bottom: 24px;
   }
 
   .carousel-title,
@@ -386,5 +386,71 @@ useSeoMeta({
 /* ==========================================
    ДОСТУПНОСТЬ
    ========================================== */
+
+/* Академический стиль главной */
+.academic-home {
+  background-color: var(--academic-ivory, #f3ebd9);
+  color: var(--academic-green, #103d33);
+
+  font-family: 'Noto Serif Display', serif;
+}
+
+.academic-home :deep(h1),
+.academic-home :deep(h2),
+.academic-home :deep(h3) {
+  font-family: 'Noto Serif Display', serif;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Заголовки поверх тёмного фона */
+.academic-home :deep(.hero-block h1),
+.academic-home :deep(.hero-block h2),
+.academic-home :deep(.hero-block h3) {
+  color: var(--academic-ivory, #f3ebd9);
+}
+
+/* Заголовки разделов */
+.academic-home :deep(.carousel-title),
+.academic-home :deep(.services-title) {
+  color: var(--academic-ivory, #f3ebd9);
+}
+
+/* Единая типографика названий продукции и услуг.
+   Правила внутри каруселей переопределяются здесь, но размеры карточек не меняются. */
+.academic-home :deep(.slide-title),
+.academic-home :deep(.service-name) {
+  color: var(--academic-ivory, #f3ebd9);
+  font-family: 'Noto Serif Display', serif;
+  font-size: 1.125rem; /* 18px */
+  font-weight: 600;
+  font-style: normal;
+  font-variant-numeric: lining-nums;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  text-align: center;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+/* Нижняя часть карточек услуг */
+.academic-home :deep(.service-content) {
+  background-color: var(--academic-graphite, #252a2c);
+}
+
+/* Тонкие разделительные линии */
+.academic-home :deep(.carousel-title),
+.academic-home :deep(.services-title) {
+  border-color: rgba(244, 242, 235, 0.55);
+}
+
+/* На узких экранах длинные названия остаются читаемыми. */
+@media (max-width: 640px) {
+  .academic-home :deep(.slide-title),
+  .academic-home :deep(.service-name) {
+    font-size: 1rem; /* 16px */
+    line-height: 1.4;
+  }
+}
 
 </style>

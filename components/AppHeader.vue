@@ -204,7 +204,11 @@
             <div class="contacts-row">
               <!-- Коммерческий отдел -->
               <div class="contact-block">
-                <span class="contact-icon">📞</span>
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.8 12.8 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </span>
                 <div class="contact-text">
                   <span class="contact-label">{{ contacts?.commercial_label || 'Коммерческий отдел' }}:</span>
                   <a v-if="contacts?.commercial_phone" :href="'tel:' + contacts.commercial_phone.replace(/[^0-9+]/g, '')" class="contact-value">
@@ -218,7 +222,11 @@
               
               <!-- Секретарь -->
               <div class="contact-block">
-                <span class="contact-icon">📞</span>
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.8 12.8 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </span>
                 <div class="contact-text">
                   <span class="contact-label">{{ contacts?.secretary_label || 'Секретарь' }}:</span>
                   <a v-if="contacts?.secretary_phone" :href="'tel:' + contacts.secretary_phone.replace(/[^0-9+]/g, '')" class="contact-value">
@@ -233,7 +241,12 @@
             
             <!-- Адрес -->
             <div v-if="contacts?.show_address != 0" class="contact-block contact-address">
-              <span class="contact-icon">📍</span>
+              <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                    <circle cx="12" cy="10" r="2.5" />
+                  </svg>
+                </span>
               <div class="contact-text">
                 <span class="contact-label">{{ contacts?.address_label || 'Адрес' }}:</span>
                 <span class="contact-value" v-html="formatAddress(contacts?.address, isMobile)"></span>
@@ -314,8 +327,22 @@ function formatAddress(address, isMobile = false) {
 /* ============================================
    1. БАЗОВЫЕ СТИЛИ
    ============================================ */
+/* Цвета шапки берём из main.css; значения после запятой — запасные. */
 .header-wrapper {
-  background: #fff;
+  --primary-color: var(--academic-green, #103d33);
+  --primary-dark: var(--academic-green-dark, #0b2f27);
+
+  --bg-light: var(--academic-ivory, #f3ebd9);
+  --bg-white: var(--academic-ivory, #f3ebd9);
+  --bg-hover: #ebe5d7;
+
+  --text-color: var(--academic-graphite, #252a2c);
+  --border-color: #d5cbb8;
+  --brass-color: var(--academic-brass, #a49470);
+
+  background: var(--bg-light);
+  font-family: 'Noto Serif Display', serif;
+  font-variant-numeric: lining-nums;
 }
 
 .container {
@@ -333,8 +360,8 @@ function formatAddress(address, isMobile = false) {
   left: 0;
   right: 0;
   z-index: 1000;
-  background: #005700;
-  border-bottom: 3px solid #003d00;
+  background: var(--primary-color);
+  border-bottom: 3px solid var(--brass-color);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
@@ -356,7 +383,7 @@ function formatAddress(address, isMobile = false) {
 .burger-line {
   width: 25px;
   height: 3px;
-  background: #fff;
+  background: var(--bg-white);
   border-radius: 2px;
   transition: all 0.3s;
 }
@@ -383,7 +410,7 @@ function formatAddress(address, isMobile = false) {
   align-items: center;
   gap: 5px;
   padding: 14px 20px;
-  color: #fff;
+  color: var(--bg-light);
   text-decoration: none;
   font-size: 16px;
   font-weight: 500;
@@ -393,12 +420,12 @@ function formatAddress(address, isMobile = false) {
 }
 
 .nav-link:hover {
-  background: #003d00;
+  background: var(--primary-dark);
 }
 
 .nav-link.active {
-  background: #003d00;
-  box-shadow: inset 0 -3px 0 #fff;
+  background: var(--primary-dark);
+  box-shadow: inset 0 -3px 0 var(--brass-color);
 }
 
 .arrow {
@@ -414,8 +441,8 @@ function formatAddress(address, isMobile = false) {
   top: 100%;
   left: 0;
   min-width: 250px;
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  background: var(--bg-white);
+  border: 1px solid var(--border-color);
   border-radius: 0 0 8px 8px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
   padding: 8px 0;
@@ -435,15 +462,15 @@ function formatAddress(address, isMobile = false) {
 .dropdown-item {
   display: block;
   padding: 12px 24px;
-  color: #333;
+  color: var(--text-color);
   text-decoration: none;
   transition: all 0.2s;
   white-space: nowrap;
 }
 
 .dropdown-item:hover {
-  background: #f0f9f0;
-  color: #005700;
+  background: var(--bg-hover);
+  color: var(--primary-color);
   padding-left: 32px;
 }
 
@@ -456,8 +483,8 @@ function formatAddress(address, isMobile = false) {
   top: 0;
   left: 100%;
   min-width: 200px;
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  background: var(--bg-white);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
   padding: 8px 0;
@@ -484,8 +511,8 @@ function formatAddress(address, isMobile = false) {
    ============================================ */
 .mobile-menu {
   display: none;
-  background: #fff;
-  border-top: 1px solid #e5e7eb;
+  background: var(--bg-white);
+  border-top: 1px solid var(--border-color);
   padding: 10px 0;
   max-height: calc(100vh - 50px);
   overflow-y: auto;
@@ -494,31 +521,31 @@ function formatAddress(address, isMobile = false) {
 .mobile-link {
   display: block;
   padding: 12px 20px;
-  color: #333;
+  color: var(--text-color);
   text-decoration: none;
   font-size: 16px;
   transition: all 0.2s;
 }
 
 .mobile-link:hover {
-  background: #f0f9f0;
-  color: #005700;
+  background: var(--bg-hover);
+  color: var(--primary-color);
 }
 
 .mobile-link.sub {
   padding-left: 35px;
   font-size: 14px;
-  color: #6b7280;
+  color: #746e62;
 }
 
 .mobile-link.sub2 {
   padding-left: 50px;
   font-size: 13px;
-  color: #9ca3af;
+  color: #746e62;
 }
 
 .mobile-group {
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--border-color);
   padding: 5px 0;
 }
 
@@ -526,7 +553,7 @@ function formatAddress(address, isMobile = false) {
   display: block;
   padding: 10px 20px;
   font-weight: 600;
-  color: #005700;
+  color: var(--primary-color);
   font-size: 16px;
 }
 
@@ -535,8 +562,8 @@ function formatAddress(address, isMobile = false) {
    ============================================ */
 .header-main {
   padding: 15px 0;
-  background: #e5e4e2;
-  border-bottom: 1px solid #e5e7eb;
+  background: var(--bg-light);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .header-main-inner {
@@ -678,7 +705,7 @@ function formatAddress(address, isMobile = false) {
 
 .company-parent {
   font-size: 16px;
-  color: #6b7280;
+  color: #746e62;
   font-weight: 600;
   line-height: 1.2;
   margin-bottom: 2px;
@@ -690,33 +717,13 @@ function formatAddress(address, isMobile = false) {
   font-weight: 700;
   line-height: 1.2;
   white-space: normal;
+  color: var(--primary-color);
 
-  /* Градиент по тексту */
-  background: linear-gradient(
-    90deg,
-    #005700 0%,
-    #00a300 25%,
-    #0fdf0f 50%,
-    #00a300 75%,
-    #005700 100%
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;  /* для Safari */
-
-  /* Анимация бегущего градиента */
-  animation: gradientShift 8s linear infinite reverse;
-}
-
-@keyframes gradientShift {
-  to { background-position: 200% center; }
 }
 
 .company-subtitle {
   font-size: 14px;
-  color: #6b7280;
+  color: #746e62;
 }
 
 /* Контакты — в ряд на десктопе */
@@ -738,9 +745,20 @@ function formatAddress(address, isMobile = false) {
 }
 
 .contact-icon {
-  font-size: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 22px;
   flex-shrink: 0;
   margin-top: 2px;
+  color: var(--academic-green, #103d33);
+}
+
+.contact-icon svg {
+  display: block;
+  width: 19px;
+  height: 19px;
 }
 
 .contact-text {
@@ -751,25 +769,96 @@ function formatAddress(address, isMobile = false) {
 
 .contact-label {
   font-size: 13px;
-  color: #6b7280;
+  color: #746e62;
   font-weight: 600;
 }
 
 .contact-value {
   font-size: 15px;
   font-weight: 500;
-  color: #333;
+  color: var(--text-color);
   text-decoration: none;
   line-height: 1.4;
 }
 
 a.contact-value:hover {
-  color: #005700;
+  color: var(--primary-color);
+}
+
+/* ============================================
+   ТИПОГРАФИКА ШАПКИ — ЕДИНЫЙ АКАДЕМИЧЕСКИЙ ШРИФТ
+   ============================================ */
+.nav-link,
+.dropdown-item,
+.mobile-link,
+.mobile-group-title,
+.company-parent,
+.company-name,
+.company-subtitle,
+.contact-label,
+.contact-value {
+  font-family: 'Noto Serif Display', serif;
+  font-variant-numeric: lining-nums;
+}
+
+/* Навигация: спокойное полужирное начертание */
+.nav-link {
+  font-weight: 600;
+}
+
+/* Название института — без чрезмерной жирности */
+.company-name {
+  font-weight: 600;
+}
+
+/* Контакты: удобочитаемый книжный текст */
+.contact-value {
+  font-weight: 400;
 }
 
 /* ============================================
    5. АДАПТИВ
    ============================================ */
+/* Планшеты и небольшие ноутбуки: контакты переходят на вторую строку,
+   чтобы длинное название организации не сталкивалось с ними. */
+@media (min-width: 769px) and (max-width: 1180px) {
+  .header-main-inner {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .logo-text {
+    min-width: 0;
+  }
+
+  .company-name {
+    overflow-wrap: break-word;
+  }
+
+  .header-contacts {
+    width: 100%;
+    box-sizing: border-box;
+    padding-left: 172px; /* выравнивание с текстом рядом с гербом */
+  }
+
+  .contacts-row {
+    flex-wrap: wrap;
+    gap: 12px 24px;
+  }
+
+  .nav-link {
+    padding: 14px 12px;
+    font-size: 14px;
+  }
+}
+
 @media (max-width: 768px) {
   .container {
     padding: 0 15px;
@@ -811,12 +900,16 @@ a.contact-value:hover {
   
   .logo-text {
     display: flex;
+    flex: 1;
+    min-width: 0;
     flex-direction: column;
     gap: 2px;
   }
   
   .company-name {
     font-size: 15px;
+    overflow-wrap: break-word;
+    line-height: 1.3;
   }
   
   .company-subtitle {
@@ -856,17 +949,19 @@ a.contact-value:hover {
   .contact-block.contact-address {
     width: 100%;
     padding-top: 8px;
-    border-top: 1px solid #f0f0f0;
+    border-top: 1px solid var(--border-color);
     margin-top: 4px;
   }
   
   .contact-icon {
-    font-size: 13px;
     width: 16px;
-    flex-shrink: 0;
-    text-align: center;
+    height: 16px;
     margin-top: 2px;
-    line-height: 1;
+  }
+
+  .contact-icon svg {
+    width: 16px;
+    height: 16px;
   }
   
   .contact-text {
@@ -880,7 +975,7 @@ a.contact-value:hover {
   
   .contact-label {
     font-size: 11px;
-    color: #005700;
+    color: var(--primary-color);
     font-weight: 600;
     line-height: 1.3;
   }
@@ -888,13 +983,13 @@ a.contact-value:hover {
   .contact-value {
     font-size: 12px;
     line-height: 1.4;
-    color: #333;
+    color: var(--text-color);
     text-decoration: none;
     word-break: break-word;
   }
   
   a.contact-value:hover {
-    color: #005700;
+    color: var(--primary-color);
   }
 
   .contact-address .contact-value br {
@@ -903,10 +998,20 @@ a.contact-value:hover {
 }
 
 @media (max-width: 480px) {
-  .company-name {
-    font-size: 16px;
+  .logo {
+    align-items: flex-start;
   }
-  
+
+  .company-name {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  .contacts-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
   .company-subtitle {
     font-size: 10px;
   }
