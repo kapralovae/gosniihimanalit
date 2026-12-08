@@ -2,6 +2,9 @@
   <div class="admin-page">
     <div class="container">
       <h1>Админ-панель</h1>
+      <div v-if="notice.text" class="admin-notice" :class="{ 'admin-notice-error': notice.error }" role="status" aria-live="polite">
+        {{ notice.text }}
+      </div>
       
       <!-- Вход -->
       <div v-if="!authenticated" class="login-form">
@@ -164,7 +167,7 @@
           <div class="modal-product" @click.stop>
             <div class="modal-product-header">
               <h2>{{ editingProduct.id ? 'Редактировать товар' : 'Новый товар' }}</h2>
-              <button @click="closeProductModal" class="close-btn">✕</button>
+              <button @click="closeProductModal" class="close-btn" :disabled="productUploadState.loading">✕</button>
             </div>
 
             <div class="modal-product-body">
@@ -277,8 +280,18 @@
                   <label>Изображение товара</label>
                   <div class="image-upload-row">
                     <input v-model="editingProduct.image_url" placeholder="/uploads/имя-файла.webp или URL" />
-                    <button type="button" @click="uploadImage(editingProduct)" class="btn-upload">📤 Загрузить</button>
+                    <button type="button" @click="uploadImage(editingProduct)" class="btn-upload" :disabled="productUploadState.loading">
+                      <span v-if="productUploadState.loading" class="upload-spinner" aria-hidden="true"></span>
+                      {{ productUploadState.loading ? 'Загрузка…' : '📤 Загрузить' }}
+                    </button>
                   </div>
+                  <div v-if="productUploadState.loading" class="upload-progress-block" role="status" aria-live="polite">
+                    <div class="upload-progress-track" role="progressbar" :aria-valuenow="productUploadState.progress" aria-valuemin="0" aria-valuemax="100">
+                      <div class="upload-progress-fill" :style="{ width: productUploadState.progress + '%' }"></div>
+                    </div>
+                    <p class="upload-feedback">{{ productUploadState.progress < 100 ? 'Передача файла: ' + productUploadState.progress + '%' : 'Файл передан. Создаём превью…' }}</p>
+                  </div>
+                  <p v-else-if="productUploadState.message" class="upload-feedback" :class="{ 'upload-error': productUploadState.error }" role="status">{{ productUploadState.message }}</p>
                   <img v-if="editingProduct.image_url" :src="editingProduct.image_url" class="image-preview" alt="Превью" />
                 </div>
 
@@ -340,8 +353,8 @@
             </div>
 
             <div class="modal-product-footer">
-              <button @click="closeProductModal" class="btn-secondary">Отмена</button>
-              <button @click="saveProductFromModal" class="btn-primary">💾 Сохранить</button>
+              <button @click="closeProductModal" class="btn-secondary" :disabled="productUploadState.loading">Отмена</button>
+              <button @click="saveProductFromModal" class="btn-primary" :disabled="productUploadState.loading">💾 Сохранить</button>
             </div>
           </div>
         </div>
@@ -416,13 +429,23 @@
                 <label>Изображение</label>
                 <div class="image-upload-row">
                   <input v-model="item.image" placeholder="/uploads/имя-файла.webp или URL" />
-                  <button type="button" @click="uploadArendaImage(item)" class="btn-upload">📤 Загрузить</button>
+                  <button type="button" @click="uploadArendaImage(item)" class="btn-upload" :disabled="arendaUploadState.loading">
+                    <span v-if="arendaUploadState.loading && arendaUploadState.item === item" class="upload-spinner" aria-hidden="true"></span>
+                    {{ arendaUploadState.loading && arendaUploadState.item === item ? 'Загрузка…' : '📤 Загрузить' }}
+                  </button>
                 </div>
+                <div v-if="arendaUploadState.item === item && arendaUploadState.loading" class="upload-progress-block" role="status" aria-live="polite">
+                  <div class="upload-progress-track" role="progressbar" :aria-valuenow="arendaUploadState.progress" aria-valuemin="0" aria-valuemax="100">
+                    <div class="upload-progress-fill" :style="{ width: arendaUploadState.progress + '%' }"></div>
+                  </div>
+                  <p class="upload-feedback">{{ arendaUploadState.progress < 100 ? 'Передача файла: ' + arendaUploadState.progress + '%' : 'Файл передан. Ожидаем ответ сервера…' }}</p>
+                </div>
+                <p v-else-if="arendaUploadState.item === item && arendaUploadState.message" class="upload-feedback" :class="{ 'upload-error': arendaUploadState.error }" role="status">{{ arendaUploadState.message }}</p>
                 <img v-if="item.image" :src="item.image" class="image-preview" alt="Превью" />
               </div>
             </div>
             
-            <button @click="saveArenda(item)" class="btn-save-product">💾 Сохранить помещение</button>
+            <button @click="saveArenda(item)" class="btn-save-product" :disabled="arendaUploadState.loading && arendaUploadState.item === item">💾 Сохранить помещение</button>
           </div>
         </div>
 
@@ -708,17 +731,61 @@ const carousel = ref([])
 const books = ref([])
 const models3d = ref([])
 const editingProduct = ref(null)
+const productUploadState = ref({ loading: false, progress: 0, message: '', error: false })
+const arendaUploadState = ref({ item: null, loading: false, progress: 0, message: '', error: false })
+
+const notice = ref({ text: '', error: false })
+let noticeTimer
+function showNotice(message) {
+  const text = String(message ?? '')
+  notice.value = { text, error: text.startsWith('❌') || text.startsWith('Введите') }
+  if (import.meta.client) {
+    clearTimeout(noticeTimer)
+    noticeTimer = setTimeout(() => { notice.value = { text: '', error: false } }, 4000)
+  }
+}
+
+// Реальный процент отправки файла. После 100% ожидаем конвертацию WebP сервером.
+function uploadImageWithProgress(file, destination, onProgress) {
+  return new Promise((resolve, reject) => {
+    const request = new XMLHttpRequest()
+    request.open('POST', '/api/upload')
+    request.responseType = 'json'
+    request.upload.onprogress = (event) => {
+      if (event.lengthComputable && event.total > 0) {
+        onProgress(Math.min(100, Math.round(event.loaded * 100 / event.total)))
+      }
+    }
+    request.onload = () => {
+      const data = request.response
+      if (request.status >= 200 && request.status < 300 && data?.success) {
+        resolve(data)
+      } else {
+        reject(new Error(data?.statusMessage || data?.message || data?.error || `HTTP ${request.status}`))
+      }
+    }
+    request.onerror = () => reject(new Error('Ошибка сети при загрузке файла'))
+    request.onabort = () => reject(new Error('Загрузка прервана'))
+    const body = new FormData()
+    body.append('image', file)
+    body.append('destination', destination)
+    request.send(body)
+  })
+}
 
 function editProduct(product) {
+  productUploadState.value = { loading: false, progress: 0, message: '', error: false }
   editingProduct.value = JSON.parse(JSON.stringify(product))
 }
 
 function closeProductModal() {
+  if (productUploadState.value.loading) return
   editingProduct.value = null
 }
 
 async function saveProductFromModal() {
-  if (!editingProduct.value.title?.trim()) { alert('Введите название!'); return }
+  if (productUploadState.value.loading) return
+  if (!editingProduct.value.title?.trim()) { showNotice('Введите название!'); return }
   
   ;(editingProduct.value.tables || []).forEach(tbl => {
     ;(tbl.rows || []).forEach(row => {
@@ -734,10 +801,10 @@ async function saveProductFromModal() {
     } else {
       await $fetch('/api/products', { method: 'POST', body: editingProduct.value })
     }
-    alert('✅ Сохранено!')
     closeProductModal()
+    showNotice('✅ Товар сохранён')
     loadAll()
-  } catch (e) { alert('❌ ' + e.message) }
+  } catch (e) { showNotice('❌ ' + e.message) }
 }
 
 async function login() {
@@ -771,6 +838,7 @@ async function loadAll() {
 
 // ТОВАРЫ
 function addProduct() {
+  productUploadState.value = { loading: false, progress: 0, message: '', error: false }
   editingProduct.value = {
     id: null,
     title: '',
@@ -798,7 +866,7 @@ async function removeProduct(product) {
   try {
     await $fetch(`/api/products/${product.id}`, { method: 'DELETE' })
     loadAll()
-  } catch (e) { alert('❌ ' + e.message) }
+  } catch (e) { showNotice('❌ ' + e.message) }
 }
 
 function addSpec(product) {
@@ -810,21 +878,29 @@ function removeSpec(product, i) {
   product.specs.splice(i, 1)
 }
 
-async function uploadImage(product) {
+function uploadImage(product) {
+  if (productUploadState.value.loading) return
   const input = document.createElement('input')
   input.type = 'file'
-  input.accept = 'image/*'
+  input.accept = '.png,.jpg,.jpeg,.webp'
   input.onchange = async (e) => {
-    const file = e.target.files[0]
-    if (!file) return
-    const fd = new FormData()
-    fd.append('image', file)
-    fd.append('destination', 'products')
+    const file = e.target.files?.[0]
+    if (!file || productUploadState.value.loading) return
+
+    productUploadState.value = { loading: true, progress: 0, message: '', error: false }
     try {
-      const r = await $fetch('/api/upload', { method: 'POST', body: fd })
-      if (r.success) { product.image_url = r.url; alert('✅ Загружено!') }
-      else alert('❌ ' + r.error)
-    } catch (err) { alert('❌ ' + err.message) }
+      const r = await uploadImageWithProgress(file, 'products', (percent) => {
+        productUploadState.value.progress = percent
+      })
+      if (!r.success) throw new Error(r.error || 'Ошибка загрузки')
+      product.image_url = r.url
+      productUploadState.value.message = '✅ Изображение загружено. Сохраните товар, чтобы применить изменение.'
+    } catch (err) {
+      productUploadState.value.error = true
+      productUploadState.value.message = '❌ ' + (err?.data?.statusMessage || err?.statusMessage || err?.message || 'Не удалось загрузить изображение')
+    } finally {
+      productUploadState.value.loading = false
+    }
   }
   input.click()
 }
@@ -846,7 +922,7 @@ async function moveProduct(index, direction) {
     }
     loadAll()
   } catch (e) {
-    alert('❌ ' + e.message)
+    showNotice('❌ ' + e.message)
   }
 }
 
@@ -856,13 +932,13 @@ function addArenda() {
 }
 
 async function saveArenda(item) {
-  if (!item.name?.trim()) { alert('Введите название!'); return }
+  if (!item.name?.trim()) { showNotice('Введите название!'); return }
   try {
     if (item.id) await $fetch(`/api/arenda/${item.id}`, { method: 'PUT', body: item })
     else await $fetch('/api/arenda', { method: 'POST', body: item })
-    alert('✅ Сохранено!')
+    showNotice('✅ Сохранено!')
     loadAll()
-  } catch (e) { alert('❌ ' + e.message) }
+  } catch (e) { showNotice('❌ ' + e.message) }
 }
 
 async function removeArenda(item) {
@@ -878,25 +954,28 @@ function addFeature(item) {
 
 function removeFeature(item, i) { item.features.splice(i, 1) }
 
-async function uploadArendaImage(item) {
+function uploadArendaImage(item) {
+  if (arendaUploadState.value.loading) return
   const input = document.createElement('input')
   input.type = 'file'
-  input.accept = 'image/*'
+  input.accept = '.png,.jpg,.jpeg,.webp'
   input.onchange = async (e) => {
-    const file = e.target.files[0]
-    if (!file) return
-    const fd = new FormData()
-    fd.append('image', file)
+    const file = e.target.files?.[0]
+    if (!file || arendaUploadState.value.loading) return
+
+    arendaUploadState.value = { item, loading: true, progress: 0, message: '', error: false }
     try {
-      const r = await $fetch('/api/upload', { method: 'POST', body: fd })
-      if (r.success) {
-        item.image = r.url
-        alert('✅ Изображение загружено!')
-      } else {
-        alert('❌ ' + r.error)
-      }
+      const r = await uploadImageWithProgress(file, 'uploads', (percent) => {
+        arendaUploadState.value.progress = percent
+      })
+      if (!r.success) throw new Error(r.error || 'Ошибка загрузки')
+      item.image = r.url
+      arendaUploadState.value.message = '✅ Изображение загружено. Сохраните помещение, чтобы применить изменение.'
     } catch (err) {
-      alert('❌ ' + err.message)
+      arendaUploadState.value.error = true
+      arendaUploadState.value.message = '❌ ' + (err?.data?.statusMessage || err?.statusMessage || err?.message || 'Не удалось загрузить изображение')
+    } finally {
+      arendaUploadState.value.loading = false
     }
   }
   input.click()
@@ -908,13 +987,13 @@ function addVacancy() {
 }
 
 async function saveVacancy(item) {
-  if (!item.title?.trim()) { alert('Введите название!'); return }
+  if (!item.title?.trim()) { showNotice('Введите название!'); return }
   try {
     if (item.id) await $fetch(`/api/vacancies/${item.id}`, { method: 'PUT', body: item })
     else await $fetch('/api/vacancies', { method: 'POST', body: item })
-    alert('✅ Сохранено!')
+    showNotice('✅ Сохранено!')
     loadAll()
-  } catch (e) { alert('❌ ' + e.message) }
+  } catch (e) { showNotice('❌ ' + e.message) }
 }
 
 async function removeVacancy(item) {
@@ -934,8 +1013,8 @@ function removeRequirement(item, i) { item.requirements.splice(i, 1) }
 async function saveContacts() {
   try {
     await $fetch('/api/contacts', { method: 'PUT', body: contacts.value })
-    alert('✅ Сохранено!')
-  } catch (e) { alert('❌ ' + e.message) }
+    showNotice('✅ Сохранено!')
+  } catch (e) { showNotice('❌ ' + e.message) }
 }
 
 // БИБЛИОТЕКА
@@ -954,16 +1033,16 @@ function addBook() {
 }
 
 async function saveBook(book) {
-  if (!book.title?.trim()) { alert('Введите название!'); return }
+  if (!book.title?.trim()) { showNotice('Введите название!'); return }
   try {
     if (book.id) {
       await $fetch(`/api/books/${book.id}`, { method: 'PUT', body: book })
     } else {
       await $fetch('/api/books', { method: 'POST', body: book })
     }
-    alert('✅ Сохранено!')
+    showNotice('✅ Сохранено!')
     loadAll()
-  } catch (e) { alert('❌ ' + e.message) }
+  } catch (e) { showNotice('❌ ' + e.message) }
 }
 
 async function removeBook(book) {
@@ -971,7 +1050,7 @@ async function removeBook(book) {
   try {
     await $fetch(`/api/books/${book.id}`, { method: 'DELETE' })
     loadAll()
-  } catch (e) { alert('❌ ' + e.message) }
+  } catch (e) { showNotice('❌ ' + e.message) }
 }
 
 async function uploadBookFile(book) {
@@ -987,11 +1066,11 @@ async function uploadBookFile(book) {
       const r = await $fetch('/api/upload-book', { method: 'POST', body: fd })
       if (r.success) {
         book.file_url = r.url
-        alert('✅ Файл загружен!')
+        showNotice('✅ Файл загружен!')
       } else {
-        alert('❌ ' + r.error)
+        showNotice('❌ ' + r.error)
       }
-    } catch (err) { alert('❌ ' + err.message) }
+    } catch (err) { showNotice('❌ ' + err.message) }
   }
   input.click()
 }
@@ -1012,16 +1091,16 @@ function addModel3d() {
 }
 
 async function saveModel3d(model) {
-  if (!model.name?.trim()) { alert('Введите название!'); return }
+  if (!model.name?.trim()) { showNotice('Введите название!'); return }
   try {
     if (model.id) {
       await $fetch(`/api/models-3d/${model.id}`, { method: 'PUT', body: model })
     } else {
       await $fetch('/api/models-3d', { method: 'POST', body: model })
     }
-    alert('✅ Сохранено!')
+    showNotice('✅ Сохранено!')
     loadAll()
-  } catch (e) { alert('❌ ' + e.message) }
+  } catch (e) { showNotice('❌ ' + e.message) }
 }
 
 async function removeModel3d(model) {
@@ -1029,7 +1108,7 @@ async function removeModel3d(model) {
   try {
     await $fetch(`/api/models-3d/${model.id}`, { method: 'DELETE' })
     loadAll()
-  } catch (e) { alert('❌ ' + e.message) }
+  } catch (e) { showNotice('❌ ' + e.message) }
 }
 
 async function uploadModelFile(model) {
@@ -1047,11 +1126,11 @@ async function uploadModelFile(model) {
         model.file_url = r.url
         model.size = r.size
         model.format = r.format
-        alert('✅ Файл загружен!')
+        showNotice('✅ Файл загружен!')
       } else {
-        alert('❌ ' + r.error)
+        showNotice('❌ ' + r.error)
       }
-    } catch (err) { alert('❌ ' + err.message) }
+    } catch (err) { showNotice('❌ ' + err.message) }
   }
   input.click()
 }
@@ -1123,7 +1202,7 @@ const nonCarouselProducts = computed(() => {
 
 async function toggleCarousel(product, add) {
   if (!product.id) {
-    alert('Сначала сохраните товар!')
+    showNotice('Сначала сохраните товар!')
     return
   }
   
@@ -1139,7 +1218,7 @@ async function toggleCarousel(product, add) {
     await $fetch(`/api/products/${product.id}`, { method: 'PUT', body: product })
     loadAll()
   } catch (e) {
-    alert('❌ ' + e.message)
+    showNotice('❌ ' + e.message)
   }
 }
 
@@ -1161,7 +1240,7 @@ async function moveProductInCarousel(index, direction) {
     }
     loadAll()
   } catch (e) {
-    alert('❌ ' + e.message)
+    showNotice('❌ ' + e.message)
   }
 }
 onMounted(async () => {
@@ -1420,8 +1499,79 @@ h1 {
   transition: background 0.3s;
 }
 
-.btn-upload:hover {
+.btn-upload:hover:not(:disabled) {
   background: #003d00;
+}
+
+.btn-upload:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.upload-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 6px;
+  vertical-align: -2px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: upload-spin 0.7s linear infinite;
+}
+
+@keyframes upload-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .upload-spinner { animation: none; }
+}
+
+
+.admin-notice {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 5000;
+  max-width: min(390px, calc(100vw - 40px));
+  padding: 12px 18px;
+  border: 1px solid #a7d6b1;
+  border-radius: 8px;
+  background: #eaf8ed;
+  color: #155e30;
+  box-shadow: 0 6px 24px rgba(0,0,0,.12);
+  font-size: 14px;
+}
+.admin-notice-error {
+  background: #fff1f1;
+  color: #a71919;
+  border-color: #efb4b4;
+}
+.upload-progress-block { margin-top: 8px; }
+.upload-progress-track {
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  background: #e5e7eb;
+  border-radius: 999px;
+}
+.upload-progress-fill {
+  height: 100%;
+  width: 0;
+  background: #188548;
+  border-radius: inherit;
+  transition: width 150ms ease;
+}
+
+.upload-feedback {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #17613a;
+}
+
+.upload-feedback.upload-error {
+  color: #b91c1c;
 }
 
 .image-preview {
