@@ -19,6 +19,8 @@
               :src="service.image" 
               :alt="service.title" 
               class="service-image"
+              loading="lazy"
+              decoding="async"
             />
             <div v-else class="service-placeholder"><SiteIcon name="tools" :size="42" /></div>
           </div>

@@ -116,6 +116,8 @@ const isPaused = ref(false)
 let timer = null
 let scrollEndTimer = null
 let mounted = false
+let startupTimer = null
+let autoPlayReady = false
 
 // Такое же количество карточек, как у услуг
 const visibleCount = computed(() => {
@@ -215,6 +217,7 @@ function startTimer() {
   stopTimer()
 
   if (
+    autoPlayReady &&
     props.interval > 0 &&
     totalPages.value > 1 &&
     !isPaused.value
@@ -276,13 +279,29 @@ onMounted(() => {
   windowWidth.value = window.innerWidth
 
   window.addEventListener('resize', handleResize)
-  startTimer()
+
+  const enableAutoPlay = () => {
+    if (!mounted || autoPlayReady) return
+
+    startupTimer = setTimeout(() => {
+      if (!mounted) return
+      autoPlayReady = true
+      startTimer()
+    }, 3000)
+  }
+
+  if (document.readyState === 'complete') {
+    enableAutoPlay()
+  } else {
+    window.addEventListener('load', enableAutoPlay, { once: true })
+  }
 })
 
 onBeforeUnmount(() => {
   mounted = false
   stopTimer()
 
+  if (startupTimer !== null) clearTimeout(startupTimer)
   if (scrollEndTimer) clearTimeout(scrollEndTimer)
 
   window.removeEventListener('resize', handleResize)

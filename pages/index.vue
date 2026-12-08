@@ -69,6 +69,16 @@
 </template>
 
 <script setup>
+useHead({
+  link: [
+    {
+      rel: 'preload',
+      as: 'image',
+      href: '/images/academic-lab-bg.webp',
+      fetchpriority: 'high'
+    }
+  ]
+})
 import { productPreviewUrl } from '~/utils/productImage.js'
 import { computed } from 'vue'
 import ServicesCarousel from '~/components/ServicesCarousel.vue'
