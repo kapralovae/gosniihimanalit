@@ -24,6 +24,9 @@
               :src="slide.image"
               :alt="slide.title || 'Слайд'"
               class="carousel-image"
+              :loading="index < 3 ? 'eager' : 'lazy'"
+              decoding="async"
+              @error="restoreOriginalImage($event, slide.originalImage || slide.image)"
             />
             <div v-if="slide.title" class="slide-title">
               {{ slide.title }}
@@ -35,6 +38,9 @@
               :src="slide.image"
               :alt="slide.title || 'Слайд'"
               class="carousel-image"
+              :loading="index < 3 ? 'eager' : 'lazy'"
+              decoding="async"
+              @error="restoreOriginalImage($event, slide.originalImage || slide.image)"
             />
             <div v-if="slide.title" class="slide-title">
               {{ slide.title }}
@@ -52,15 +58,7 @@
       aria-label="Предыдущий слайд"
       @click="handlePrev"
     >
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-        <path
-          d="M15 18L9 12L15 6"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-      </svg>
+      <SiteIcon name="chevron-left" :size="24" />
     </button>
 
     <button
@@ -70,15 +68,7 @@
       aria-label="Следующий слайд"
       @click="handleNext"
     >
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-        <path
-          d="M9 6L15 12L9 18"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-      </svg>
+      <SiteIcon name="chevron-right" :size="24" />
     </button>
 
     <!-- Точки положения -->
@@ -97,6 +87,7 @@
 </template>
 
 <script setup>
+import { restoreOriginalImage } from '~/utils/productImage.js'
 import {
   ref,
   computed,
@@ -397,7 +388,7 @@ onBeforeUnmount(() => {
   color: #f3ebd9;
   background: transparent;
 
-  font-family: 'Noto Serif Display', serif;
+  font-family: 'PT Serif', serif;
   font-size: 1.15rem;
   font-weight: 400;
   font-variant-numeric: lining-nums;

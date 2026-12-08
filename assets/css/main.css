@@ -131,3 +131,157 @@ a {
     padding: 2rem 0;
   }
 }
+
+/* ==============================================
+   Академический стиль внутренних публичных страниц
+   Единые заголовки и палитра без вмешательства в
+   элементы управления, таблицы и логику компонентов.
+   ============================================== */
+:root {
+  --academic-green: #103d33;
+  --academic-green-dark: #0b2f27;
+  --academic-ivory: #f3ebd9;
+  --academic-graphite: #252a2c;
+  --academic-brass: #a49470;
+  --academic-divider: rgba(164, 148, 112, 0.55);
+}
+
+/* Светлый фон внутренних страниц; страницу контактов с фотографией не меняем. */
+.app-wrapper :is(
+  .products-page, .product-page, .services-page, .service-page,
+  .arenda-page, .kb-page, .history-page, .vacancies-page, .doc-page
+) {
+  background-color: var(--academic-ivory);
+  color: var(--academic-graphite);
+}
+
+/* У карточки продукции старый фон задан отдельным scoped-правилом. */
+.app-wrapper .product-page.product-page {
+  background-color: var(--academic-ivory);
+}
+
+/* Любые заголовки H1-H3 публичных страниц используют один шрифт.
+   Размеры сложных компонентов (например, калькуляторов) сохраняются. */
+.app-wrapper :is(
+  .products-page, .product-page, .services-page, .service-page,
+  .arenda-page, .kb-page, .history-page, .vacancies-page,
+  .doc-page, .contacts-page
+) :is(h1, h2, h3) {
+  font-family: 'PT Serif', Georgia, serif;
+  font-variant-numeric: lining-nums;
+}
+
+/* Единый H1: каталог, услуги, КБ, организация и карточка товара. */
+.app-wrapper :is(
+  .products-page, .product-page, .services-page, .service-page,
+  .arenda-page, .kb-page, .history-page, .vacancies-page,
+  .doc-page, .contacts-page
+) h1.page-title,
+.app-wrapper .product-page h1.product-title {
+  font-family: 'PT Serif', Georgia, serif;
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  font-weight: 400;
+  font-style: normal;
+  font-variant-numeric: lining-nums;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-align: left;
+  text-transform: none;
+  color: var(--academic-green);
+  border-bottom: 1px solid var(--academic-divider);
+  padding: 0 0 0.8rem;
+  margin: 0 0 2rem;
+  overflow-wrap: break-word;
+}
+
+/* У контактов фотографический фон, поэтому заголовки светлые. */
+.app-wrapper .contacts-page h1.page-title {
+  color: var(--academic-ivory);
+  border-bottom-color: rgba(243, 235, 217, 0.6);
+}
+
+/* H2/H3 разделов: меньший кегль и книжное начертание. */
+.app-wrapper :is(
+  .products-page, .product-page, .services-page, .service-page,
+  .arenda-page, .kb-page, .history-page, .vacancies-page,
+  .doc-page, .contacts-page
+) :is(
+  h2.section-title, h2.section-subtitle, h2.section-heading,
+  h2.service-title, h3.subsection-title
+),
+.app-wrapper .doc-page h2 {
+  font-family: 'PT Serif', Georgia, serif;
+  font-size: clamp(1.45rem, 2.15vw, 1.9rem);
+  font-style: normal;
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  text-align: left;
+  color: var(--academic-green);
+}
+
+/* Светлые подзаголовки в разделе «Контакты». */
+.app-wrapper .contacts-page.contacts-page :is(h2.section-title, h2.section-subtitle) {
+  color: var(--academic-ivory);
+}
+
+/* Названия карточек оставляем компактными, но согласуем шрифт и цвет. */
+.app-wrapper :is(
+  .products-page, .services-page, .service-page, .arenda-page,
+  .kb-page, .vacancies-page, .history-page, .contacts-page
+) :is(
+  .product-card h3.product-title, .service-item h2.service-title,
+  .section-card h2, .service-card h3, .card-title,
+  .calculator-card h3, .development-card h3,
+  .vacancy-card h2, .doc-card h3
+) {
+  font-family: 'PT Serif', Georgia, serif;
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--academic-green);
+}
+
+/* Для карточек услуг не применять размер крупного H2 раздела. */
+.app-wrapper .services-page .service-item h2.service-title {
+  font-size: 1.15rem;
+  margin-bottom: 0.3rem;
+}
+
+/* Хлебные крошки и нейтральные разделители. */
+.app-wrapper :is(
+  .products-page, .product-page, .services-page, .service-page,
+  .arenda-page, .kb-page, .history-page, .vacancies-page, .doc-page
+) .breadcrumb a {
+  color: var(--academic-green);
+}
+
+@media (max-width: 768px) {
+  .app-wrapper :is(
+    .products-page, .product-page, .services-page, .service-page,
+    .arenda-page, .kb-page, .history-page, .vacancies-page,
+    .doc-page, .contacts-page
+  ) h1.page-title,
+  .app-wrapper .product-page h1.product-title {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .app-wrapper :is(
+    .products-page, .product-page, .services-page, .service-page,
+    .arenda-page, .kb-page, .history-page, .vacancies-page,
+    .doc-page, .contacts-page
+  ) :is(
+    h2.section-title, h2.section-subtitle, h2.section-heading,
+    h2.service-title, h3.subsection-title
+  ),
+  .app-wrapper .doc-page h2 {
+    font-size: 1.4rem;
+  }
+
+  .app-wrapper .services-page .service-item h2.service-title {
+    font-size: 1.05rem;
+  }
+}

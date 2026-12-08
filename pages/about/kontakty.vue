@@ -21,7 +21,7 @@
             <div class="info-card">
               <div v-if="contacts?.show_address != 0">
                 <div class="contact-item">
-                  <span class="contact-icon">📍</span>
+                  <span class="contact-icon"><SiteIcon name="map-pin" :size="24" /></span>
                   <div>
                     <h4>{{ contacts?.address_label || 'Адрес' }}</h4>
                     <p v-html="formatAddress(contacts?.address)"></p>
@@ -31,7 +31,7 @@
               </div>
 
               <div class="contact-item">
-                <span class="contact-icon">📞</span>
+                <span class="contact-icon"><SiteIcon name="phone" :size="24" /></span>
                 <div>
                   <h4>{{ contacts?.commercial_label || 'Коммерческий отдел' }}</h4>
                   <p v-if="contacts?.commercial_phone">
@@ -46,7 +46,7 @@
               <div class="divider"></div>
 
               <div class="contact-item">
-                <span class="contact-icon">📞</span>
+                <span class="contact-icon"><SiteIcon name="phone" :size="24" /></span>
                 <div>
                   <h4>{{ contacts?.secretary_label || 'Секретарь' }}</h4>
                   <p v-if="contacts?.secretary_phone">
@@ -61,7 +61,7 @@
               <div class="divider"></div>
 
               <div class="contact-item">
-                <span class="contact-icon">🕐</span>
+                <span class="contact-icon"><SiteIcon name="clock" :size="24" /></span>
                 <div>
                   <h4>Режим работы</h4>
                   <p>Пн-Пт: 8:15 - 17:00</p>
@@ -145,7 +145,7 @@
               <h2 class="section-subtitle">Схема проезда</h2>
               <div class="info-card">
                 <div class="map-placeholder">
-                  <span class="map-icon">🗺️</span>
+                  <span class="map-icon"><SiteIcon name="map" :size="74" /></span>
                   <p>Карта проезда</p>
                   <button type="button" class="map-btn" @click="openMap">
                     Открыть в Яндекс.Картах
@@ -168,17 +168,17 @@
             <h3>Политика в области качества</h3>
             <p>Основные принципы и обязательства предприятия в области качества.</p>
             <button @click="showPolicy = true" class="download-btn">
-              🔍 Посмотреть политику
+              <SiteIcon name="search" :size="17" /> Посмотреть политику
             </button>
           </div> -->
 
           <!-- 2. Сертификат ИСО 9001 -->
           <div class="doc-card">
-            <div class="doc-icon">📜</div>
+            <div class="doc-icon"><SiteIcon name="file-text" :size="40" /></div>
             <h3>Сертификат ГОСТ Р ИСО 9001-2015</h3>
             <p>Система менеджмента качества. Орган по сертификации «Техцентр-Регистр».</p>
             <button @click="openCert('iso')" class="download-btn">
-              🔍 Посмотреть сертификат
+              <SiteIcon name="search" :size="17" /> Посмотреть сертификат
             </button>
           </div>
 
@@ -188,7 +188,7 @@
             <h3>Сертификат ГОСТ РВ 0015-002-2020</h3>
             <p>Система менеджмента качества. Орган по сертификации «Сыйфат».</p>
             <button @click="openCert('rv')" class="download-btn">
-              🔍 Посмотреть сертификат
+              <SiteIcon name="search" :size="17" /> Посмотреть сертификат
             </button>
           </div> -->
         </div>
@@ -197,7 +197,7 @@
       <!-- МОДАЛКА ПОЛИТИКИ -->
       <div v-if="showPolicy" class="modal-overlay" @click.self="showPolicy = false">
         <div class="modal-box">
-          <button class="modal-close" @click="showPolicy = false">✕</button>
+          <button class="modal-close" @click="showPolicy = false" aria-label="Закрыть"><SiteIcon name="close" :size="20" /></button>
           <div class="modal-scroll">
             <img src="/images/docs/policy-page-1.jpg" alt="Политика — стр 1" class="modal-img" />
             <img src="/images/docs/policy-page-2.jpg" alt="Политика — стр 2" class="modal-img" />
@@ -208,7 +208,7 @@
       <!-- МОДАЛКА СЕРТИФИКАТА -->
       <div v-if="showCert" class="modal-overlay" @click.self="showCert = false">
         <div class="modal-box">
-          <button class="modal-close" @click="showCert = false">✕</button>
+          <button class="modal-close" @click="showCert = false" aria-label="Закрыть"><SiteIcon name="close" :size="20" /></button>
           <div class="modal-scroll">
             <img 
               :src="activeCert === 'iso' ? '/images/certificates/sertificat-RU.31575.04.jpg' : '/images/certificates/sertificat-opk.ru.130020.jpg'" 
@@ -348,7 +348,7 @@ useHead({
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 87, 0, 0.25);
+  background: rgba(16, 61, 51, 0.25);
   z-index: 0;
 }
 
@@ -429,7 +429,7 @@ useHead({
 .info-card {
   background: #fff;
   border: 1px solid #e5e7eb;
-  border-left: 4px solid #005700;
+  border-left: 4px solid #103d33;
   border-radius: 8px;
   padding: 1.5rem;
   margin-bottom: 2rem;
@@ -456,7 +456,7 @@ useHead({
 }
 
 .contact-item a {
-  color: #005700;
+  color: #103d33;
   text-decoration: none;
 }
 
@@ -517,7 +517,7 @@ useHead({
 .form-select:focus,
 .form-textarea:focus {
   outline: none;
-  border-color: #005700;
+  border-color: #103d33;
 }
 
 .form-textarea {
@@ -531,7 +531,7 @@ useHead({
 
 .btn-primary {
   padding: 10px 24px;
-  background: #005700;
+  background: #103d33;
   color: #fff;
   border: none;
   border-radius: 6px;
@@ -542,7 +542,7 @@ useHead({
 }
 
 .btn-primary:hover {
-  background: #003d00;
+  background: #0b2f27;
 }
 
 .btn-primary:disabled {
@@ -562,8 +562,8 @@ useHead({
 }
 
 .btn-secondary:hover {
-  border-color: #005700;
-  color: #005700;
+  border-color: #103d33;
+  color: #103d33;
 }
 
 /* ==================== СОГЛАСИЕ ==================== */
@@ -585,19 +585,19 @@ useHead({
   margin-top: 3px;
   width: 16px;
   height: 16px;
-  accent-color: #005700;
+  accent-color: #103d33;
   flex-shrink: 0;
   cursor: pointer;
 }
 
 .consent-link {
-  color: #005700;
+  color: #103d33;
   text-decoration: underline;
   transition: color 0.3s;
 }
 
 .consent-link:hover {
-  color: #003d00;
+  color: #0b2f27;
 }
 
 /* ==================== КАРТА ==================== */
@@ -616,14 +616,15 @@ useHead({
 .map-icon {
   font-size: 80px;
   margin-bottom: 1rem;
+  color: var(--academic-green, #103d33);
 }
 
 .map-btn {
   margin-top: 1rem;
   padding: 10px 20px;
   background: transparent;
-  color: #005700;
-  border: 2px solid #005700;
+  color: #103d33;
+  border: 2px solid #103d33;
   border-radius: 6px;
   font-size: 14px;
   cursor: pointer;
@@ -631,7 +632,7 @@ useHead({
 }
 
 .map-btn:hover {
-  background: #005700;
+  background: #103d33;
   color: #fff;
 }
 
@@ -663,17 +664,21 @@ useHead({
 }
 
 .doc-card:hover {
-  border-color: #005700;
-  box-shadow: 0 8px 24px rgba(0, 87, 0, 0.1);
+  border-color: #103d33;
+  box-shadow: 0 8px 24px rgba(16, 61, 51, 0.1);
 }
 
 .doc-icon {
-  font-size: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  color: #103d33;
 }
 
 .doc-card h3 {
   font-size: 1.1rem;
-  color: #005700;
+  color: #103d33;
   margin: 0;
 }
 
@@ -688,7 +693,7 @@ useHead({
   display: inline-block;
   margin-top: 10px;
   padding: 10px 20px;
-  background: #005700;
+  background: #103d33;
   color: #fff;
   border: none;
   border-radius: 6px;
@@ -699,7 +704,7 @@ useHead({
 }
 
 .download-btn:hover {
-  background: #003d00;
+  background: #0b2f27;
 }
 
 /* ==================== МОДАЛКИ ==================== */
@@ -779,8 +784,8 @@ useHead({
 .cert-tab {
   padding: 10px 20px;
   background: #f0f5f0;
-  color: #005700;
-  border: 1px solid #005700;
+  color: #103d33;
+  border: 1px solid #103d33;
   border-radius: 6px;
   cursor: pointer;
   font-size: 14px;
@@ -793,7 +798,7 @@ useHead({
 }
 
 .cert-tab.active {
-  background: #005700;
+  background: #103d33;
   color: #fff;
 }
 

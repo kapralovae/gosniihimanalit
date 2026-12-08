@@ -8,7 +8,7 @@
           Извините, но запрашиваемая страница не существует или была перемещена.
         </p>
         <button type="button" class="back-button" @click="navigateTo('/')">
-          <span class="home-icon">🏠</span>
+          <span class="home-icon"><SiteIcon name="home" :size="20" /></span>
           Вернуться на главную
         </button>
       </div>

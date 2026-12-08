@@ -28,7 +28,7 @@
                 class="nav-link"
                 :class="{ 'active': $route.path.startsWith('/uslugi') }"
               >
-                Услуги <span class="arrow">▼</span>
+                Услуги <SiteIcon class="arrow" name="chevron-down" :size="13" />
               </NuxtLink>
               <div class="dropdown-menu">
                 <NuxtLink v-for="service in services" :key="service.path" :to="service.path" class="dropdown-item">
@@ -44,7 +44,7 @@
                 class="nav-link"
                 :class="{ 'active': $route.path.startsWith('/konstruktorskoe-byuro') }"
               >
-                Конструкторское бюро <span class="arrow">▼</span>
+                Конструкторское бюро <SiteIcon class="arrow" name="chevron-down" :size="13" />
               </NuxtLink>
               <div class="dropdown-menu">
                 <NuxtLink to="/konstruktorskoe-byuro/centr-razrabotki-crtshk" class="dropdown-item">
@@ -54,7 +54,7 @@
                 <!-- Полезное для инженера с подменю -->
                 <div class="dropdown-submenu">
                   <NuxtLink to="/konstruktorskoe-byuro/spravochnik-inzhenera" class="dropdown-item">
-                    Полезное для инженера <span class="arrow-right">›</span>
+                    Полезное для инженера <SiteIcon class="arrow-right" name="chevron-right" :size="14" />
                   </NuxtLink>
                   <div class="submenu">
                     <NuxtLink 
@@ -94,7 +94,7 @@
                 class="nav-link"
                 :class="{ 'active': $route.path.startsWith('/about') }"
               >
-                Об организации <span class="arrow">▼</span>
+                Об организации <SiteIcon class="arrow" name="chevron-down" :size="13" />
               </NuxtLink>
               <div class="dropdown-menu">
                 <NuxtLink to="/about/kontakty" class="dropdown-item">Контакты</NuxtLink>
@@ -193,9 +193,9 @@
               <span class="sparkle sparkle-5"></span>
             </NuxtLink>
             <div class="logo-text">
-              <span class="company-parent">ГК «Ростех»</span>
-              <span class="company-name">{{ contacts?.site_title || 'АО «Государственный научно-исследовательский химико-аналитический институт»' }}</span>
-              <span class="company-subtitle">{{ contacts?.hero_title || 'Приборы. Химический контроль. Услуги' }}</span>
+              <span class="company-parent">Государственная корпорация Ростех</span>
+              <span class="company-name">{{ contacts?.site_title || 'Государственный научно-исследовательский химико-аналитический институт' }}</span>
+              <span class="company-subtitle">{{ contacts?.hero_title || 'АО «ГосНИИхиманалит»' }}</span>
               <!-- <img src="/images/hima-300x200.svg" alt="Лого ХИМА"> -->
             </div>
           </div>
@@ -204,11 +204,7 @@
             <div class="contacts-row">
               <!-- Коммерческий отдел -->
               <div class="contact-block">
-                <span class="contact-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.8 12.8 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                  </svg>
-                </span>
+                <span class="contact-icon" aria-hidden="true"><SiteIcon name="phone" :size="19" /></span>
                 <div class="contact-text">
                   <span class="contact-label">{{ contacts?.commercial_label || 'Коммерческий отдел' }}:</span>
                   <a v-if="contacts?.commercial_phone" :href="'tel:' + contacts.commercial_phone.replace(/[^0-9+]/g, '')" class="contact-value">
@@ -222,11 +218,7 @@
               
               <!-- Секретарь -->
               <div class="contact-block">
-                <span class="contact-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.8 12.8 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                  </svg>
-                </span>
+                <span class="contact-icon" aria-hidden="true"><SiteIcon name="phone" :size="19" /></span>
                 <div class="contact-text">
                   <span class="contact-label">{{ contacts?.secretary_label || 'Секретарь' }}:</span>
                   <a v-if="contacts?.secretary_phone" :href="'tel:' + contacts.secretary_phone.replace(/[^0-9+]/g, '')" class="contact-value">
@@ -241,12 +233,7 @@
             
             <!-- Адрес -->
             <div v-if="contacts?.show_address != 0" class="contact-block contact-address">
-              <span class="contact-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
-                    <circle cx="12" cy="10" r="2.5" />
-                  </svg>
-                </span>
+              <span class="contact-icon" aria-hidden="true"><SiteIcon name="map-pin" :size="19" /></span>
               <div class="contact-text">
                 <span class="contact-label">{{ contacts?.address_label || 'Адрес' }}:</span>
                 <span class="contact-value" v-html="formatAddress(contacts?.address, isMobile)"></span>
@@ -341,7 +328,7 @@ function formatAddress(address, isMobile = false) {
   --brass-color: var(--academic-brass, #a49470);
 
   background: var(--bg-light);
-  font-family: 'Noto Serif Display', serif;
+  font-family: 'PT Serif', serif;
   font-variant-numeric: lining-nums;
 }
 
@@ -690,8 +677,9 @@ function formatAddress(address, isMobile = false) {
 .logo-text {
   display: flex;
   flex-direction: column;
-  max-width: 550px;
-  justify-content: center;
+  max-width: 600px;
+  justify-content: space-around;
+  text-align: center;
 }
 
 /* .logo-text img {
@@ -704,8 +692,8 @@ function formatAddress(address, isMobile = false) {
 } */
 
 .company-parent {
-  font-size: 16px;
-  color: #746e62;
+  font-size: 18px;
+  color: var(--text-color);
   font-weight: 600;
   line-height: 1.2;
   margin-bottom: 2px;
@@ -713,7 +701,7 @@ function formatAddress(address, isMobile = false) {
 }
 
 .company-name {
-  font-size: 22px;
+  font-size: 26px;
   font-weight: 700;
   line-height: 1.2;
   white-space: normal;
@@ -722,8 +710,9 @@ function formatAddress(address, isMobile = false) {
 }
 
 .company-subtitle {
-  font-size: 14px;
-  color: #746e62;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--primary-color);
 }
 
 /* Контакты — в ряд на десктопе */
@@ -797,7 +786,7 @@ a.contact-value:hover {
 .company-subtitle,
 .contact-label,
 .contact-value {
-  font-family: 'Noto Serif Display', serif;
+  font-family: 'PT Serif', serif;
   font-variant-numeric: lining-nums;
 }
 

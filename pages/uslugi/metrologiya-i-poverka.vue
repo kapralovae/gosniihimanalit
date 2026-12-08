@@ -276,11 +276,11 @@
         <h2 class="contacts-title">По вопросам метрологии и поверки</h2>
         <div class="contacts-info">
           <a href="tel:+78127866159" class="contact-item">
-            <span class="contact-icon">📞</span>
+            <span class="contact-icon"><SiteIcon name="phone" :size="19" /></span>
             <span>+7 (812) 786-61-59</span>
           </a>
           <a href="mailto:mail@himanalit.ru" class="contact-item">
-            <span class="contact-icon">✉️</span>
+            <span class="contact-icon"><SiteIcon name="mail" :size="19" /></span>
             <span>mail@himanalit.ru</span>
           </a>
         </div>
@@ -343,7 +343,7 @@ const certificates2 = [
 }
 
 .breadcrumb a {
-  color: #005700;
+  color: #103d33;
   text-decoration: none;
 }
 
@@ -368,7 +368,7 @@ const certificates2 = [
 .page-title {
   font-size: 2.5rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   margin-bottom: 0.75rem;
 }
 
@@ -394,8 +394,8 @@ const certificates2 = [
 }
 
 .service-block:hover {
-  box-shadow: 0 8px 24px rgba(0, 87, 0, 0.08);
-  border-color: #005700;
+  box-shadow: 0 8px 24px rgba(16, 61, 51, 0.08);
+  border-color: #103d33;
 }
 
 .service-block.compact {
@@ -410,7 +410,7 @@ const certificates2 = [
 .service-title {
   font-size: 1.35rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   line-height: 1.3;
 }
 
@@ -525,7 +525,7 @@ const certificates2 = [
   content: '▸';
   position: absolute;
   left: 0;
-  color: #005700;
+  color: #103d33;
   font-weight: bold;
   font-size: 1rem;
 }
@@ -535,7 +535,7 @@ const certificates2 = [
   margin-top: 1rem;
   padding: 1rem 1.25rem;
   background: #f0f5f0;
-  border-left: 4px solid #005700;
+  border-left: 4px solid #103d33;
   border-radius: 6px;
   color: #333;
   line-height: 1.6;
@@ -543,13 +543,13 @@ const certificates2 = [
 }
 
 .service-note strong {
-  color: #005700;
+  color: #103d33;
 }
 
 /* Контакты */
 .contacts-block {
   margin-top: 3rem;
-  background: linear-gradient(135deg, #005700, #003d00);
+  background: linear-gradient(135deg, #103d33, #0b2f27);
   color: #fff;
   border-radius: 12px;
   padding: 2rem;
@@ -591,7 +591,7 @@ const certificates2 = [
 /* Аккредитация */
 .accreditation-info {
   background: #f0f5f0;
-  border-left: 4px solid #005700;
+  border-left: 4px solid #103d33;
   border-radius: 6px;
   padding: 1rem 1.25rem;
   margin-bottom: 1.25rem;
@@ -609,7 +609,7 @@ const certificates2 = [
 }
 
 .accreditation-link {
-  color: #005700;
+  color: #103d33;
   font-weight: 600;
   text-decoration: none;
   word-break: break-all;
@@ -623,13 +623,13 @@ const certificates2 = [
 .subsection-title {
   font-size: 1.1rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   margin: 1.5rem 0 0.75rem 0;
 }
 
 /* Таблицы */
 .specs-table-wrapper {
-  border: 2px solid #005700;
+  border: 2px solid #103d33;
   border-radius: 6px;
   overflow: hidden;
   margin-bottom: 1rem;
@@ -648,10 +648,10 @@ const certificates2 = [
 .specs-table th {
   padding: 10px 14px;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   text-align: left;
-  border-bottom: 1px solid #005700;
-  border-right: 1px solid #005700;
+  border-bottom: 1px solid #103d33;
+  border-right: 1px solid #103d33;
 }
 
 .specs-table th:last-child {

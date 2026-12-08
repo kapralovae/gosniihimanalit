@@ -17,14 +17,10 @@
     </div>
     
     <button type="button" class="carousel-arrow left" @click="handlePrev" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave" aria-label="Предыдущий">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-        <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+      <SiteIcon name="chevron-left" :size="24" />
     </button>
     <button type="button" class="carousel-arrow right" @click="handleNext" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave" aria-label="Следующий">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-        <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+      <SiteIcon name="chevron-right" :size="24" />
     </button>
   </div>
 </template>

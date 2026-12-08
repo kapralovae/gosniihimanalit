@@ -20,16 +20,19 @@
       <!-- Список продуктов -->
       <div v-else class="products-grid">
         <NuxtLink 
-          v-for="product in products" 
+          v-for="(product, index) in products" 
           :key="product.id"
           :to="getProductLink(product)"
           class="product-card"
         >
           <div class="product-image-wrapper">
             <img 
-              :src="product.image_url || '/images/placeholder.svg'" 
+              :src="productPreviewUrl(product.image_url) || '/images/placeholder.svg'" 
               :alt="product.title || 'Товар'" 
               class="product-image"
+              :loading="index < 3 ? 'eager' : 'lazy'"
+              decoding="async"
+              @error="restoreOriginalImage($event, product.image_url)"
             />
           </div>
           
@@ -41,7 +44,7 @@
             </p>
             
             <!-- Особенности — первые 3 -->
-            <div v-if="product.features && product.features.length" class="product-tags">
+            <!-- <div v-if="product.features && product.features.length" class="product-tags">
               <span 
                 v-for="(feature, index) in product.features.slice(0, 3)" 
                 :key="index"
@@ -52,7 +55,7 @@
               <span v-if="product.features.length > 3" class="product-tag product-tag-more">
                 +{{ product.features.length - 3 }}
               </span>
-            </div>
+            </div> -->
             
             <div class="product-actions">
               <span class="details-link">
@@ -68,6 +71,7 @@
 
 
 <script setup>
+import { productPreviewUrl, restoreOriginalImage } from '~/utils/productImage.js'
 useSeoMeta({
   title: 'Продукция — приборы химического контроля | ГосНИИХиманалит',
   description: 'Продукция АО «ГосНИИХиманалит»: приборы газового и химического контроля, газоопределители, газосигнализаторы и измерительное оборудование.'
@@ -105,7 +109,7 @@ function getProductLink(product) {
 .page-title {
   font-size: 2.5rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   margin-bottom: 2rem;
   text-align: center;
 }
@@ -139,7 +143,7 @@ function getProductLink(product) {
 .product-card:hover {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   transform: translateY(-5px);
-  border-color: #005700;
+  border-color: #103d33;
 }
 
 .product-image-wrapper {
@@ -164,6 +168,7 @@ function getProductLink(product) {
   flex: 1;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
 }
 
 .product-title {
@@ -206,8 +211,8 @@ function getProductLink(product) {
 .product-tag {
   padding: 4px 10px;
   background: #f0f5f0;
-  color: #005700;
-  border: 1px solid #005700;
+  color: #103d33;
+  border: 1px solid #103d33;
   border-radius: 4px;
   font-size: 12px;
 }
@@ -218,14 +223,14 @@ function getProductLink(product) {
 }
 
 .details-link {
-  color: #005700;
+  color: #103d33;
   font-weight: 600;
   font-size: 14px;
   transition: color 0.3s;
 }
 
 .product-card:hover .details-link {
-  color: #4cc94a;
+  color: #386357;
 }
 
 @media (max-width: 1024px) {

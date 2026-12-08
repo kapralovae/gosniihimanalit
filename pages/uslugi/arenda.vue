@@ -87,11 +87,11 @@
         <h2 class="section-title">По вопросам аренды</h2>
         <div class="contacts-info">
           <div class="contact-item">
-            <span>📞</span>
+            <span><SiteIcon name="phone" :size="20" /></span>
             <a href="tel:+78122522245">+7 (812) 252-22-45</a>
           </div>
           <div class="contact-item">
-            <span>✉️</span>
+            <span><SiteIcon name="mail" :size="20" /></span>
             <a href="mailto:marketing@himanalit.ru">marketing@himanalit.ru</a>
           </div>
         </div>
@@ -102,7 +102,7 @@
         <div class="modal-content" @click.stop>
           <div class="modal-header">
             <h2>{{ selectedItem?.name }}</h2>
-            <button class="close-btn" @click="dialogVisible = false">✕</button>
+            <button class="close-btn" @click="dialogVisible = false" aria-label="Закрыть"><SiteIcon name="close" :size="20" /></button>
           </div>
           
           <div v-if="selectedItem" class="modal-body">
@@ -170,10 +170,10 @@
           
           <div class="modal-footer">
             <a href="tel:+78122522245" class="btn-secondary">
-              📞 Позвонить
+              <SiteIcon name="phone" :size="17" /> Позвонить
             </a>
             <a href="mailto:marketing@himanalit.ru" class="btn-primary">
-              ✉️ Запросить
+              <SiteIcon name="mail" :size="17" /> Запросить
             </a>
           </div>
         </div>
@@ -228,7 +228,7 @@ function showDetails(item) {
 .page-title {
   font-size: 2.5rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   margin-bottom: 2rem;
   text-align: center;
 }
@@ -263,7 +263,7 @@ function showDetails(item) {
 .arenda-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  border-color: #005700;
+  border-color: #103d33;
 }
 
 .arenda-card.rented {
@@ -367,8 +367,8 @@ function showDetails(item) {
 .feature-tag {
   padding: 2px 10px;
   background: #f0f9f0;
-  color: #005700;
-  border: 1px solid #005700;
+  color: #103d33;
+  border: 1px solid #103d33;
   border-radius: 4px;
   font-size: 12px;
 }
@@ -385,12 +385,12 @@ function showDetails(item) {
 .card-price {
   font-size: 1.1rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
 }
 
 .btn-primary {
   padding: 8px 20px;
-  background: #005700;
+  background: #103d33;
   color: #fff;
   border: none;
   border-radius: 6px;
@@ -402,7 +402,7 @@ function showDetails(item) {
 }
 
 .btn-primary:hover {
-  background: #003d00;
+  background: #0b2f27;
 }
 
 /* Контакты */
@@ -416,7 +416,7 @@ function showDetails(item) {
 .section-title {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   margin-bottom: 1rem;
 }
 
@@ -434,7 +434,7 @@ function showDetails(item) {
 }
 
 .contact-item a {
-  color: #005700;
+  color: #103d33;
   text-decoration: none;
 }
 
@@ -531,7 +531,7 @@ function showDetails(item) {
 .modal-section h3 {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   margin-bottom: 0.5rem;
 }
 
@@ -578,7 +578,7 @@ function showDetails(item) {
   padding: 1rem 1.25rem;
   background: #f0f9f0;
   border-radius: 8px;
-  border-left: 4px solid #005700;
+  border-left: 4px solid #103d33;
 }
 
 .price-label {
@@ -589,7 +589,7 @@ function showDetails(item) {
 .price-value {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
 }
 
 .modal-footer {
@@ -622,8 +622,8 @@ function showDetails(item) {
 }
 
 .btn-secondary:hover {
-  border-color: #005700;
-  color: #005700;
+  border-color: #103d33;
+  color: #103d33;
 }
 
 @media (max-width: 1024px) {

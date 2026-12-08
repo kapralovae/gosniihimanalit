@@ -20,7 +20,7 @@
         <!-- Поиск и фильтры -->
         <div class="search-section">
           <div class="search-input-wrapper">
-            <span class="search-icon">🔍</span>
+            <span class="search-icon"><SiteIcon name="search" :size="19" /></span>
             <input
               v-model="searchQuery"
               type="text"
@@ -75,7 +75,7 @@
             class="model-card"
           >
             <div class="model-preview">
-              <span class="model-icon">📦</span>
+              <span class="model-icon"><SiteIcon name="box" :size="58" /></span>
               <span class="model-format">{{ model.format }}</span>
             </div>
             
@@ -84,8 +84,8 @@
               <p>{{ model.description }}</p>
               
               <div class="model-meta">
-                <span class="meta-item">📄 {{ model.size }}</span>
-                <span class="meta-item">⬇️ {{ model.downloads }}</span>
+                <span class="meta-item"><SiteIcon name="file-text" :size="16" /> {{ model.size }}</span>
+                <span class="meta-item"><SiteIcon name="download" :size="16" /> {{ model.downloads }}</span>
               </div>
               
               <div class="model-actions">
@@ -94,7 +94,7 @@
                   class="download-btn"
                   @click="downloadModel(model)"
                 >
-                  📥 Скачать
+                  <SiteIcon name="download" :size="17" /> Скачать
                 </button>
               </div>
             </div>
@@ -228,7 +228,7 @@ useHead({
 }
 
 .breadcrumb a {
-  color: #005700;
+  color: #103d33;
   text-decoration: none;
 }
 
@@ -247,7 +247,7 @@ useHead({
 .page-title {
   font-size: 2.5rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   margin-bottom: 2rem;
   text-align: center;
 }
@@ -262,7 +262,7 @@ useHead({
 .section-subtitle {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #005700;
+  color: #103d33;
   margin: 2rem 0 1rem;
 }
 
@@ -294,7 +294,7 @@ useHead({
 
 .search-input:focus {
   outline: none;
-  border-color: #005700;
+  border-color: #103d33;
 }
 
 .filters {
@@ -314,7 +314,7 @@ useHead({
 
 .filter-select:focus {
   outline: none;
-  border-color: #005700;
+  border-color: #103d33;
 }
 
 /* Сетка моделей */
@@ -336,7 +336,7 @@ useHead({
 .model-card:hover {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   transform: translateY(-5px);
-  border-color: #005700;
+  border-color: #103d33;
 }
 
 .model-preview {
@@ -356,7 +356,7 @@ useHead({
   position: absolute;
   top: 10px;
   right: 10px;
-  background: #005700;
+  background: #103d33;
   color: #fff;
   padding: 2px 8px;
   border-radius: 4px;
@@ -401,7 +401,7 @@ useHead({
 .download-btn {
   flex: 1;
   padding: 8px;
-  background: #005700;
+  background: #103d33;
   color: #fff;
   border: none;
   border-radius: 4px;
@@ -411,7 +411,7 @@ useHead({
 }
 
 .download-btn:hover {
-  background: #003d00;
+  background: #0b2f27;
 }
 
 /* Форматы */
@@ -430,7 +430,7 @@ useHead({
 }
 
 .format-card h4 {
-  color: #005700;
+  color: #103d33;
   margin-bottom: 0.5rem;
 }
 

@@ -22,9 +22,11 @@
             <div class="product-image-wrapper">
               <img 
                 v-if="product.image_url" 
-                :src="product.image_url" 
+                :src="productPreviewUrl(product.image_url)" 
                 :alt="product.title"
                 class="product-image"
+                decoding="async"
+                @error="restoreOriginalImage($event, product.image_url)"
               />
               <div v-else class="product-placeholder">
                 <el-icon :size="80"><Picture /></el-icon>
@@ -172,6 +174,7 @@
 </template>
 
 <script setup>
+import { productPreviewUrl, restoreOriginalImage } from '~/utils/productImage.js'
 const route = useRoute()
 const slug = route.params.slug
 
@@ -269,7 +272,7 @@ function renderRows(rows) {
 }
 
 .breadcrumb a {
-  color: #005700;
+  color: #103d33;
   text-decoration: none;
 }
 
@@ -296,7 +299,7 @@ function renderRows(rows) {
 .product-title {
   font-size: 2rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   text-align: center;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -361,7 +364,7 @@ function renderRows(rows) {
 .section-heading {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   text-align: center;
   margin-bottom: 1rem;
 }
@@ -406,12 +409,12 @@ function renderRows(rows) {
 }
 
 .certificates-text strong {
-  color: #005700;
+  color: #103d33;
 }
 
 /* Таблица характеристик (specs и tables) */
 .specs-table-wrapper {
-  border: 2px solid #005700;
+  border: 2px solid #103d33;
   border-radius: 4px;
   overflow: hidden;
 }
@@ -426,7 +429,7 @@ function renderRows(rows) {
   padding: 8px 14px;
   font-size: 0.95rem;
   vertical-align: middle;
-  border: 1px solid #005700 !important;
+  border: 1px solid #103d33 !important;
 }
 
 .specs-table tr:last-child td {
@@ -440,7 +443,7 @@ function renderRows(rows) {
 
 /* Возвращаем границы для объединённых ячеек */
 .specs-table td[colspan] {
-  border-right: 1px solid #005700 !important;
+  border-right: 1px solid #103d33 !important;
 }
 
 
@@ -457,7 +460,7 @@ function renderRows(rows) {
   text-align: center;
   font-weight: 500;
   padding: 8px 14px;
-  border-right: 1px solid #005700;
+  border-right: 1px solid #103d33;
 }
 
 .spec-value {
@@ -469,7 +472,7 @@ function renderRows(rows) {
 
 .spec-group-header {
   background: #d9e8d9;
-  color: #005700;
+  color: #103d33;
   font-weight: 700;
   text-align: center;
   padding: 10px 14px;
@@ -500,7 +503,7 @@ function renderRows(rows) {
 
 .btn-primary {
   padding: 14px 28px;
-  background: #005700;
+  background: #103d33;
   color: #fff;
   text-decoration: none;
   border-radius: 6px;
@@ -511,7 +514,7 @@ function renderRows(rows) {
 }
 
 .btn-primary:hover {
-  background: #003d00;
+  background: #0b2f27;
 }
 
 .btn-secondary {
@@ -527,8 +530,8 @@ function renderRows(rows) {
 }
 
 .btn-secondary:hover {
-  border-color: #005700;
-  color: #005700;
+  border-color: #103d33;
+  color: #103d33;
 }
 
 .not-found {

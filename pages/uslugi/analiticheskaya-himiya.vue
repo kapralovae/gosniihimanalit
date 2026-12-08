@@ -97,13 +97,13 @@
         <h2 class="section-subtitle">Химический анализ</h2>
         <div class="info-card">
           <ul class="capabilities-list">
-            <li><span class="list-icon">✓</span>Воздух рабочей зоны</li>
-            <li><span class="list-icon">✓</span>Атмосферный воздух, включая воздух замкнутых помещений жилых и общественных зданий, селитебной территории, дворовых территорий и жилых застроек, улиц, дорог</li>
-            <li><span class="list-icon">✓</span>Питьевая вода, включая расфасованную в емкости (минеральной), централизованных систем водоснабжения, систем горячего водоснабжения, нецентрализованных систем водоснабжения (скважин и колодцев)</li>
-            <li><span class="list-icon">✓</span>Природная вода, включая поверхностную, подземную, морскую, источники водоснабжения, грунтовую, плавательных бассейнов и аквапарков, снежный покров, атмосферные осадки</li>
-            <li><span class="list-icon">✓</span>Сточная вода, включая очищенную, промышленную, ливневую, хозяйственно-бытовую воду</li>
-            <li><span class="list-icon">✓</span>Грунт — включая горные породы, почвы, техногенные образования (в том числе отходы производства и потребления), органические удобрения (компосты), торфы, строительные конструкции, водные вытяжки материалов различного состава, твердые объекты окружающей среды, а также производственные и бытовые отходы</li>
-            <li><span class="list-icon">✓</span>Донные отложения — включая илы, шлам сточных вод, осадки (в том числе сброженные), осадок сточных вод, водные вытяжки материалов различного состава, твердые объекты окружающей среды</li>
+            <li><span class="list-icon"><SiteIcon name="check" :size="17" /></span>Воздух рабочей зоны</li>
+            <li><span class="list-icon"><SiteIcon name="check" :size="17" /></span>Атмосферный воздух, включая воздух замкнутых помещений жилых и общественных зданий, селитебной территории, дворовых территорий и жилых застроек, улиц, дорог</li>
+            <li><span class="list-icon"><SiteIcon name="check" :size="17" /></span>Питьевая вода, включая расфасованную в емкости (минеральной), централизованных систем водоснабжения, систем горячего водоснабжения, нецентрализованных систем водоснабжения (скважин и колодцев)</li>
+            <li><span class="list-icon"><SiteIcon name="check" :size="17" /></span>Природная вода, включая поверхностную, подземную, морскую, источники водоснабжения, грунтовую, плавательных бассейнов и аквапарков, снежный покров, атмосферные осадки</li>
+            <li><span class="list-icon"><SiteIcon name="check" :size="17" /></span>Сточная вода, включая очищенную, промышленную, ливневую, хозяйственно-бытовую воду</li>
+            <li><span class="list-icon"><SiteIcon name="check" :size="17" /></span>Грунт — включая горные породы, почвы, техногенные образования (в том числе отходы производства и потребления), органические удобрения (компосты), торфы, строительные конструкции, водные вытяжки материалов различного состава, твердые объекты окружающей среды, а также производственные и бытовые отходы</li>
+            <li><span class="list-icon"><SiteIcon name="check" :size="17" /></span>Донные отложения — включая илы, шлам сточных вод, осадки (в том числе сброженные), осадок сточных вод, водные вытяжки материалов различного состава, твердые объекты окружающей среды</li>
           </ul>
         </div>
         
@@ -111,13 +111,13 @@
         <h2 class="section-subtitle">Физические факторы</h2>
         <div class="info-card">
           <ul class="capabilities-list">
-            <li><span class="list-icon">✓</span>Электромагнитное излучение (ЭМИ), магнитное и электрическое поле промышленной частоты, радиочастотного диапазона</li>
-            <li><span class="list-icon">✓</span>Вибрация (общая и локальная)</li>
-            <li><span class="list-icon">✓</span>Световая среда (освещенность, уровень пульсации, блесткость)</li>
-            <li><span class="list-icon">✓</span>Звуковая среда (инфразвук, ультразвук; производственный шум и звук слышимого диапазона)</li>
-            <li><span class="list-icon">✓</span>Аэроионный состав воздуха</li>
-            <li><span class="list-icon">✓</span>Микроклимат в теплый и холодный период (влажность, скорость движения воздуха, температура, тепловая нагрузка среды (ТНС-индекс), уровень инфракрасного (теплового) излучения)</li>
-            <li><span class="list-icon">✓</span>Ультрафиолетовое (УФ) излучение</li>
+            <li><span class="list-icon"><SiteIcon name="check" :size="17" /></span>Электромагнитное излучение (ЭМИ), магнитное и электрическое поле промышленной частоты, радиочастотного диапазона</li>
+            <li><span class="list-icon"><SiteIcon name="check" :size="17" /></span>Вибрация (общая и локальная)</li>
+            <li><span class="list-icon"><SiteIcon name="check" :size="17" /></span>Световая среда (освещенность, уровень пульсации, блесткость)</li>
+            <li><span class="list-icon"><SiteIcon name="check" :size="17" /></span>Звуковая среда (инфразвук, ультразвук; производственный шум и звук слышимого диапазона)</li>
+            <li><span class="list-icon"><SiteIcon name="check" :size="17" /></span>Аэроионный состав воздуха</li>
+            <li><span class="list-icon"><SiteIcon name="check" :size="17" /></span>Микроклимат в теплый и холодный период (влажность, скорость движения воздуха, температура, тепловая нагрузка среды (ТНС-индекс), уровень инфракрасного (теплового) излучения)</li>
+            <li><span class="list-icon"><SiteIcon name="check" :size="17" /></span>Ультрафиолетовое (УФ) излучение</li>
           </ul>
         </div>
         
@@ -201,7 +201,7 @@ useHead({
 }
 
 .breadcrumb a {
-  color: #005700;
+  color: #103d33;
   text-decoration: none;
 }
 
@@ -220,7 +220,7 @@ useHead({
 .page-title {
   font-size: 2rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   margin-bottom: 2rem;
   text-align: center;
 }
@@ -235,14 +235,14 @@ useHead({
 .section-subtitle {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #005700;
+  color: #103d33;
   margin: 2rem 0 1rem;
 }
 
 .info-card {
   background: #fff;
   border: 1px solid #e5e7eb;
-  border-left: 4px solid #005700;
+  border-left: 4px solid #103d33;
   border-radius: 8px;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
@@ -264,13 +264,13 @@ useHead({
 .spec-card {
   background: #fff;
   border: 1px solid #e5e7eb;
-  border-left: 4px solid #005700;
+  border-left: 4px solid #103d33;
   border-radius: 8px;
   padding: 1.5rem;
 }
 
 .spec-card h3 {
-  color: #005700;
+  color: #103d33;
   font-size: 1.1rem;
   margin-bottom: 0.75rem;
 }
@@ -299,14 +299,14 @@ useHead({
 }
 
 .external-link {
-  color: #005700;
+  color: #103d33;
   text-decoration: underline;
   font-weight: 600;
   transition: color 0.3s;
 }
 
 .external-link:hover {
-  color: #003d00;
+  color: #0b2f27;
 }
 
 .capabilities-list {
@@ -329,7 +329,7 @@ useHead({
 }
 
 .list-icon {
-  color: #005700;
+  color: #103d33;
   font-weight: 700;
   font-size: 1.25rem;
   flex-shrink: 0;
@@ -351,7 +351,7 @@ useHead({
 }
 
 .client-category h3 {
-  color: #005700;
+  color: #103d33;
   margin-bottom: 0.5rem;
   font-size: 16px;
 }

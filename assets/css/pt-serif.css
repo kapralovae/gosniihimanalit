@@ -1,0 +1,15 @@
+@font-face {
+  font-family: 'PT Serif';
+  src: url('/fonts/pt-serif/PT_Serif-Web-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PT Serif';
+  src: url('/fonts/pt-serif/PT_Serif-Web-Bold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}

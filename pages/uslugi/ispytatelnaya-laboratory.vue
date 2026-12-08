@@ -125,10 +125,10 @@
         <h2 class="section-subtitle">БИМЛ предоставляет испытательную базу для:</h2>
         <div class="info-card">
           <ul class="capabilities-list">
-            <li><span class="list-icon">✓</span>Испытаний средств измерений в целях утверждения типа</li>
-            <li><span class="list-icon">✓</span>Поверки средств измерений</li>
-            <li><span class="list-icon">✓</span>Аттестации испытательного оборудования</li>
-            <li><span class="list-icon">✓</span>Приемосдаточных испытаний с военной приемкой</li>
+            <li><span class="list-icon"><SiteIcon name="check" :size="17" /></span>Испытаний средств измерений в целях утверждения типа</li>
+            <li><span class="list-icon"><SiteIcon name="check" :size="17" /></span>Поверки средств измерений</li>
+            <li><span class="list-icon"><SiteIcon name="check" :size="17" /></span>Аттестации испытательного оборудования</li>
+            <li><span class="list-icon"><SiteIcon name="check" :size="17" /></span>Приемосдаточных испытаний с военной приемкой</li>
           </ul>
         </div>
         
@@ -136,9 +136,9 @@
         <h2 class="section-subtitle">Виды испытаний, проводимые БИМЛ:</h2>
         <div class="info-card">
           <ul class="capabilities-list">
-            <li><span class="list-icon">✓</span>Испытания на воздействие механических факторов по ГОСТ</li>
-            <li><span class="list-icon">✓</span>Испытание на воздействие климатических факторов по ГОСТ</li>
-            <li><span class="list-icon">✓</span>Испытания на воздействие специальных сред по ГОСТ</li>
+            <li><span class="list-icon"><SiteIcon name="check" :size="17" /></span>Испытания на воздействие механических факторов по ГОСТ</li>
+            <li><span class="list-icon"><SiteIcon name="check" :size="17" /></span>Испытание на воздействие климатических факторов по ГОСТ</li>
+            <li><span class="list-icon"><SiteIcon name="check" :size="17" /></span>Испытания на воздействие специальных сред по ГОСТ</li>
           </ul>
         </div>
         
@@ -306,10 +306,10 @@
         <h2 class="section-subtitle">К видам деятельности БИМЛ также относится:</h2>
         <div class="info-card">
           <ul class="capabilities-list">
-            <!-- <li><span class="list-icon">✓</span>Разработка и изготовление эксклюзивных пигментов и сигнальных красок, предназначенных для выявления течей вредных химических веществ</li> -->
-            <!-- <li><span class="list-icon">✓</span>Синтез органических и неорганических соединений (аналитических реагентов, буферных растворов, неорганических пигментов, комплексных соединений)</li> -->
-            <li><span class="list-icon">✓</span>Разработка, изготовление эксклюзивных реактивов для обеспечения серийного производства штатных средств индикации, снаряжения лабораторий</li>
-            <li><span class="list-icon">✓</span>Разработка методик (методов) измерений</li>
+            <!-- <li><span class="list-icon"><SiteIcon name="check" :size="17" /></span>Разработка и изготовление эксклюзивных пигментов и сигнальных красок, предназначенных для выявления течей вредных химических веществ</li> -->
+            <!-- <li><span class="list-icon"><SiteIcon name="check" :size="17" /></span>Синтез органических и неорганических соединений (аналитических реагентов, буферных растворов, неорганических пигментов, комплексных соединений)</li> -->
+            <li><span class="list-icon"><SiteIcon name="check" :size="17" /></span>Разработка, изготовление эксклюзивных реактивов для обеспечения серийного производства штатных средств индикации, снаряжения лабораторий</li>
+            <li><span class="list-icon"><SiteIcon name="check" :size="17" /></span>Разработка методик (методов) измерений</li>
           </ul>
         </div>
         
@@ -317,10 +317,10 @@
         <h2 class="section-subtitle">Базовая испытательно-метрологическая лаборатория (БИМЛ):</h2>
         <div class="info-card">
           <ul class="capabilities-list">
-            <li><span class="list-icon">✓</span>Обеспечена необходимыми ресурсами</li>
-            <li><span class="list-icon">✓</span>Содержит в исправном техническом состоянии оборудование лаборатории, испытательное оборудование аттестовано в соответствии с ГОСТ, в том числе средств измерений, проведение их своевременной поверки и калибровки</li>
-            <li><span class="list-icon">✓</span>Регулярно повышает квалификацию своих работников, проводит обучение современным методам анализа</li>
-            <li><span class="list-icon">✓</span>Своевременно обновляет (актуализирует) государственные стандарты, нормативные документы</li>
+            <li><span class="list-icon"><SiteIcon name="check" :size="17" /></span>Обеспечена необходимыми ресурсами</li>
+            <li><span class="list-icon"><SiteIcon name="check" :size="17" /></span>Содержит в исправном техническом состоянии оборудование лаборатории, испытательное оборудование аттестовано в соответствии с ГОСТ, в том числе средств измерений, проведение их своевременной поверки и калибровки</li>
+            <li><span class="list-icon"><SiteIcon name="check" :size="17" /></span>Регулярно повышает квалификацию своих работников, проводит обучение современным методам анализа</li>
+            <li><span class="list-icon"><SiteIcon name="check" :size="17" /></span>Своевременно обновляет (актуализирует) государственные стандарты, нормативные документы</li>
           </ul>
         </div>
       </div>
@@ -383,7 +383,7 @@ const certificates = [
 }
 
 .breadcrumb a {
-  color: #005700;
+  color: #103d33;
   text-decoration: none;
 }
 
@@ -405,7 +405,7 @@ const certificates = [
 .page-title {
   font-size: 2rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   margin-bottom: 2rem;
   text-align: center;
 }
@@ -413,7 +413,7 @@ const certificates = [
 .section-subtitle {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #005700;
+  color: #103d33;
   margin: 2rem 0 1rem;
 }
 
@@ -430,7 +430,7 @@ const certificates = [
 .info-card {
   background: #fff;
   border: 1px solid #e5e7eb;
-  border-left: 4px solid #005700;
+  border-left: 4px solid #103d33;
   border-radius: 8px;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
@@ -454,12 +454,12 @@ const certificates = [
 }
 
 .external-link {
-  color: #005700;
+  color: #103d33;
   text-decoration: underline;
 }
 
 .external-link:hover {
-  color: #003d00;
+  color: #0b2f27;
 }
 
 /* ============================================
@@ -485,7 +485,7 @@ const certificates = [
 }
 
 .list-icon {
-  color: #005700;
+  color: #103d33;
   font-weight: 700;
   font-size: 1.25rem;
   flex-shrink: 0;
@@ -602,7 +602,7 @@ const certificates = [
 }
 
 .equipment-table th {
-  background: #005700;
+  background: #103d33;
   color: #fff;
   padding: 14px 18px;
   text-align: left;

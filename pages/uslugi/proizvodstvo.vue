@@ -93,7 +93,7 @@ useHead({
 }
 
 .breadcrumb a {
-  color: #005700;
+  color: #103d33;
   text-decoration: none;
 }
 
@@ -112,7 +112,7 @@ useHead({
 .page-title {
   font-size: 2.5rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   margin-bottom: 2rem;
   text-align: center;
 }
@@ -127,7 +127,7 @@ useHead({
 .section-subtitle {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #005700;
+  color: #103d33;
   margin: 2rem 0 1rem;
 }
 
@@ -151,7 +151,7 @@ useHead({
 .capability-card:hover {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   transform: translateY(-5px);
-  border-color: #005700;
+  border-color: #103d33;
 }
 
 .capability-card h3 {
@@ -189,12 +189,12 @@ useHead({
 }
 
 .tab-btn:hover {
-  color: #005700;
+  color: #103d33;
 }
 
 .tab-btn.active {
-  color: #005700;
-  border-bottom-color: #005700;
+  color: #103d33;
+  border-bottom-color: #103d33;
 }
 
 .tab-content {
@@ -261,7 +261,7 @@ useHead({
   }
   
   .tab-btn.active {
-    border-left: 3px solid #005700;
+    border-left: 3px solid #103d33;
     border-bottom: 1px solid #e5e7eb;
   }
   

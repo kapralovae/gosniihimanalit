@@ -111,9 +111,7 @@ export default defineNuxtConfig({
   
   css: [
     '~/assets/css/main.css',
-    '@fontsource/noto-serif-display/400.css',
-    '@fontsource/noto-serif-display/600.css',
-    '@fontsource/noto-serif-display/700.css'
+    '~/assets/css/pt-serif.css',
   ],
 
   runtimeConfig: {

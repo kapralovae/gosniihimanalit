@@ -295,7 +295,7 @@ useHead({
 }
 
 .breadcrumb a {
-  color: #005700;
+  color: #103d33;
   text-decoration: none;
 }
 
@@ -314,14 +314,14 @@ useHead({
 .page-title {
   font-size: 2rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   margin-bottom: 2rem;
 }
 
 .doc-content h2 {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   margin: 2rem 0 1rem;
 }
 

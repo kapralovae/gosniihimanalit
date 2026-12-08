@@ -21,7 +21,7 @@
         <!-- Поиск -->
         <div class="search-section">
           <div class="search-input-wrapper">
-            <span class="search-icon">🔍</span>
+            <span class="search-icon"><SiteIcon name="search" :size="19" /></span>
             <input
               v-model="searchQuery"
               type="text"
@@ -95,7 +95,7 @@
                 class="download-btn"
                 @click.stop
               >
-                📥 Скачать
+                <SiteIcon name="download" :size="17" /> Скачать
               </a>
             </span>
 
@@ -108,7 +108,7 @@
         <div class="modal-content" @click.stop>
           <div class="modal-header">
             <h2>{{ selectedDocument?.title }}</h2>
-            <button class="close-btn" @click="dialogVisible = false">✕</button>
+            <button class="close-btn" @click="dialogVisible = false" aria-label="Закрыть"><SiteIcon name="close" :size="20" /></button>
           </div>
           
           <div v-if="selectedDocument" class="modal-body">
@@ -234,7 +234,7 @@ useHead({
 }
 
 .breadcrumb a {
-  color: #005700;
+  color: #103d33;
   text-decoration: none;
 }
 
@@ -253,7 +253,7 @@ useHead({
 .page-title {
   font-size: 2.5rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   margin-bottom: 2rem;
   text-align: center;
 }
@@ -268,7 +268,7 @@ useHead({
 .section-subtitle {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #005700;
+  color: #103d33;
   margin: 2rem 0 1rem;
 }
 
@@ -300,7 +300,7 @@ useHead({
 
 .search-input:focus {
   outline: none;
-  border-color: #005700;
+  border-color: #103d33;
 }
 
 .filters {
@@ -320,7 +320,7 @@ useHead({
 
 .filter-select:focus {
   outline: none;
-  border-color: #005700;
+  border-color: #103d33;
 }
 
 /* Таблица документов */
@@ -379,7 +379,7 @@ useHead({
 .doc-type {
   padding: 4px 8px;
   background: #f0f9f0;
-  color: #005700;
+  color: #103d33;
   border-radius: 4px;
   font-size: 12px;
 }
@@ -394,7 +394,7 @@ useHead({
 
 .availability.available {
   background: #f0f9f0;
-  color: #005700;
+  color: #103d33;
 }
 
 /* Модальное окно */
@@ -476,7 +476,7 @@ useHead({
 
 .btn-primary {
   padding: 10px 24px;
-  background: #005700;
+  background: #103d33;
   color: #fff;
   border: none;
   border-radius: 6px;
@@ -486,7 +486,7 @@ useHead({
 }
 
 .btn-primary:hover {
-  background: #003d00;
+  background: #0b2f27;
 }
 
 .col-download {
@@ -496,7 +496,7 @@ useHead({
 
 .download-btn {
   padding: 6px 12px;
-  background: #005700;
+  background: #103d33;
   color: #fff;
   border: none;
   border-radius: 4px;
@@ -506,7 +506,7 @@ useHead({
 }
 
 .download-btn:hover {
-  background: #003d00;
+  background: #0b2f27;
 }
 
 .btn-primary:disabled {

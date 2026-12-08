@@ -107,7 +107,7 @@ useHead({
 .page-title {
   font-size: 2.5rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   margin-bottom: 2rem;
   text-align: center;
 }
@@ -141,7 +141,7 @@ useHead({
 .section-card:hover {
   transform: translateY(-10px);
   box-shadow: 0 15px 35px rgba(41, 176, 38, 0.15);
-  border-color: #005700;
+  border-color: #103d33;
 }
 
 .section-icon {
@@ -163,7 +163,7 @@ useHead({
 }
 
 .section-link-text {
-  color: #005700;
+  color: #103d33;
   font-weight: 500;
 }
 
@@ -172,7 +172,7 @@ useHead({
   text-align: center;
   font-size: 2rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   margin: 3rem 0 2rem;
   position: relative;
 }
@@ -277,7 +277,7 @@ useHead({
 }
 
 .indicator.active {
-  background: #005700;
+  background: #103d33;
   transform: scale(1.3);
 }
 

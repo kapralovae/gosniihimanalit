@@ -25,7 +25,7 @@
             :key="service.title"
             class="service-card"
           >
-            <span class="service-icon">{{ service.icon }}</span>
+            <span class="service-icon"><SiteIcon :name="service.icon" :size="44" /></span>
             <h3>{{ service.title }}</h3>
             <p>{{ service.description }}</p>
           </div>
@@ -60,22 +60,27 @@ const openDocs = ref([])
 const services = [
   {
     title: 'Разработка стандартов',
+    icon: 'file-text',
     description: 'Создание новых стандартов и нормативных документов'
   },
   {
     title: 'Актуализация',
+    icon: 'clock',
     description: 'Обновление существующих стандартов'
   },
   {
     title: 'Экспертиза',
+    icon: 'search',
     description: 'Экспертиза нормативной документации'
   },
   {
     title: 'Методики',
+    icon: 'clipboard-list',
     description: 'Разработка методик измерений'
   },
   {
     title: 'Документация',
+    icon: 'file-text',
     description: 'Разработка технической документации'
   }
 ]
@@ -91,6 +96,7 @@ const documents = [
   },
   {
     title: 'Методики',
+    icon: 'clipboard-list',
     content: 'Разработка методик выполнения измерений'
   }
 ]
@@ -136,7 +142,7 @@ useHead({
 }
 
 .breadcrumb a {
-  color: #005700;
+  color: #103d33;
   text-decoration: none;
 }
 
@@ -155,7 +161,7 @@ useHead({
 .page-title {
   font-size: 2.5rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   margin-bottom: 2rem;
   text-align: center;
 }
@@ -170,7 +176,7 @@ useHead({
 .section-subtitle {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #005700;
+  color: #103d33;
   margin: 2rem 0 1rem;
 }
 
@@ -194,7 +200,7 @@ useHead({
 .service-card:hover {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   transform: translateY(-5px);
-  border-color: #005700;
+  border-color: #103d33;
 }
 
 .service-icon {
@@ -247,7 +253,7 @@ useHead({
 
 .toggle {
   font-size: 24px;
-  color: #005700;
+  color: #103d33;
   font-weight: 700;
 }
 

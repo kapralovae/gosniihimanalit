@@ -50,7 +50,7 @@
             :key="award.title"
             class="award-item"
           >
-            <span class="award-icon">🏆</span>
+            <span class="award-icon"><SiteIcon name="award" :size="40" /></span>
             <h4>{{ award.title }}</h4>
             <p>{{ award.year }}</p>
           </div>
@@ -156,7 +156,7 @@ const awards = [
 }
 
 .breadcrumb a {
-  color: #005700;
+  color: #103d33;
   text-decoration: none;
 }
 
@@ -175,7 +175,7 @@ const awards = [
 .page-title {
   font-size: 2.5rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   margin-bottom: 2rem;
   text-align: center;
 }
@@ -202,7 +202,7 @@ const awards = [
   top: 0;
   bottom: 0;
   width: 2px;
-  background: #005700;
+  background: #103d33;
 }
 
 .timeline-item {
@@ -217,16 +217,16 @@ const awards = [
   top: 10px;
   width: 12px;
   height: 12px;
-  background: #005700;
+  background: #103d33;
   border-radius: 50%;
   border: 3px solid #fff;
-  box-shadow: 0 0 0 2px #005700;
+  box-shadow: 0 0 0 2px #103d33;
 }
 
 .timeline-year {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   margin-bottom: 0.5rem;
 }
 
@@ -274,7 +274,7 @@ const awards = [
   text-align: center;
   font-size: 2rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   margin: 3rem 0 2rem;
   position: relative;
 }

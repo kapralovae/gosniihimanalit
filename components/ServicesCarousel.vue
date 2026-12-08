@@ -20,7 +20,7 @@
               :alt="service.title" 
               class="service-image"
             />
-            <div v-else class="service-placeholder">🛠</div>
+            <div v-else class="service-placeholder"><SiteIcon name="tools" :size="42" /></div>
           </div>
           
           <div class="service-content">
@@ -31,14 +31,10 @@
     </div>
     
     <button type="button" class="carousel-arrow left" @click="handlePrev" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave" aria-label="Предыдущий">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-        <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+      <SiteIcon name="chevron-left" :size="24" />
     </button>
     <button type="button" class="carousel-arrow right" @click="handleNext" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave" aria-label="Следующий">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-        <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+      <SiteIcon name="chevron-right" :size="24" />
     </button>
     <!-- Точки навигации -->
     <div class="carousel-dots">
@@ -345,7 +341,7 @@ onBeforeUnmount(() => {
   margin: 0;
 
   color: #f4f2eb;
-  font-family: 'Noto Serif Display', serif;
+  font-family: 'PT Serif', serif;
   font-size: 1.08rem;
   font-weight: 400;
   line-height: 1.25;

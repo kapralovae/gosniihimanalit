@@ -700,8 +700,6 @@ const tabs = [
   { key: 'contacts', label: 'Контакты' }
 ]
 
-const ADMIN_PASSWORD = 'admin'
-
 const products = ref([])
 const arenda = ref([])
 const vacancies = ref([])
@@ -742,15 +740,24 @@ async function saveProductFromModal() {
   } catch (e) { alert('❌ ' + e.message) }
 }
 
-function login() {
-  if (password.value === ADMIN_PASSWORD) {
+async function login() {
+  loginError.value = false
+
+  try {
+    await $fetch('/api/admin/auth', {
+      method: 'POST',
+      body: { password: password.value }
+    })
+
     authenticated.value = true
-    loginError.value = false
-    loadAll()
-  } else {
+    password.value = ''
+    await loadAll()
+  } catch {
+    authenticated.value = false
     loginError.value = true
   }
 }
+
 
 async function loadAll() {
   try { products.value = await $fetch('/api/products') || [] } catch(e) { products.value = [] }
@@ -812,6 +819,7 @@ async function uploadImage(product) {
     if (!file) return
     const fd = new FormData()
     fd.append('image', file)
+    fd.append('destination', 'products')
     try {
       const r = await $fetch('/api/upload', { method: 'POST', body: fd })
       if (r.success) { product.image_url = r.url; alert('✅ Загружено!') }
@@ -1156,6 +1164,17 @@ async function moveProductInCarousel(index, direction) {
     alert('❌ ' + e.message)
   }
 }
+onMounted(async () => {
+  try {
+    const status = await $fetch('/api/admin/auth')
+    authenticated.value = status.authenticated === true
+
+    if (authenticated.value) await loadAll()
+  } catch {
+    authenticated.value = false
+  }
+})
+
 </script>
 
 <style scoped>

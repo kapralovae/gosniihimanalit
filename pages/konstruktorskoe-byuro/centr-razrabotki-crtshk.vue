@@ -169,7 +169,7 @@ useHead({
 }
 
 .breadcrumb a {
-  color: #005700;
+  color: #103d33;
   text-decoration: none;
 }
 
@@ -194,13 +194,13 @@ useHead({
 .page-title {
   font-size: 2rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   line-height: 1.3;
 }
 
 /* Вводный блок */
 .intro-card {
-  background: linear-gradient(135deg, #005700 0%, #003d00 100%);
+  background: linear-gradient(135deg, #103d33 0%, #0b2f27 100%);
   color: #fff;
   border-radius: 12px;
   padding: 2rem;
@@ -213,23 +213,23 @@ useHead({
 .section-title {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   margin: 2.5rem 0 1.5rem;
   padding-bottom: 0.5rem;
-  /*border-bottom: 3px solid #005700;*/
+  /*border-bottom: 3px solid #103d33;*/
 }
 
 .section-subtitle {
   font-size: 1.25rem;
   font-weight: 600;
-  color: #005700;
+  color: #103d33;
   margin-bottom: 1rem;
 }
 
 .info-card {
   background: #fff;
   border: 1px solid #e5e7eb;
-  border-left: 4px solid #005700;
+  border-left: 4px solid #103d33;
   border-radius: 8px;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
@@ -262,8 +262,8 @@ useHead({
 }
 
 .competency-card:hover {
-  box-shadow: 0 10px 30px rgba(0, 87, 0, 0.1);
-  border-color: #005700;
+  box-shadow: 0 10px 30px rgba(16, 61, 51, 0.1);
+  border-color: #103d33;
 }
 
 .competency-title {
@@ -272,7 +272,7 @@ useHead({
   gap: 10px;
   font-size: 1.15rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   margin-bottom: 1rem;
   padding-bottom: 0.75rem;
   border-bottom: 2px solid #f0f5f0;
@@ -300,7 +300,7 @@ useHead({
   content: '▸';
   position: absolute;
   left: 0;
-  color: #005700;
+  color: #103d33;
   font-weight: bold;
   font-size: 1rem;
 }
@@ -353,7 +353,7 @@ useHead({
   content: '✓';
   position: absolute;
   left: 0;
-  color: #005700;
+  color: #103d33;
   font-weight: bold;
   font-size: 1.1rem;
 }
@@ -361,7 +361,7 @@ useHead({
 /* Стандарты */
 .standards-note {
   background: #f0f5f0;
-  border-left: 4px solid #005700;
+  border-left: 4px solid #103d33;
   border-radius: 8px;
   padding: 1.25rem 1.5rem;
   margin-top: 2rem;
@@ -374,7 +374,7 @@ useHead({
 }
 
 .standards-note strong {
-  color: #005700;
+  color: #103d33;
 }
 
 /* Промо-баннер */
@@ -383,7 +383,7 @@ useHead({
   margin: 0 auto 2rem;
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0, 87, 0, 0.15);
+  box-shadow: 0 8px 24px rgba(16, 61, 51, 0.15);
 }
 
 .promo-image {

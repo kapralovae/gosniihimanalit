@@ -69,6 +69,7 @@
 </template>
 
 <script setup>
+import { productPreviewUrl } from '~/utils/productImage.js'
 import { computed } from 'vue'
 import ServicesCarousel from '~/components/ServicesCarousel.vue'
 import ProcessCarousel from '~/components/GalleryCarousel.vue'
@@ -144,7 +145,8 @@ const slides = computed(() => {
   if (!carouselProducts.value?.length) return []
   return carouselProducts.value.map(p => ({
     id: p.id,
-    image: p.image_url,
+    image: productPreviewUrl(p.image_url),
+    originalImage: p.image_url,
     title: p.title,
     link: `/produkciya/${p.slug || p.id}`
   }))
@@ -246,8 +248,8 @@ useSeoMeta({
   margin: 0 0 18px;
   padding-bottom: 10px;
   color: var(--academic-ivory, #f3ebd9);
-  font-family: 'Noto Serif Display', serif;
-  font-size: clamp(2.3rem, 4vw, 3.8rem);
+  font-family: 'PT Serif', serif;
+  font-size: clamp(2rem, 3vw, 2.8rem);
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -303,10 +305,10 @@ useSeoMeta({
   padding-bottom: 14px;
 
   color: var(--academic-green, #103d33);
-  font-family: 'Noto Serif Display', serif;
+  font-family: 'PT Serif', serif;
   font-size: clamp(2rem, 3vw, 2.8rem);
   font-weight: 400;
-  line-height: 1.2;
+  line-height: 1.1;
   letter-spacing: -0.02em;
   text-align: left;
 
@@ -378,7 +380,7 @@ useSeoMeta({
 
   .partners-title {
     margin-bottom: 20px;
-    font-size: 1.9rem;
+    font-size: 2rem;
   }
 }
 
@@ -392,13 +394,13 @@ useSeoMeta({
   background-color: var(--academic-ivory, #f3ebd9);
   color: var(--academic-green, #103d33);
 
-  font-family: 'Noto Serif Display', serif;
+  font-family: 'PT Serif', serif;
 }
 
 .academic-home :deep(h1),
 .academic-home :deep(h2),
 .academic-home :deep(h3) {
-  font-family: 'Noto Serif Display', serif;
+  font-family: 'PT Serif', serif;
   font-variant-numeric: lining-nums;
   letter-spacing: -0.02em;
 }
@@ -421,7 +423,7 @@ useSeoMeta({
 .academic-home :deep(.slide-title),
 .academic-home :deep(.service-name) {
   color: var(--academic-ivory, #f3ebd9);
-  font-family: 'Noto Serif Display', serif;
+  font-family: 'PT Serif', serif;
   font-size: 1.125rem; /* 18px */
   font-weight: 600;
   font-style: normal;

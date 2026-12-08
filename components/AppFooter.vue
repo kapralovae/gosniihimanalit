@@ -30,16 +30,11 @@
           <div class="footer-contact-block">
             <div class="footer-contact-label">{{ contacts?.commercial_label || 'Коммерческий отдел' }}</div>
             <a class="footer-contact-line" :href="phoneHref(commercialPhone)">
-              <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.8 12.8 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-              </svg>
+              <SiteIcon class="footer-icon" name="phone" :size="17" />
               <span>{{ commercialPhone }}</span>
             </a>
             <a class="footer-contact-line" :href="`mailto:${commercialEmail}`">
-              <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="14" rx="2" />
-                <path d="m3 7 9 6 9-6" />
-              </svg>
+              <SiteIcon class="footer-icon" name="mail" :size="17" />
               <span>{{ commercialEmail }}</span>
             </a>
           </div>
@@ -47,16 +42,11 @@
           <div class="footer-contact-block">
             <div class="footer-contact-label">{{ contacts?.secretary_label || 'Секретарь' }}</div>
             <a class="footer-contact-line" :href="phoneHref(secretaryPhone)">
-              <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.8 12.8 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-              </svg>
+              <SiteIcon class="footer-icon" name="phone" :size="17" />
               <span>{{ secretaryPhone }}</span>
             </a>
             <a class="footer-contact-line" :href="`mailto:${secretaryEmail}`">
-              <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="14" rx="2" />
-                <path d="m3 7 9 6 9-6" />
-              </svg>
+              <SiteIcon class="footer-icon" name="mail" :size="17" />
               <span>{{ secretaryEmail }}</span>
             </a>
           </div>
@@ -128,10 +118,10 @@ const kbLinks = [
 .footer-heading {
   margin: 0 0 22px;
   color: var(--academic-ivory, #f3ebd9);
-  font-family: 'Noto Serif Display', Georgia, serif;
+  font-family: 'PT Serif', Georgia, serif;
   font-size: 1.25rem;
   line-height: 1.3;
-  font-weight: 600;
+  font-weight: 700;
   font-variant-numeric: lining-nums;
 }
 
@@ -148,7 +138,7 @@ const kbLinks = [
 .footer-contact-line {
   color: rgba(243, 235, 217, .88);
   text-decoration: none;
-  font-family: Arial, sans-serif;
+  font-family: 'PT Serif', Georgia, serif;
   font-size: .9rem;
   line-height: 1.55;
   transition: color .2s ease;
@@ -169,7 +159,7 @@ const kbLinks = [
 .footer-contact-label {
   margin-bottom: 5px;
   color: rgba(243, 235, 217, .70);
-  font: 600 .73rem/1.5 Arial, sans-serif;
+  font: 600 .73rem/1.5 'PT Serif', Georgia, serif;
   text-transform: uppercase;
   letter-spacing: .035em;
 }
@@ -196,7 +186,7 @@ const kbLinks = [
   padding-top: 18px;
   text-align: center;
   color: rgba(243, 235, 217, .65);
-  font: 400 .8rem/1.6 Arial, sans-serif;
+  font: 400 .8rem/1.6 'PT Serif', Georgia, serif;
 }
 
 @media (max-width: 900px) {

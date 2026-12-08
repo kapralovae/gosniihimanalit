@@ -98,7 +98,7 @@
         <div class="modal-content" @click.stop>
           <div class="modal-header">
             <h2>Отклик на вакансию</h2>
-            <button class="close-btn" @click="dialogVisible = false">✕</button>
+            <button class="close-btn" @click="dialogVisible = false" aria-label="Закрыть"><SiteIcon name="close" :size="20" /></button>
           </div>
           
           <div class="modal-body">
@@ -307,7 +307,7 @@ useHead({
 }
 
 .breadcrumb a {
-  color: #005700;
+  color: #103d33;
   text-decoration: none;
 }
 
@@ -326,7 +326,7 @@ useHead({
 .page-title {
   font-size: 2.5rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   margin-bottom: 2rem;
   text-align: center;
 }
@@ -359,7 +359,7 @@ useHead({
 .vacancy-card:hover {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   transform: translateY(-5px);
-  border-color: #005700;
+  border-color: #103d33;
 }
 
 .vacancy-header {
@@ -387,8 +387,8 @@ useHead({
   align-self: flex-start;
   padding: 4px 12px;
   background: #f0f5f0;
-  color: #005700;
-  border: 1px solid #005700;
+  color: #103d33;
+  border: 1px solid #103d33;
   border-radius: 20px;
   font-size: 12px;
   font-weight: 600;
@@ -414,7 +414,7 @@ useHead({
 }
 
 .detail-salary {
-  color: #005700;
+  color: #103d33;
   font-weight: 600;
 }
 
@@ -443,7 +443,7 @@ useHead({
 .apply-button {
   width: 100%;
   padding: 12px;
-  background: #005700;
+  background: #103d33;
   color: #fff;
   border: none;
   border-radius: 6px;
@@ -454,7 +454,7 @@ useHead({
 }
 
 .apply-button:hover {
-  background: #003d00;
+  background: #0b2f27;
 }
 
 /* Преимущества */
@@ -462,7 +462,7 @@ useHead({
   text-align: center;
   font-size: 2rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   margin: 3rem 0 2rem;
   position: relative;
 }
@@ -487,7 +487,7 @@ useHead({
 .benefit-title {
   font-size: 1rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   margin-bottom: 0.35rem;
 }
 
@@ -576,7 +576,7 @@ useHead({
 
 .form-input:focus {
   outline: none;
-  border-color: #005700;
+  border-color: #103d33;
 }
 
 .modal-footer {
@@ -599,7 +599,7 @@ useHead({
 
 .btn-primary {
   padding: 10px 24px;
-  background: #005700;
+  background: #103d33;
   color: #fff;
   border: none;
   border-radius: 6px;
@@ -609,7 +609,7 @@ useHead({
 }
 
 .btn-primary:hover {
-  background: #003d00;
+  background: #0b2f27;
 }
 
 @media (max-width: 1024px) {

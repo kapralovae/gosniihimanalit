@@ -15,12 +15,12 @@
           :to="service.path"
           class="service-item"
         >
-          <span class="service-icon">{{ service.icon }}</span>
+          <!-- <span class="service-icon"><SiteIcon :name="service.icon" :size="31" /></span> -->
           <div class="service-content">
             <h2 class="service-title">{{ service.title }}</h2>
             <p class="service-description">{{ service.description }}</p>
           </div>
-          <span class="service-arrow">→</span>
+          <span class="service-arrow"><SiteIcon name="arrow-right" :size="19" /></span>
         </NuxtLink>
       </div>
     </div>
@@ -37,36 +37,43 @@ useSeoMeta({
 const services = [
   {
     title: 'Базовая испытательно-метрологическая лаборатория (БИМЛ)',
+    icon: 'flask',
     description: 'Комплексные испытания на воздействие климатических, механических и химических факторов',
     path: '/uslugi/ispytatelnaya-laboratory'
   },
   {
     title: 'Метрология и поверка',
+    icon: 'gauge',
     description: 'Внесение в Реестр средств измерения, первичная и периодическая поверка средств измерений, метрология',
     path: '/uslugi/metrologiya-i-poverka'
   },
   {
     title: 'Аналитическая химия',
+    icon: 'flask',
     description: 'Химический анализ веществ и материалов',
     path: '/uslugi/analiticheskaya-himiya'
   },
   {
     title: 'Конструкторское бюро',
+    icon: 'wrench',
     description: 'Разработка и проектирование оборудования',
     path: 'konstruktorskoe-byuro/centr-razrabotki-crtshk'
   },
   {
     title: 'Стандартизация',
+    icon: 'clipboard-list',
     description: 'Разработка стандартов и нормативных документов',
     path: '/uslugi/standartizaciya'
   },
   {
     title: 'Производство',
+    icon: 'factory',
     description: 'Производство технических средств химического контроля',
     path: '/uslugi/proizvodstvo'
   },
   {
     title: 'Аренда',
+    icon: 'building',
     description: 'Аренда производственных и офисных помещений',
     path: '/uslugi/arenda'
   }
@@ -89,7 +96,7 @@ const services = [
 .page-title {
   font-size: 2.5rem;
   font-weight: 700;
-  color: #005700;
+  color: #103d33;
   margin-bottom: 1rem;
   text-align: center;
 }
@@ -114,7 +121,7 @@ const services = [
   padding: 1.25rem 1.5rem;
   background: #fff;
   border: 1px solid #e5e7eb;
-  border-left: 4px solid #005700;
+  border-left: 4px solid #103d33;
   border-radius: 8px;
   text-decoration: none;
   color: inherit;
@@ -122,8 +129,8 @@ const services = [
 }
 
 .service-item:hover {
-  border-left-color: #4cc94a;
-  box-shadow: 0 4px 16px rgba(0, 87, 0, 0.1);
+  border-left-color: #386357;
+  box-shadow: 0 4px 16px rgba(16, 61, 51, 0.1);
   transform: translateX(4px);
 }
 
@@ -154,14 +161,14 @@ const services = [
 
 .service-arrow {
   font-size: 1.25rem;
-  color: #005700;
+  color: #103d33;
   flex-shrink: 0;
   transition: transform 0.25s;
 }
 
 .service-item:hover .service-arrow {
   transform: translateX(4px);
-  color: #4cc94a;
+  color: #386357;
 }
 
 @media (max-width: 768px) {
