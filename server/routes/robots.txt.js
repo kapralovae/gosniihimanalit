@@ -1,8 +1,13 @@
+import {
+  defineEventHandler,
+  getHeader,
+  setHeader
+} from 'h3'
 
 export default defineEventHandler((event) => {
-  const host = getRequestHost(event)
-    .toLowerCase()
-    .split(':')[0]
+  const host = String(
+    getHeader(event, 'host') || ''
+  ).toLowerCase().split(':')[0]
 
   const isProduction =
     host === 'himanalit.ru' ||
