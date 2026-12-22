@@ -87,7 +87,7 @@ const serviceLinks = [
 
 const kbLinks = [
   { title: 'Центр разработки технических средств химического контроля', path: '/konstruktorskoe-byuro/centr-razrabotki-crtshk' },
-  { title: 'Полезное для инженера', path: '/konstruktorskoe-byuro/spravochnik-inzhenera' },
+  { title: 'Инженерная лаборатория', path: '/konstruktorskoe-byuro/spravochnik-inzhenera' },
   { title: 'Электронная библиотека', path: '/konstruktorskoe-byuro/biblioteka' },
   { title: 'Библиотека 3D моделей', path: '/konstruktorskoe-byuro/biblioteka-3d' }
 ]

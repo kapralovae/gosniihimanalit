@@ -51,10 +51,10 @@
                   Центр разработки технических средств химического контроля
                 </NuxtLink>
                 
-                <!-- Полезное для инженера с подменю -->
+                <!-- Инженерная лаборатория с подменю -->
                 <div class="dropdown-submenu">
                   <NuxtLink to="/konstruktorskoe-byuro/spravochnik-inzhenera" class="dropdown-item">
-                    Полезное для инженера <SiteIcon class="arrow-right" name="chevron-right" :size="14" />
+                    Инженерная лаборатория <SiteIcon class="arrow-right" name="chevron-right" :size="14" />
                   </NuxtLink>
                   <div class="submenu">
                     <NuxtLink 
@@ -67,13 +67,19 @@
                       :to="{ path: '/konstruktorskoe-byuro/spravochnik-inzhenera', query: { tab: 'tables' } }" 
                       class="dropdown-item"
                     >
-                      Справочные таблицы
+                      Справочник
                     </NuxtLink>
                     <NuxtLink 
-                      :to="{ path: '/konstruktorskoe-byuro/spravochnik-inzhenera', query: { tab: 'formulas' } }" 
+                      :to="{ path: '/konstruktorskoe-byuro/spravochnik-inzhenera', query: { tab: 'sensors' } }" 
                       class="dropdown-item"
                     >
-                      Формулы
+                      Газовые датчики
+                    </NuxtLink>
+                    <NuxtLink 
+                      :to="{ path: '/konstruktorskoe-byuro/spravochnik-inzhenera', query: { tab: 'manufacturers' } }" 
+                      class="dropdown-item"
+                    >
+                      Производители
                     </NuxtLink>
                   </div>
                 </div>
@@ -140,17 +146,20 @@
           </NuxtLink>
           
           <NuxtLink to="/konstruktorskoe-byuro/spravochnik-inzhenera" class="mobile-link sub" @click="mobileMenuOpen = false">
-            Полезное для инженера
+            Инженерная лаборатория
           </NuxtLink>
           
           <NuxtLink to="/konstruktorskoe-byuro/spravochnik-inzhenera?tab=calculators" class="mobile-link sub2" @click="mobileMenuOpen = false">
             Калькуляторы
           </NuxtLink>
           <NuxtLink to="/konstruktorskoe-byuro/spravochnik-inzhenera?tab=tables" class="mobile-link sub2" @click="mobileMenuOpen = false">
-            Справочные таблицы
+            Справочник
           </NuxtLink>
-          <NuxtLink to="/konstruktorskoe-byuro/spravochnik-inzhenera?tab=formulas" class="mobile-link sub2" @click="mobileMenuOpen = false">
-            Формулы
+          <NuxtLink to="/konstruktorskoe-byuro/spravochnik-inzhenera?tab=sensors" class="mobile-link sub2" @click="mobileMenuOpen = false">
+            Газовые датчики
+          </NuxtLink>
+          <NuxtLink to="/konstruktorskoe-byuro/spravochnik-inzhenera?tab=manufacturers" class="mobile-link sub2" @click="mobileMenuOpen = false">
+            Производители
           </NuxtLink>
           
           <NuxtLink to="/konstruktorskoe-byuro/biblioteka" class="mobile-link sub" @click="mobileMenuOpen = false">
@@ -281,7 +290,7 @@ const services = [
 const kbItems = [
   { title: 'Центр разработки технических средств химического контроля', path: '/konstruktorskoe-byuro/centr-razrabotki-crtshk' },
   { title: 'Электронная библиотека', path: '/konstruktorskoe-byuro/biblioteka' },
-  { title: 'Полезное для инженера', path: '/konstruktorskoe-byuro/spravochnik-inzhenera' },
+  { title: 'Инженерная лаборатория', path: '/konstruktorskoe-byuro/spravochnik-inzhenera' },
   { title: 'Библиотека 3D моделей', path: '/konstruktorskoe-byuro/biblioteka-3d' }
 ]
 

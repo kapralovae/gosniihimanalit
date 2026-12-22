@@ -1,0 +1,1168 @@
+{
+  "source_file": "World_Gas_Sensor_Manufacturers_2026_кратко.xlsx",
+  "imported_date": "2026-11-02",
+  "schema_version": "1.0.0",
+  "entries": [
+    {
+      "id": 1,
+      "country": "Россия",
+      "name": "ООО «Аналитхимавтоматика» (GasSense)",
+      "technology": "Электрохимические ячейки",
+      "gases": "CO, NO, NO₂, SO₂, H₂, NH₃, Cl₂, H₂S",
+      "group": "Российская компания",
+      "url": "https://www.gassense.ru/sensors.html"
+    },
+    {
+      "id": 2,
+      "country": "Россия",
+      "name": "ООО «Информаналитика»",
+      "technology": "Газовые сенсоры; электрохимия и приборная база",
+      "gases": "Различные токсичные газы; 18 газов (по опубликованным данным)",
+      "group": "Российская компания",
+      "url": "https://gazoanalit.ru/support/article/ooo-informanalitika/"
+    },
+    {
+      "id": 3,
+      "country": "Россия",
+      "name": "ООО «ЭКОТОП»",
+      "technology": "Термокаталитические ТКС",
+      "gases": "Горючие газы / пары",
+      "group": "Российская компания",
+      "url": "https://ecotop-sensor.com/o-nas/"
+    },
+    {
+      "id": 4,
+      "country": "Россия",
+      "name": "АО «ГосНИИхиманалит»",
+      "technology": "Мультисенсорный газовый анализ; газоизмерительные модули; приборные системы",
+      "gases": "Токсичные газы и химические вещества",
+      "group": "Ростех",
+      "url": "https://himanalit.ru/f/produkciya.pdf"
+    },
+    {
+      "id": 5,
+      "country": "Россия",
+      "name": "ООО «КИП-консалт» / сенсоры КИП-МГ",
+      "technology": "EC, IR, catalytic, PID (по каталогу)",
+      "gases": "CO, токсичные газы, CH₄, VOC и др.",
+      "group": "Российская компания",
+      "url": "https://www.kipkonsalt.ru/"
+    },
+    {
+      "id": 6,
+      "country": "Россия",
+      "name": "ООО «Промприбор-Р» / Оксик-3",
+      "technology": "Электрохимический кислородный сенсор (Оксик-3), ТКС",
+      "gases": "O₂; другие по каталогу",
+      "group": "Российская компания",
+      "url": "https://propribory.ru/product/65461"
+    },
+    {
+      "id": 7,
+      "country": "Россия",
+      "name": "АО «Энал»",
+      "technology": "Теплопроводностные, термомагнитные, термохимические узлы",
+      "gases": "O₂, H₂ и другие по конструкции анализатора",
+      "group": "Российская компания",
+      "url": "https://enal.ru/produce.html"
+    },
+    {
+      "id": 8,
+      "country": "Россия",
+      "name": "ГК «Экохимприбор»",
+      "technology": "Оптические/газоаналитические чувствительные узлы",
+      "gases": "Промышленный контроль газов",
+      "group": "Российская компания",
+      "url": "https://service.ecohimpribor.ru/about/"
+    },
+    {
+      "id": 9,
+      "country": "Россия",
+      "name": "СТА (стационарные газоанализаторы)",
+      "technology": "Сменные измерительные газовые модули",
+      "gases": "Токсичные газы; горючие газы; VOC",
+      "group": "Российская компания",
+      "url": "https://stacom.ru/"
+    },
+    {
+      "id": 10,
+      "country": "Россия",
+      "name": "ФГУП «СПО «Аналитприбор»",
+      "technology": "Собственные чувствительные элементы (различные)",
+      "gases": "По номенклатуре газоанализаторов",
+      "group": "Гос. приборостроение",
+      "url": "https://energybase.ru/news/articles/sensory-proizvodstva-fgup-spo-analitpribor-2022-09-26"
+    },
+    {
+      "id": 11,
+      "country": "Россия",
+      "name": "АО «Авангард»",
+      "technology": "Газочувствительные структуры (патенты/разработки)",
+      "gases": "Различные газовые среды",
+      "group": "Российская компания",
+      "url": "https://patents.google.com/patent/RU2557435C1/ru"
+    },
+    {
+      "id": 12,
+      "country": "Россия",
+      "name": "ООО «Оптосенс» / MIPEX (Россия)",
+      "technology": "Миниатюрные ИК-газовые сенсоры",
+      "gases": "Углеводороды, CO₂ (по моделям)",
+      "group": "Российская компания",
+      "url": "https://industrials.ru/proizvoditel/21065-optosens"
+    },
+    {
+      "id": 13,
+      "country": "Россия",
+      "name": "ООО «НПП «СЕНСОР»",
+      "technology": "Газоанализаторы/датчики технологических параметров",
+      "gases": "Газовые среды (приборы)",
+      "group": "Российская компания",
+      "url": "https://www.nppsensor.ru/company"
+    },
+    {
+      "id": 14,
+      "country": "Китай",
+      "name": "BeLead Sensor Technology (Wuhan)",
+      "technology": "LiTaO3 пиродетекторы, ИК-фильтры, NDIR газовые узлы",
+      "gases": "CH₄; C₃H₈; CO₂ (зависит от фильтра/модуля)",
+      "group": "BeLead Sensor Technology (Wuhan)",
+      "url": "https://www.beleadsensor.com/en/"
+    },
+    {
+      "id": 15,
+      "country": "Китай",
+      "name": "MFrontier / Meisi XianDuan",
+      "technology": "MEMS термопилы / NDIR / IR фильтры / IR источники",
+      "gases": "CO₂; CH₄ (по выбранным оптическим компонентам)",
+      "group": "MFrontier / Meisi XianDuan",
+      "url": "https://www.memsf.cn/"
+    },
+    {
+      "id": 16,
+      "country": "Китай",
+      "name": "PRO SENSE / Shenzhen Pusheng",
+      "technology": "EC; топливные ячейки O2; HCHO; H2; собственные газочувствительные материалы",
+      "gases": "CO; H₂S; NO₂; SO₂; O₂ и др.",
+      "group": "PRO SENSE / Shenzhen Pusheng",
+      "url": "https://www.szprosense.com/introduction"
+    },
+    {
+      "id": 17,
+      "country": "Китай",
+      "name": "Saiya Sensor",
+      "technology": "NDIR / пиродетекторы / IR источники / MOS",
+      "gases": "CO₂; CH₄; VOC и др.",
+      "group": "Saiya Sensor",
+      "url": "https://www.saiyasensor.com/144.html"
+    },
+    {
+      "id": 18,
+      "country": "Китай",
+      "name": "SemeaTech Shanghai",
+      "technology": "Электрохимические / PID",
+      "gases": "CO; H₂S; NO₂; SO₂; O₂ и др.",
+      "group": "SemeaTech / Senovol",
+      "url": "https://semeatech.com/"
+    },
+    {
+      "id": 19,
+      "country": "Китай",
+      "name": "Suzhou Huiwen Nano (IDM)",
+      "technology": "MEMS MOX / IR CO2 / электронный нос",
+      "gases": "CO₂; CH₄; VOC и др.",
+      "group": "Suzhou Huiwen Nano (IDM)",
+      "url": "https://www.idmsensor.com/page/wenhua/index.php"
+    },
+    {
+      "id": 20,
+      "country": "Китай",
+      "name": "Winsen (Hanwei group)",
+      "technology": "NDIR / PAS / MOS / EC / каталитические",
+      "gases": "CO₂; CH₄; VOC и др.",
+      "group": "Hanwei / Winsen",
+      "url": "https://www.winsen-sensor.com/co2-sensor/"
+    },
+    {
+      "id": 21,
+      "country": "Китай",
+      "name": "Cubic Sensor and Instrument",
+      "technology": "NDIR / NDUV / TDLAS / MEMS MOX / Raman",
+      "gases": "CO₂; CH₄; VOC и др.",
+      "group": "Cubic Sensor and Instrument / 四方光电",
+      "url": "https://www.gassensor.com.cn/co2sensor/list.html"
+    },
+    {
+      "id": 22,
+      "country": "Китай",
+      "name": "Dalian Actech",
+      "technology": "Лазерный CH4 (спектральное поглощение)",
+      "gases": "CH₄",
+      "group": "Dalian Actech",
+      "url": "https://www.dlactech.com/LRCH01-100-en.html"
+    },
+    {
+      "id": 23,
+      "country": "Китай",
+      "name": "Henan Fosensor",
+      "technology": "NDIR / твердоэлектролитные CO2",
+      "gases": "CO₂; CH₄; VOC и др.",
+      "group": "Henan Fosensor",
+      "url": "https://www.hnfosensor.com/product/co2-sensor"
+    },
+    {
+      "id": 24,
+      "country": "Китай",
+      "name": "Henan Relations (Rilixin)",
+      "technology": "NDIR, TDLAS, MEMS, EC, H2/SF6",
+      "gases": "CO₂; CH₄; VOC и др.",
+      "group": "Henan Relations (Rilixin)",
+      "url": "https://www.relations.com.cn/index.php?c=Front%2FProductClassPage"
+    },
+    {
+      "id": 25,
+      "country": "Китай",
+      "name": "Heshun Sensing",
+      "technology": "NDIR / MOS / EC / каталитические",
+      "gases": "CO₂; CH₄; VOC и др. — уточнять по модели",
+      "group": "Heshun Sensing",
+      "url": "https://www.hscg.cn/product-center"
+    },
+    {
+      "id": 26,
+      "country": "Китай",
+      "name": "Intersense Safety Fire System (Shanghai)",
+      "technology": "NDIR CO2 и горючих газов",
+      "gases": "CO₂; C₃H₈; горючие газы",
+      "group": "Intersense Safety Fire System (Shanghai)",
+      "url": "https://www.inter-sensor.com/"
+    },
+    {
+      "id": 27,
+      "country": "Китай",
+      "name": "IRSENTEC / Shanghai Yixin",
+      "technology": "NDIR / IR / лазер / MEMS",
+      "gases": "CO₂; CH₄; VOC",
+      "group": "IRSENTEC / Shanghai Yixin",
+      "url": "https://www.irsentec.com/cn/products"
+    },
+    {
+      "id": 28,
+      "country": "Китай",
+      "name": "Linding Sensing",
+      "technology": "NDIR / PID / лазер / MOS",
+      "gases": "CO₂; CH₄; VOC",
+      "group": "Linding Sensing",
+      "url": "https://lighting-sensor.com/products/5.html"
+    },
+    {
+      "id": 29,
+      "country": "Китай",
+      "name": "Linen Technology",
+      "technology": "NDIR CO2 / CH4 / хладагенты",
+      "gases": "CO₂; CH₄; VOC",
+      "group": "Linen Technology",
+      "url": "https://linentech.cn/news/CO2_sensors-cn.html"
+    },
+    {
+      "id": 30,
+      "country": "Китай",
+      "name": "Ningbo Xingpu",
+      "technology": "NDIR двухволновой / CO2 / углеводороды",
+      "gases": "CO₂; CH₄; VOC",
+      "group": "Ningbo Xingpu",
+      "url": "https://www.anchorsensor.com/brands/ningbo-xingpu/"
+    },
+    {
+      "id": 31,
+      "country": "Китай",
+      "name": "Shanghai Sangbay Sensor",
+      "technology": "NDIR CO2 / другие газовые модули",
+      "gases": "CO₂; CH₄; VOC",
+      "group": "Shanghai Sangbay Sensor",
+      "url": "https://sangbay-sensor.com/NM-CO2.html"
+    },
+    {
+      "id": 32,
+      "country": "Китай",
+      "name": "Suzhou OptisenseX",
+      "technology": "TDLAS / DFB лазеры / InGaAs детекторы",
+      "gases": "CH₄; CO₂ (по лазерной линии; уточнять)",
+      "group": "Suzhou OptisenseX",
+      "url": "https://www.optisensex.cn/en/"
+    },
+    {
+      "id": 33,
+      "country": "Китай",
+      "name": "Suzhou Promisense",
+      "technology": "Аналитический NDIR / MEMS IR / EC",
+      "gases": "CO; C₂H₂; CF₄ и др.",
+      "group": "Suzhou Promisense",
+      "url": "https://www.promisense.com/"
+    },
+    {
+      "id": 34,
+      "country": "Китай",
+      "name": "TXsenser",
+      "technology": "TDLAS лазерный газовый контроль",
+      "gases": "CH₄",
+      "group": "TXsenser",
+      "url": "https://txsenser.com/product/tdlas-methane-sensor-module/"
+    },
+    {
+      "id": 35,
+      "country": "Китай",
+      "name": "Wuhan ESE / Innov Environmental",
+      "technology": "NDIR измерительные каналы",
+      "gases": "CO₂; CH₄; VOC и др.",
+      "group": "Wuhan ESE / Innov Environmental",
+      "url": "https://esegas.com/zh-CN/"
+    },
+    {
+      "id": 36,
+      "country": "Китай",
+      "name": "Beijing Zhongke Micro-Nano Sensing",
+      "technology": "MEMS/MOx (заявлено)",
+      "gases": "Горючие и др.",
+      "group": "Не установлена",
+      "url": ""
+    },
+    {
+      "id": 37,
+      "country": "Китай",
+      "name": "Hunan Senqi / Applications Uniques China",
+      "technology": "PID / фотоионизационные сенсоры, лампы и ячейки",
+      "gases": "CO₂; CH₄; VOC и др.",
+      "group": "Applications Uniques / Hunan Senqi",
+      "url": "https://www.appsunique.com/products/sensing-technologies/"
+    },
+    {
+      "id": 38,
+      "country": "Китай",
+      "name": "Nanjing IOT Sensor Technology",
+      "technology": "IoT-сенсоры (заявлено)",
+      "gases": "",
+      "group": "Не установлена",
+      "url": ""
+    },
+    {
+      "id": 39,
+      "country": "Китай",
+      "name": "Shandong Dorui Electronic Technology",
+      "technology": "Газосенсорные решения (заявлено)",
+      "gases": "",
+      "group": "Не установлена",
+      "url": ""
+    },
+    {
+      "id": 40,
+      "country": "Китай",
+      "name": "Suzhou Taifeng Electronic Technology",
+      "technology": "Каталитические пеллисторы (заявлено)",
+      "gases": "Горючие газы",
+      "group": "Suzhou Taifeng",
+      "url": ""
+    },
+    {
+      "id": 41,
+      "country": "Китай",
+      "name": "Suzhou Yuexinwei",
+      "technology": "MEMS MOS / давление",
+      "gases": "VOC; газовые смеси — серийность неизвестна",
+      "group": "Suzhou Yuexinwei",
+      "url": "https://yxsens.com/"
+    },
+    {
+      "id": 42,
+      "country": "Китай",
+      "name": "Hanwei Electronics Group",
+      "technology": "Холдинг сенсорных компаний",
+      "gases": "Через дочерние общества",
+      "group": "Hanwei / Winsen",
+      "url": "https://www.winsentech.com/Company_profile.html"
+    },
+    {
+      "id": 43,
+      "country": "Китай",
+      "name": "Shenzhen Sandate",
+      "technology": "Дистрибуция газовых сенсоров",
+      "gases": "Разные",
+      "group": "Shenzhen Sandate",
+      "url": "https://gassensor.ru/manufacture"
+    },
+    {
+      "id": 44,
+      "country": "Австралия",
+      "name": "University of Sydney (НИОКР)",
+      "technology": "Прототипы новых сенсоров метана",
+      "gases": "CH₄",
+      "group": "Академические НИОКР",
+      "url": "https://www.sydney.edu.au/business/news-and-events/news/2026/04/07/500000-grant-to-tackle-greenhouse-gas-super-pollutant-methane.html"
+    },
+    {
+      "id": 45,
+      "country": "Австрия",
+      "name": "Sensore Electronic GmbH",
+      "technology": "Циркониевые кислородные элементы; электрохимический твердоэлектролитный O₂",
+      "gases": "O₂",
+      "group": "DwyerOmega / Sensore",
+      "url": "https://sensore-electronic.com/about/"
+    },
+    {
+      "id": 46,
+      "country": "Австрия",
+      "name": "ams-OSRAM AG",
+      "technology": "Оптические/полупроводниковые сенсорные технологии",
+      "gases": "VOC и др. (зависит от серии)",
+      "group": "ams-OSRAM",
+      "url": "https://ams-osram.com/"
+    },
+    {
+      "id": 47,
+      "country": "Беларусь",
+      "name": "ФАРМЭК",
+      "technology": "Сменные газоизмерительные блоки для собственных приборов",
+      "gases": "CO; H₂S; CH₄; O₂ и др.",
+      "group": "ФАРМЭК",
+      "url": "https://pharmec.by/catalog/sensors/"
+    },
+    {
+      "id": 48,
+      "country": "Беларусь",
+      "name": "«Инноватсенсор»",
+      "technology": "Каталитические/MOS (заявлено в старых материалах)",
+      "gases": "Горючие газы",
+      "group": "Локальное юрлицо",
+      "url": "https://all-pribors.by/opisanie/rb-03-09-1373-12"
+    },
+    {
+      "id": 49,
+      "country": "Великобритания",
+      "name": "Alphasense Ltd.",
+      "technology": "EC, NDIR, MOx, CAT (по модельному ряду)",
+      "gases": "CO, NO₂, O₃, SO₂, H₂S, VOC, CH₄ и др.",
+      "group": "Группа AMETEK/Alphasense; уточнять",
+      "url": "https://www.alphasense.com/"
+    },
+    {
+      "id": 50,
+      "country": "Великобритания",
+      "name": "City Technology (Honeywell)",
+      "technology": "Электрохимические ячейки",
+      "gases": "CO, H₂S, O₂, H₂ и др.",
+      "group": "Honeywell Gas Sensors",
+      "url": "https://automation.honeywell.com/us/en/products/sensing-solutions/gas-sensors"
+    },
+    {
+      "id": 51,
+      "country": "Великобритания",
+      "name": "Dart Sensors Ltd.",
+      "technology": "Электрохимические топливные ячейки",
+      "gases": "Алкоголь в дыхании, формальдегид и др.",
+      "group": "Независимая компания",
+      "url": "https://www.dart-sensors.com/"
+    },
+    {
+      "id": 52,
+      "country": "Великобритания",
+      "name": "DD Scientific Ltd. / Teledyne",
+      "technology": "Электрохимические газовые сенсоры",
+      "gases": "O₂, CO, H₂S и др.",
+      "group": "Teledyne",
+      "url": "https://ddscientific.com/"
+    },
+    {
+      "id": 53,
+      "country": "Великобритания",
+      "name": "Dynament Ltd.",
+      "technology": "NDIR",
+      "gases": "CO₂, CH₄, горючие газы",
+      "group": "Dynament",
+      "url": "https://www.dynament.com/"
+    },
+    {
+      "id": 54,
+      "country": "Великобритания",
+      "name": "Gas Sensing Solutions Ltd. (GSS)",
+      "technology": "Solid-state NDIR, ИК LED",
+      "gases": "CO₂",
+      "group": "Независимый профильный бренд",
+      "url": "https://www.gassensing.co.uk/"
+    },
+    {
+      "id": 55,
+      "country": "Великобритания",
+      "name": "Ion Science Ltd.",
+      "technology": "PID-детекторы и OEM-сенсоры VOC",
+      "gases": "VOC",
+      "group": "Ion Science",
+      "url": "https://ionscience.com/"
+    },
+    {
+      "id": 56,
+      "country": "Великобритания",
+      "name": "Edinburgh Sensors",
+      "technology": "NDIR сенсоры/модули",
+      "gases": "CO₂, CH₄",
+      "group": "Edinburgh Sensors",
+      "url": "https://www.edinburghsensors.com/"
+    },
+    {
+      "id": 57,
+      "country": "Великобритания",
+      "name": "SST Sensing Ltd.",
+      "technology": "Твёрдоэлектролитные сенсоры кислорода",
+      "gases": "O₂",
+      "group": "SST Sensing",
+      "url": "https://www.sstsensing.com/"
+    },
+    {
+      "id": 58,
+      "country": "Великобритания",
+      "name": "Euro-Gas Management Services Ltd.",
+      "technology": "Поставка/комплектация газовых сенсоров и измерителей",
+      "gases": "Разные",
+      "group": "Euro-Gas",
+      "url": "https://gassensor.ru/manufacture"
+    },
+    {
+      "id": 59,
+      "country": "Германия",
+      "name": "Bosch Sensortec GmbH",
+      "technology": "MEMS MOx BME68x",
+      "gases": "VOC, обобщённый газовый состав / IAQ",
+      "group": "Bosch",
+      "url": "https://www.bosch-sensortec.com/products/environmental-sensors/gas-sensors/"
+    },
+    {
+      "id": 60,
+      "country": "Германия",
+      "name": "EC Sense GmbH",
+      "technology": "Твердополимерные электрохимические сенсоры",
+      "gases": "CO, H₂S, O₂, NH₃ и др.",
+      "group": "EC Sense",
+      "url": "https://ecsense.com/solid-polymer-electrochemical-gas-sensor-technology/"
+    },
+    {
+      "id": 61,
+      "country": "Германия",
+      "name": "FES Sensor Technology GmbH",
+      "technology": "Сенсоры водорода",
+      "gases": "H₂",
+      "group": "FES Sensor Technology",
+      "url": "https://gassensor.ru/manufacture"
+    },
+    {
+      "id": 62,
+      "country": "Германия",
+      "name": "Infineon Technologies AG",
+      "technology": "PAS CO₂ (фотоакустика)",
+      "gases": "CO₂",
+      "group": "Infineon",
+      "url": "https://www.infineon.com/products/sensor/gas-sensors/co2-sensors"
+    },
+    {
+      "id": 63,
+      "country": "Германия",
+      "name": "PreSens Precision Sensing GmbH",
+      "technology": "Оптические O₂ сенсорные пятна и модули",
+      "gases": "O₂",
+      "group": "PreSens",
+      "url": "https://www.presens.de/company/profile"
+    },
+    {
+      "id": 64,
+      "country": "Германия",
+      "name": "PyroScience GmbH",
+      "technology": "Оптические кислородные сенсорные пятна",
+      "gases": "O₂",
+      "group": "PyroScience",
+      "url": "https://www.pyroscience.com/en/products/laboratory-solutions/oxygen-sensors"
+    },
+    {
+      "id": 65,
+      "country": "Германия",
+      "name": "Sensorix GmbH",
+      "technology": "Электрохимические ячейки",
+      "gases": "Токсичные газы, O₂",
+      "group": "Независимая компания",
+      "url": "https://sensorix.com/about-sensorix/"
+    },
+    {
+      "id": 66,
+      "country": "Германия",
+      "name": "UST Umweltsensortechnik GmbH",
+      "technology": "MOx; газочувствительные микроструктуры",
+      "gases": "CO, H₂, CH₄, VOC, NO₂ и др.",
+      "group": "Независимая компания",
+      "url": "https://www.umweltsensortechnik.de/en/company/company-in-brief.html"
+    },
+    {
+      "id": 67,
+      "country": "Германия",
+      "name": "Micro-Hybrid Electronic GmbH",
+      "technology": "ИК детекторы, газовые модули",
+      "gases": "CO₂, CH₄ и др. по модулю",
+      "group": "Micro-Hybrid",
+      "url": "https://www.microhybrid.com/"
+    },
+    {
+      "id": 68,
+      "country": "Германия",
+      "name": "smartGAS Mikrosensorik GmbH",
+      "technology": "NDIR OEM",
+      "gases": "CO₂, CH₄, SF₆, хладагенты и др.",
+      "group": "smartGAS",
+      "url": "https://www.smartgas.eu/en/products/gas-sensors"
+    },
+    {
+      "id": 69,
+      "country": "Германия",
+      "name": "Wi.Tec-Sensorik GmbH",
+      "technology": "Оптические газоизмерительные модули и аналитические узлы",
+      "gases": "CO₂; CO; CH₄; другие (по продукту)",
+      "group": "Wi.Tec-Sensorik",
+      "url": "https://gassensor.ru/manufacture"
+    },
+    {
+      "id": 70,
+      "country": "Германия",
+      "name": "BlueSens gas sensor GmbH",
+      "technology": "Промышленные оптические/электрохимические газовые измерители",
+      "gases": "CO₂; O₂; CH₄",
+      "group": "BlueSens",
+      "url": "https://www.bluesens.com/"
+    },
+    {
+      "id": 71,
+      "country": "Германия",
+      "name": "Dräger (DrägerSensor XXS)",
+      "technology": "Электрохимические сенсорные картриджи для газодетекторов",
+      "gases": "CO; H₂S; O₂; NO₂ и др.",
+      "group": "Dräger",
+      "url": "https://www.draeger.com/"
+    },
+    {
+      "id": 72,
+      "country": "Германия",
+      "name": "AppliedSensor (исторический бренд)",
+      "technology": "MOS газовые сенсорные элементы",
+      "gases": "VOC; H₂ и др.",
+      "group": "AppliedSensor",
+      "url": "https://gassensor.ru/manufacture"
+    },
+    {
+      "id": 73,
+      "country": "Германия",
+      "name": "FaradaIC Sensors",
+      "technology": "Микроэлектрохимические чипы MECS",
+      "gases": "O₂; другие газы по перспективным SKU",
+      "group": "FaradaIC",
+      "url": "https://faradaic.io/technology"
+    },
+    {
+      "id": 74,
+      "country": "Израиль",
+      "name": "Fast Sense",
+      "technology": "Наноструктурные газовые элементы (проект)",
+      "gases": "H₂/CH₄",
+      "group": "Fast Sense",
+      "url": "https://innovationisrael.org.il/en/importWinner/516627205/"
+    },
+    {
+      "id": 75,
+      "country": "Индия",
+      "name": "Uniphos Envirotronic",
+      "technology": "Электрохимические/каталитические технологии (заявлено)",
+      "gases": "Токсичные и горючие",
+      "group": "Uniphos",
+      "url": "https://www.uniphos-envirotronic.com/"
+    },
+    {
+      "id": 76,
+      "country": "Индия",
+      "name": "Multi Nano Sense Technologies",
+      "technology": "Наносенсоры / H₂/MEMS",
+      "gases": "H₂, газовые смеси по проектам",
+      "group": "Multi Nano Sense",
+      "url": "https://www.inup.iitb.ac.in/inup/startups.php"
+    },
+    {
+      "id": 77,
+      "country": "Иран",
+      "name": "Asia Sensor Manufacturers",
+      "technology": "",
+      "gases": "",
+      "group": "",
+      "url": ""
+    },
+    {
+      "id": 78,
+      "country": "Ирландия",
+      "name": "Ntron Ltd.",
+      "technology": "Циркониевые O₂-зонды / кислородные анализаторы",
+      "gases": "O₂",
+      "group": "Ntron",
+      "url": "https://www.ntron.com/about/"
+    },
+    {
+      "id": 79,
+      "country": "Италия",
+      "name": "N.E.T. / Nenvitech",
+      "technology": "NDIR модули; каталоги EC/CAT/TCD",
+      "gases": "CO₂, CH₄, хладагенты, токсичные газы",
+      "group": "N.E.T.",
+      "url": "https://www.nenvitech.com/about-us/"
+    },
+    {
+      "id": 80,
+      "country": "Канада",
+      "name": "Armstrong Monitoring Corp. (AMC)",
+      "technology": "Сенсорные элементы, головки и преобразователи",
+      "gases": "CO, NOx, O₂, H₂, горючие",
+      "group": "Armstrong Monitoring",
+      "url": "https://armstrongmonitoring.com/about-us/history/"
+    },
+    {
+      "id": 81,
+      "country": "Латвия",
+      "name": "MIPEX / MGS Technology (латвийская площадка)",
+      "technology": "Миниатюрные ИК газовые сенсоры MIPEX",
+      "gases": "Горючие газы, CO₂ по моделям",
+      "group": "MIPEX / MGS Technology",
+      "url": "https://mgs-technology.com/company/"
+    },
+    {
+      "id": 82,
+      "country": "Нидерланды",
+      "name": "ScioSense B.V.",
+      "technology": "MOS multigas чипы; NDIR CO₂; химические датчики",
+      "gases": "VOC; CO; CO₂; IAQ",
+      "group": "ScioSense",
+      "url": "https://www.sciosense.com/de/produkte/"
+    },
+    {
+      "id": 83,
+      "country": "Нидерланды",
+      "name": "NXP Semiconductors",
+      "technology": "Микросхемы и интерфейсы",
+      "gases": "Не прямое измерение газа",
+      "group": "NXP",
+      "url": "https://www.nxp.com/"
+    },
+    {
+      "id": 84,
+      "country": "Новая Зеландия",
+      "name": "Aeroqual Ltd.",
+      "technology": "GSS полупроводниковые головки/сенсоры",
+      "gases": "O₃, NO₂, VOC и др. по головке",
+      "group": "Aeroqual",
+      "url": "https://www.aeroqual.com/measurements/gases/ozone-gas-sensors"
+    },
+    {
+      "id": 85,
+      "country": "Новая Зеландия",
+      "name": "Photonic Innovations Ltd.",
+      "technology": "Оптические газодетекторы",
+      "gases": "Токсичные и горючие",
+      "group": "Photonic Innovations",
+      "url": "https://www.photonicinnovations.com/"
+    },
+    {
+      "id": 86,
+      "country": "Польша",
+      "name": "SGX Europe Sp. z o.o. (площадка)",
+      "technology": "Завод сенсоров EC/CAT и др.",
+      "gases": "Токсичные/горючие",
+      "group": "SGX Sensortech",
+      "url": "https://www.sgxsensortech.com/our-locations"
+    },
+    {
+      "id": 87,
+      "country": "Польша",
+      "name": "Z.B.P. SENSOR GAZ",
+      "technology": "Пеллисторы и термокаталитические элементы",
+      "gases": "CH₄; горючие газы",
+      "group": "SENSOR GAZ",
+      "url": "https://gassensor.ru/manufacture"
+    },
+    {
+      "id": 88,
+      "country": "Республика Корея",
+      "name": "Korea New Ceramics (KNC)",
+      "technology": "Термокаталитические пеллисторы; MOS",
+      "gases": "CH₄; горючие газы; VOC",
+      "group": "KNC",
+      "url": "https://gassensor.ru/manufacture"
+    },
+    {
+      "id": 89,
+      "country": "Республика Корея",
+      "name": "OGAM Technology",
+      "technology": "Сенсорные газочувствительные элементы",
+      "gases": "Различные, по моделям",
+      "group": "OGAM",
+      "url": "https://ogamtech.com/"
+    },
+    {
+      "id": 90,
+      "country": "Республика Корея",
+      "name": "SENKO Co., Ltd.",
+      "technology": "Электрохимические и газовые сенсоры",
+      "gases": "CO, H₂S, O₂, NO₂ и др.",
+      "group": "SENKO",
+      "url": "https://en.senko.co.kr/"
+    },
+    {
+      "id": 91,
+      "country": "Республика Корея",
+      "name": "ELT SENSOR Corp.",
+      "technology": "NDIR CO₂ OEM модули",
+      "gases": "CO₂, CH₄",
+      "group": "ELT SENSOR",
+      "url": "https://www.eltsensor.co.kr/"
+    },
+    {
+      "id": 92,
+      "country": "США",
+      "name": "Analytical Industries Inc. (AII)",
+      "technology": "Электрохимические кислородные ячейки",
+      "gases": "O₂",
+      "group": "Группа DwyerOmega",
+      "url": "https://www.aii1.com/en-us/about/"
+    },
+    {
+      "id": 93,
+      "country": "США",
+      "name": "Applications Uniques Ltd.",
+      "technology": "PID ячейки; UV-лампы; фотоионизационные детекторы",
+      "gases": "VOC; органические пары",
+      "group": "Applications Uniques / Hunan Senqi",
+      "url": "https://gassensor.ru/manufacture"
+    },
+    {
+      "id": 94,
+      "country": "США",
+      "name": "NevadaNano",
+      "technology": "MPS молекулярно-физические MEMS сенсоры",
+      "gases": "Горючие газы, H₂, CH₄, хладагенты",
+      "group": "NevadaNano",
+      "url": "https://nevadanano.com/smart-gas-sensors/"
+    },
+    {
+      "id": 95,
+      "country": "США",
+      "name": "Southland Sensing Ltd.",
+      "technology": "Электрохимические микро-топливные ячейки кислорода",
+      "gases": "O₂ (ppm–100% об.)",
+      "group": "Southland Sensing",
+      "url": "https://sso2.com/en/industrial-oxygen-sensors/"
+    },
+    {
+      "id": 96,
+      "country": "США",
+      "name": "SPEC Sensors / Interlink Electronics",
+      "technology": "Печатные электрохимические сенсоры",
+      "gases": "CO, NO₂, SO₂, O₃, H₂S и др.",
+      "group": "Interlink Electronics",
+      "url": "https://www.interlinkelectronics.com/subsidiaries/spec-sensors/products"
+    },
+    {
+      "id": 97,
+      "country": "США",
+      "name": "Amphenol Advanced Sensors / Telaire",
+      "technology": "NDIR CO₂ OEM-модули",
+      "gases": "CO₂",
+      "group": "Amphenol (в т.ч. SGX)",
+      "url": "https://amphenol-sensors.com/en/telaire/co2/525-co2-sensor-modules/3399-t6713"
+    },
+    {
+      "id": 98,
+      "country": "США",
+      "name": "Honeywell Analytics / RAE Systems",
+      "technology": "Электрохимические сенсоры, PID / газодетекторы",
+      "gases": "Токсичные, горючие, VOC",
+      "group": "Honeywell Gas Sensors",
+      "url": "https://automation.honeywell.com/us/en/products/sensing-solutions/gas-sensors"
+    },
+    {
+      "id": 99,
+      "country": "США",
+      "name": "Sensidyne LP",
+      "technology": "Промышленные газосенсорные системы, ячейки",
+      "gases": "LEL и токсичные",
+      "group": "Sensidyne",
+      "url": "https://www.sensidyne.com/"
+    },
+    {
+      "id": 100,
+      "country": "США",
+      "name": "MOCON / AMETEK",
+      "technology": "Приборные газоанализаторы O₂, CO₂, барьерных свойств",
+      "gases": "O₂; CO₂ и др.",
+      "group": "AMETEK MOCON",
+      "url": "https://gassensor.ru/manufacture"
+    },
+    {
+      "id": 101,
+      "country": "США",
+      "name": "N5 Sensors Inc.",
+      "technology": "Полупроводниковые мультисенсорные SPH чипы; ИИ-классификация",
+      "gases": "Химические угрозы и газовые смеси",
+      "group": "N5 Sensors",
+      "url": "https://www.n5sensors.com/"
+    },
+    {
+      "id": 102,
+      "country": "США",
+      "name": "Dexter Research Center",
+      "technology": "Термопильные ИК приёмники",
+      "gases": "ИК спектральное излучение (НЕ напрямую газ)",
+      "group": "Dexter Research",
+      "url": "https://www.dexterresearch.com/"
+    },
+    {
+      "id": 103,
+      "country": "США",
+      "name": "Senovol Corporation (SemeaTech)",
+      "technology": "PID и электрохимические компоненты",
+      "gases": "VOC; H₂S; CO; токсичные газы",
+      "group": "SemeaTech / Senovol",
+      "url": "https://gassensor.ru/manufacture"
+    },
+    {
+      "id": 104,
+      "country": "Саудовская Аравия",
+      "name": "Teledyne GFD / IDS (заявление DeepSeek)",
+      "technology": "Промышленные детекторы и сборка",
+      "gases": "Горючие, токсичные",
+      "group": "Teledyne",
+      "url": ""
+    },
+    {
+      "id": 105,
+      "country": "Сербия",
+      "name": "MGS Technology / MIPEX (международная группа)",
+      "technology": "Малопотребляющие NDIR ИК сенсоры",
+      "gases": "CH₄; CO₂; углеводороды",
+      "group": "MIPEX / MGS Technology",
+      "url": "https://mgs-technology.com/company/"
+    },
+    {
+      "id": 106,
+      "country": "Тайвань",
+      "name": "Yotta Sense Technology Co., Ltd.",
+      "technology": "Двухканальные NDIR CO₂ модули",
+      "gases": "CO₂",
+      "group": "Yotta Sense",
+      "url": "https://www.ttnet.net/gas-sensors-products_ET110090-1.html"
+    },
+    {
+      "id": 107,
+      "country": "Турция",
+      "name": "Prosense Teknoloji",
+      "technology": "ATEX/IECEx готовые газодетекторы",
+      "gases": "Горючие, токсичные; 40+ газов",
+      "group": "Prosense",
+      "url": "https://www.prosense.com.tr/about-us?lang=EN"
+    },
+    {
+      "id": 108,
+      "country": "Украина",
+      "name": "СКБ ЗАТ (историческое)",
+      "technology": "Газоаналитические приборы",
+      "gases": "",
+      "group": "",
+      "url": "https://esu.com.ua/pdf/file/44043.pdf"
+    },
+    {
+      "id": 109,
+      "country": "Финляндия",
+      "name": "Vaisala Oyj",
+      "technology": "CARBOCAP NDIR зонды/модули",
+      "gases": "CO₂",
+      "group": "Vaisala",
+      "url": "https://www.vaisala.com/en/products/instruments-sensors-and-other-measurement-devices/instruments-industrial-measurements/gmp251"
+    },
+    {
+      "id": 110,
+      "country": "Франция",
+      "name": "eLichens",
+      "technology": "Миниатюрные оптические сенсоры / NDIR",
+      "gases": "CO₂, CH₄",
+      "group": "eLichens",
+      "url": "https://www.leti-cea.fr/cea-tech/leti/Pages/Leti/le-Leti-dans-vos-produits/elichens-capteurs-miniaturis%C3%A9s-et-connectes-qualite-de-l-air.aspx"
+    },
+    {
+      "id": 111,
+      "country": "Франция",
+      "name": "MEMS-Vision (Teledyne)",
+      "technology": "ИК/термочувствительные элементы (заявлено)",
+      "gases": "Не установлено",
+      "group": "Teledyne?",
+      "url": ""
+    },
+    {
+      "id": 112,
+      "country": "Швейцария",
+      "name": "Membrapor AG",
+      "technology": "Электрохимические ячейки",
+      "gases": "CO, H₂S, SO₂, NO₂, NH₃, Cl₂ и др.",
+      "group": "Membrapor",
+      "url": "https://www.membrapor.ch/"
+    },
+    {
+      "id": 113,
+      "country": "Швейцария",
+      "name": "Sensirion AG",
+      "technology": "MOx VOC/NOx, фотоакустические CO₂ модули",
+      "gases": "VOC, NOx, CO₂ (по SKU)",
+      "group": "Sensirion",
+      "url": "https://sensirion.com/products/catalog"
+    },
+    {
+      "id": 114,
+      "country": "Швейцария",
+      "name": "SGX Sensortech SA",
+      "technology": "EC, pellistor, IR, MOx, TCD",
+      "gases": "Горючие/токсичные газы, O₂",
+      "group": "SGX Sensortech",
+      "url": "https://www.sgxsensortech.com/our-business"
+    },
+    {
+      "id": 115,
+      "country": "Швейцария",
+      "name": "Axetris AG",
+      "technology": "Оптические лазерные газоизмерительные узлы; микрооптика",
+      "gases": "CH₄; NH₃; CO₂ и др.",
+      "group": "Axetris",
+      "url": "https://www.axetris.com/"
+    },
+    {
+      "id": 116,
+      "country": "Швейцария",
+      "name": "Angst+Pfister Sensors and Power",
+      "technology": "Поставщик датчиков и компонентов",
+      "gases": "Разные",
+      "group": "Angst+Pfister",
+      "url": "https://gassensor.ru/manufacture"
+    },
+    {
+      "id": 117,
+      "country": "Швейцария",
+      "name": "STMicroelectronics",
+      "technology": "MEMS/сенсорная электроника",
+      "gases": "Не выделены подтверждённые OEM газовые ячейки",
+      "group": "STMicroelectronics",
+      "url": "https://www.st.com/"
+    },
+    {
+      "id": 118,
+      "country": "Швеция",
+      "name": "Senseair AB",
+      "technology": "NDIR OEM модули",
+      "gases": "CO₂, хладагенты",
+      "group": "Asahi Kasei (JP)",
+      "url": "https://senseair.com/about-senseair/"
+    },
+    {
+      "id": 119,
+      "country": "Швеция",
+      "name": "Insplorion AB",
+      "technology": "Наноплазмонные H₂-сенсоры",
+      "gases": "H₂",
+      "group": "Insplorion",
+      "url": "https://www.insplorion.com/en/"
+    },
+    {
+      "id": 120,
+      "country": "ЮАР",
+      "name": "Sperosens",
+      "technology": "Газосенсорные модули/контроллеры",
+      "gases": "Промышленная атмосфера/рудники",
+      "group": "Sperosens",
+      "url": "https://sperosens.co.za/index.php/solutions/sustainability/smartgas-sensor"
+    },
+    {
+      "id": 121,
+      "country": "Япония",
+      "name": "Figaro Engineering Inc.",
+      "technology": "MOx, EC, catalytic, NDIR",
+      "gases": "CO, CH₄, H₂, VOC, CO₂ и др.",
+      "group": "Figaro",
+      "url": "https://www.figarosensor.com/product/sensor/"
+    },
+    {
+      "id": 122,
+      "country": "Япония",
+      "name": "MGK SENSOR Co., Ltd.",
+      "technology": "Электрохимические газовые ячейки; MOS",
+      "gases": "CO; H₂S; NO₂; NH₃; SO₂ и др.",
+      "group": "MGK SENSOR",
+      "url": "https://gassensor.ru/manufacture"
+    },
+    {
+      "id": 123,
+      "country": "Япония",
+      "name": "Nemoto & Co. / Nemoto Sensor",
+      "technology": "Электрохимические и другие газовые ячейки",
+      "gases": "CO, O₂, H₂S и др.",
+      "group": "Nemoto",
+      "url": "https://sensor.nemoto.co.jp/en/"
+    },
+    {
+      "id": 124,
+      "country": "Япония",
+      "name": "Nissha FIS Inc.",
+      "technology": "MOx и другие элементы/модули",
+      "gases": "CO, CH₄, H₂ и др.",
+      "group": "Nissha Group",
+      "url": "https://connect.nissha.com/gassensor/en/technology/"
+    },
+    {
+      "id": 125,
+      "country": "Япония",
+      "name": "Renesas Electronics (ZMOD-серия)",
+      "technology": "MOx интегрированные VOC/NOx датчики",
+      "gases": "VOC / air quality",
+      "group": "Renesas",
+      "url": "https://www.renesas.com/en/products/zmod4410"
+    },
+    {
+      "id": 126,
+      "country": "Япония",
+      "name": "TDK / InvenSense",
+      "technology": "MOx/MEMS сенсорная электроника",
+      "gases": "VOC / качество воздуха",
+      "group": "TDK Group",
+      "url": "https://invensense.tdk.com/"
+    },
+    {
+      "id": 127,
+      "country": "Япония",
+      "name": "New Cosmos Electric Co.",
+      "technology": "Полупроводниковые сенсоры и детекторы",
+      "gases": "Горючие газы и токсичные",
+      "group": "New Cosmos",
+      "url": "https://www.new-cosmos.co.jp/english/"
+    },
+    {
+      "id": 128,
+      "country": "Япония",
+      "name": "Niterra / NGK Spark Plug (газосенсорное направление)",
+      "technology": "Твердоэлектролитные автомобильные кислородные датчики",
+      "gases": "O₂ (в выхлопе)",
+      "group": "Niterra",
+      "url": "https://www.niterragroup.com/"
+    },
+    {
+      "id": 129,
+      "country": "Япония",
+      "name": "Panasonic Industry",
+      "technology": "Газочувствительные сенсорные узлы / MEMS",
+      "gases": "VOC, H₂ (по старым разработкам)",
+      "group": "Panasonic",
+      "url": "https://industry.panasonic.com/"
+    }
+  ]
+}

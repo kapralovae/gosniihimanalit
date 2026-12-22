@@ -18,7 +18,7 @@
       <!-- Промо-баннер -->
       <div class="promo-banner">
         <img 
-          src="/images/crtshk.png" 
+          src="/images/crtshk4.webp" 
           alt="ЦРТСХК — Центр разработки технических средств химического контроля"
           class="promo-image"
         />

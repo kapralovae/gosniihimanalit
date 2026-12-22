@@ -1,0 +1,146 @@
+/* Scoped to the engineering portal; existing layout, header and footer are untouched. */
+.engineering-page {
+  --eng-ink:#223c33; --eng-green:#103d33; --eng-green-soft:#e2e8de;
+  --eng-cream:#f3ebd9; --eng-panel:#fbf8ef; --eng-line:#d8cfba; --eng-muted:#655f53; --eng-accent:#a18a55;
+  min-height:70vh; padding:24px 0 42px; color:var(--eng-ink);
+  background:var(--academic-ivory,#f3ebd9);
+  font-family:inherit; line-height:1.55;
+}
+.engineering-page *, .engineering-page *::before, .engineering-page *::after {box-sizing:border-box}
+.engineering-page .eng-container {max-width:1320px;margin:0 auto;padding:0 20px}
+.engineering-page h1,.engineering-page h2,.engineering-page h3 {line-height:1.25;color:var(--eng-green);font-weight:600}
+.engineering-page h1{font-size:clamp(1.75rem,4vw,2.65rem);margin:0 0 10px}
+.engineering-page h2{font-size:clamp(1.35rem,2.1vw,1.7rem);margin:0 0 12px}
+.engineering-page h3{font-size:1.15rem;margin:16px 0 9px}
+.engineering-page p{margin:0 0 12px}
+.engineering-page a{color:var(--eng-green);text-decoration:underline;text-underline-offset:3px}
+.engineering-page button,.engineering-page input,.engineering-page select,.engineering-page textarea{font:inherit}
+.engineering-page button{cursor:pointer}
+.engineering-page button:disabled{opacity:.5;cursor:not-allowed}
+.engineering-page :focus-visible{outline:2px solid #946b24;outline-offset:3px}
+.engineering-page .eng-breadcrumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.92rem;color:var(--eng-muted);margin-bottom:20px}
+.engineering-page .eng-breadcrumb a{text-decoration:none}
+.engineering-page .eng-header{border-bottom:1px solid var(--eng-accent);padding:4px 0 18px;margin-bottom:20px}
+.engineering-page .eng-header p{margin:0;max-width:780px;color:var(--eng-muted)}
+.engineering-page .eng-tabs{display:flex;gap:2px;flex-wrap:wrap;border-bottom:1px solid var(--eng-line);margin:0 0 22px}
+.engineering-page .eng-tabs a{padding:10px 18px;text-decoration:none;white-space:nowrap;line-height:1.3;border-radius:4px 4px 0 0;border-bottom:3px solid transparent}
+.engineering-page .eng-tabs a:hover{background:#e8e4d6}
+.engineering-page .eng-tabs a.active{background:var(--eng-green);color:#fff;border-bottom-color:var(--eng-accent)}
+.engineering-page .eng-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.engineering-page .eng-overview-card{display:flex;flex-direction:column;min-height:180px;padding:24px;background:var(--eng-panel);border:1px solid var(--eng-line);border-top:3px solid var(--eng-green);border-radius:4px;text-decoration:none;transition:background .15s ease}
+.engineering-page .eng-overview-card:hover{background:#fffaf0}
+.engineering-page .eng-overview-card p{color:var(--eng-muted);flex:1}
+.engineering-page .eng-overview-card span{font-weight:600}
+.engineering-page .eng-panel{min-width:0;background:var(--eng-panel);border:1px solid var(--eng-line);border-radius:5px;padding:22px}
+.engineering-page .eng-lab{display:grid;grid-template-columns:minmax(245px,315px) minmax(0,1fr);align-items:start;gap:20px}
+.engineering-page .eng-catalog{padding:16px}
+.engineering-page .eng-work{display:grid;gap:16px;min-width:0}
+.engineering-page .eng-work-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.engineering-page .eng-work-top>div{flex:1;min-width:min(220px,100%)}
+.engineering-page .eng-work-top h3{margin-top:0}
+.engineering-page .eng-muted,.engineering-page .eng-footer-note{color:var(--eng-muted);font-size:.92rem}
+.engineering-page .eng-footer-note{margin-top:22px;padding-top:12px;border-top:1px solid var(--eng-line)}
+.engineering-page .eng-label{display:flex;flex-direction:column;gap:5px;margin:0 0 12px;min-width:0;font-size:.95rem;font-weight:600}
+.engineering-page .eng-label input,.engineering-page .eng-label select,.engineering-page .eng-label textarea{border:1px solid #c9c1ae;border-radius:4px;min-width:0;width:100%;padding:9px 10px;background:#fffdf7;color:var(--eng-ink);font-weight:400;min-height:40px}
+.engineering-page .eng-label textarea{resize:vertical}
+.engineering-page .eng-check{display:flex;align-items:center;gap:7px;margin:6px 0 10px}
+.engineering-page input[type=checkbox]{accent-color:var(--eng-green);width:16px;height:16px;flex:none}
+.engineering-page .eng-tool-list{max-height:620px;overflow:auto;display:flex;flex-direction:column;gap:3px;scrollbar-color:#b6b09c transparent}
+.engineering-page .eng-tool{display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;background:transparent;border:1px solid transparent;border-radius:3px;padding:8px;color:var(--eng-green);font-size:.95rem;line-height:1.35}
+.engineering-page .eng-tool:hover{background:#efe9db}
+.engineering-page .eng-tool.active{background:var(--eng-green-soft);border-color:#b3c2b5;font-weight:600}
+.engineering-page .eng-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.engineering-page .eng-full{grid-column:1/-1}
+.engineering-page .eng-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.engineering-page .eng-primary,.engineering-page .eng-secondary{display:inline-flex;align-items:center;justify-content:center;max-width:100%;border:1px solid var(--eng-green);border-radius:4px;padding:8px 14px;min-height:39px;line-height:1.25;color:var(--eng-green);background:transparent;text-align:center;overflow-wrap:anywhere}
+.engineering-page .eng-primary{color:#fff;background:var(--eng-green)}
+.engineering-page .eng-primary:hover{background:#205548}
+.engineering-page .eng-secondary:hover,.engineering-page .eng-secondary.active{background:var(--eng-green-soft)}
+.engineering-page .eng-result{padding:15px 16px;background:#e7ece1;border:1px solid #c4cfbf;border-left:3px solid var(--eng-green);margin:16px 0;border-radius:3px}
+.engineering-page .eng-result h3{margin:0 0 10px}
+.engineering-page .eng-result dl,.engineering-page .eng-spec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px;margin:0}
+.engineering-page .eng-result dt,.engineering-page .eng-spec dt{color:var(--eng-muted);overflow-wrap:anywhere}
+.engineering-page .eng-result dd,.engineering-page .eng-spec dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.engineering-page .eng-error{background:#f7e8e0;border-left:3px solid #a93c2e;padding:9px;color:#8e3027;overflow-wrap:anywhere;margin:12px 0}
+.engineering-page .eng-method{overflow-wrap:anywhere}
+.engineering-page summary{cursor:pointer;font-weight:600;font-size:1.1rem;color:var(--eng-green)}
+.engineering-page .eng-graph{padding-top:16px}
+.engineering-page .eng-chart{margin-top:14px}
+.engineering-page .eng-chart svg{display:block;width:100%;height:auto;background:#fffdf7}
+.engineering-page .eng-chart svg text {font-size:11px;fill:var(--eng-ink)}
+.engineering-page .eng-table-wrap{overflow:auto;margin:8px 0 22px;max-width:100%}
+.engineering-page .eng-table{border-collapse:collapse;width:100%;font-size:.94rem;text-align:left}
+.engineering-page .eng-table th,.engineering-page .eng-table td{border-bottom:1px solid var(--eng-line);padding:10px 12px;vertical-align:top;text-align:left;overflow-wrap:anywhere}
+.engineering-page .eng-table thead th{background:#e6e5d7;color:var(--eng-green);font-weight:600}
+.engineering-page .eng-table tbody tr:nth-child(even){background:#f3efe3}
+.engineering-page .eng-table tbody tr.selected{background:#dde7df}
+.engineering-page .eng-table .eng-secondary{min-height:32px;padding:5px 8px;white-space:nowrap;font-size:.9rem}
+.engineering-page .eng-sensors{min-width:680px}
+.engineering-page .eng-sensors td:nth-child(2){white-space:nowrap}
+.engineering-page .eng-link-button{border:0;background:none;color:var(--eng-green);text-align:left;text-decoration:underline;text-underline-offset:3px;padding:0;font-weight:600}
+.engineering-page .eng-subtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.engineering-page .eng-search{max-width:460px}
+.engineering-page .eng-inset{background:#f4efe3;border:1px solid var(--eng-line);border-radius:4px;padding:16px;margin:16px 0}
+.engineering-page .eng-inset h3{margin-top:0}
+.engineering-page .eng-inset dl{margin-bottom:14px}
+.engineering-page .eng-inset ul{margin:12px 0;padding-left:22px;list-style:disc}
+.engineering-page .eng-formulas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.engineering-page .eng-formulas .eng-inset{margin:0}
+.engineering-page .eng-equation{font-size:1.3rem;font-weight:600;color:var(--eng-green);margin:8px 0}
+.engineering-page .eng-filters{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:14px}
+.engineering-page .eng-filters .eng-label{flex:1 1 175px;margin:0;min-width:0}
+.engineering-page .eng-filters .eng-label:first-child{flex-basis:240px}
+.engineering-page .eng-filters .eng-actions{margin:0}
+.engineering-page .eng-pagination{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:20px}
+.engineering-page .eng-compare-grid,.engineering-page .eng-helper-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.engineering-page .eng-helper-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.engineering-page .eng-compare-grid .eng-inset,.engineering-page .eng-helper-grid .eng-inset{margin:8px 0}
+.engineering-page .eng-pt-scroll{overflow:auto;padding:3px;max-width:100%}
+.engineering-page .eng-pt-grid{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));grid-template-rows:repeat(9,58px);gap:4px;min-width:940px}
+.engineering-page .eng-element{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #adbaae;border-radius:3px;min-width:0;padding:2px;color:#213b33;background:#e2e8de;line-height:1.05;font-size:12px}
+.engineering-page .eng-element small{font-size:9px}
+.engineering-page .eng-element strong{font-size:17px}
+.engineering-page .eng-element.noble{background:#dce7ed}.engineering-page .eng-element.halogen{background:#e2dded}.engineering-page .eng-element.alkali{background:#efdbcc}.engineering-page .eng-element.earth{background:#efe2be}.engineering-page .eng-element.transition{background:#e0e5e9}.engineering-page .eng-element.post{background:#dfe4c9}.engineering-page .eng-element.metalloid{background:#e2e5c4}.engineering-page .eng-element.nonmetal{background:#cee4d2}.engineering-page .eng-element.lanth{background:#e8dce4}.engineering-page .eng-element.actin{background:#eed4d8}
+.engineering-page .eng-element.dim{opacity:.25}
+.engineering-page .eng-element.chosen{outline:2px solid #103d33;outline-offset:1px;opacity:1}
+.engineering-page .eng-legend{display:flex;gap:6px 15px;flex-wrap:wrap;margin:15px 0;font-size:.83rem;color:var(--eng-muted)}
+.engineering-page .eng-legend span{display:inline-flex;align-items:center;gap:5px}
+.engineering-page .eng-legend i{width:13px;height:13px;display:inline-block}
+@media(max-width:850px){
+ .engineering-page .eng-lab{grid-template-columns:minmax(0,1fr);gap:12px}
+ .engineering-page .eng-tool-list{max-height:250px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+ .engineering-page .eng-helper-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .engineering-page{padding-top:16px}
+ .engineering-page .eng-container{padding:0 12px}
+ .engineering-page .eng-panel{padding:14px}
+ .engineering-page .eng-tabs{gap:4px}
+ .engineering-page .eng-tabs a{padding:9px 11px;font-size:.92rem}
+ .engineering-page .eng-overview,.engineering-page .eng-fields,.engineering-page .eng-formulas,.engineering-page .eng-compare-grid,.engineering-page .eng-helper-grid{grid-template-columns:minmax(0,1fr)}
+ .engineering-page .eng-overview-card{min-height:0;padding:18px}
+ .engineering-page .eng-result dl,.engineering-page .eng-spec{grid-template-columns:minmax(0,1fr);gap:3px}
+ .engineering-page .eng-result dd,.engineering-page .eng-spec dd{margin-bottom:8px}
+ .engineering-page .eng-tool{font-size:.88rem}
+ .engineering-page .eng-table th,.engineering-page .eng-table td{padding:8px}
+}
+@media print{
+ .engineering-page{background:white!important;padding:0}
+ .engineering-page .eng-not-print,.engineering-page .eng-tabs,.engineering-page .eng-breadcrumb{display:none!important}
+ .engineering-page .eng-lab{display:block}
+ .engineering-page .eng-container{max-width:none;padding:0}
+ .engineering-page .eng-panel{border:0;padding:0}
+ .engineering-page .eng-result{break-inside:avoid}
+}
+
+/* Таблица производителей газовых датчиков */
+.engineering-page .eng-manufacturers-table {
+  min-width: 880px;
+}
+
+.engineering-page .eng-manufacturers-table th:last-child,
+.engineering-page .eng-manufacturers-table td:last-child {
+  min-width: 112px;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
