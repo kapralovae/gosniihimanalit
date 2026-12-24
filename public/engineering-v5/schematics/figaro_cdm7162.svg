@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="570" viewBox="0 0 1240 570" role="img" aria-labelledby="heading info">
+<title id="heading">CDM7162-C00   ·   Подключение к микроконтроллеру</title>
+<desc id="info">Нумерация и назначение выводов модуля CO₂. Направления сигналов указаны относительно модуля.</desc>
+<rect width="1240" height="570" fill="#fff"/>
+<text x="48" y="46" text-anchor="start" fill="#00644a" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="25">CDM7162-C00   ·   Подключение к микроконтроллеру</text>
+<text x="48" y="79" text-anchor="start" fill="#425e53" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="18">Нумерация и назначение выводов модуля CO₂. Направления сигналов указаны относительно модуля.</text>
+<rect x="48" y="115" width="502" height="420" fill="#fff" stroke="#142420" stroke-width="2"/>
+<text x="72" y="156" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="20">U1</text>
+<text x="72" y="191" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="22">CDM7162-C00</text>
+<text x="72" y="222" text-anchor="start" fill="#425e53" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="19">NDIR · CO₂</text>
+<text x="72" y="292" text-anchor="start" fill="#00644a" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">Интерфейс</text>
+<text x="72" y="323" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="18">UART или I²C</text>
+<text x="72" y="380" text-anchor="start" fill="#00644a" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">Выбор режима</text>
+<text x="72" y="411" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="18">Вход MSEL</text>
+<text x="72" y="466" text-anchor="start" fill="#425e53" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="16">Уровни сигналов сверьте</text>
+<text x="72" y="491" text-anchor="start" fill="#425e53" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="16">с документацией модуля.</text>
+<text x="370" y="146" text-anchor="end" fill="#00644a" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">1</text>
+<text x="400" y="146" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">VDD</text>
+<line x1="550" y1="140" x2="659" y2="140" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<circle cx="659" cy="140" r="5" stroke="#142420" stroke-width="2" fill="#fff"/>
+<text x="683" y="146" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="18">Вход питания 3,3 ± 0,3 В или 5,0 ± 0,5 В</text>
+<text x="370" y="183" text-anchor="end" fill="#00644a" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">2</text>
+<text x="400" y="183" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">GND</text>
+<line x1="550" y1="177" x2="659" y2="177" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<circle cx="659" cy="177" r="5" stroke="#142420" stroke-width="2" fill="#fff"/>
+<text x="683" y="183" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="18">Общий провод 0 В</text>
+<text x="370" y="220" text-anchor="end" fill="#00644a" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">3</text>
+<text x="400" y="220" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">ALARM</text>
+<line x1="550" y1="214" x2="659" y2="214" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<circle cx="659" cy="214" r="5" stroke="#142420" stroke-width="2" fill="#fff"/>
+<text x="683" y="220" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="18">Выход сигнала тревоги</text>
+<text x="370" y="257" text-anchor="end" fill="#00644a" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">4</text>
+<text x="400" y="257" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">PWM</text>
+<line x1="550" y1="251" x2="659" y2="251" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<circle cx="659" cy="251" r="5" stroke="#142420" stroke-width="2" fill="#fff"/>
+<text x="683" y="257" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="18">ШИМ-выход</text>
+<text x="370" y="294" text-anchor="end" fill="#00644a" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">5</text>
+<text x="400" y="294" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">CAD0</text>
+<line x1="550" y1="288" x2="659" y2="288" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<circle cx="659" cy="288" r="5" stroke="#142420" stroke-width="2" fill="#fff"/>
+<text x="683" y="294" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="18">Вход выбора адреса I²C</text>
+<text x="370" y="331" text-anchor="end" fill="#00644a" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">6</text>
+<text x="400" y="331" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">MSEL</text>
+<line x1="550" y1="325" x2="659" y2="325" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<circle cx="659" cy="325" r="5" stroke="#142420" stroke-width="2" fill="#fff"/>
+<text x="683" y="331" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="18">Вход выбора режима UART или I²C</text>
+<text x="370" y="368" text-anchor="end" fill="#00644a" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">7</text>
+<text x="400" y="368" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">CAL</text>
+<line x1="550" y1="362" x2="659" y2="362" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<circle cx="659" cy="362" r="5" stroke="#142420" stroke-width="2" fill="#fff"/>
+<text x="683" y="368" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="18">Вход настройки по воздуху или установки нуля</text>
+<text x="370" y="405" text-anchor="end" fill="#00644a" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">8</text>
+<text x="400" y="405" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">BUSY</text>
+<line x1="550" y1="399" x2="659" y2="399" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<circle cx="659" cy="399" r="5" stroke="#142420" stroke-width="2" fill="#fff"/>
+<text x="683" y="405" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="18">Выход сигнала занятости</text>
+<text x="370" y="442" text-anchor="end" fill="#00644a" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">9</text>
+<text x="400" y="442" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">TX/SDA</text>
+<line x1="550" y1="436" x2="659" y2="436" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<circle cx="659" cy="436" r="5" stroke="#142420" stroke-width="2" fill="#fff"/>
+<text x="683" y="442" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="18">UART — выход TX к RX контроллера. I²C — SDA</text>
+<text x="370" y="479" text-anchor="end" fill="#00644a" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">10</text>
+<text x="400" y="479" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">RX/SCL</text>
+<line x1="550" y1="473" x2="659" y2="473" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<circle cx="659" cy="473" r="5" stroke="#142420" stroke-width="2" fill="#fff"/>
+<text x="683" y="479" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="18">UART — вход RX от TX контроллера. I²C — SCL</text>
+<text x="370" y="516" text-anchor="end" fill="#00644a" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">11</text>
+<text x="400" y="516" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">NC</text>
+<line x1="550" y1="510" x2="659" y2="510" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<path d="M654,505l10,10m-10,0l10,-10" stroke="#142420" fill="none" stroke-width="2"/>
+<text x="683" y="516" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="18">Не подключать</text>
+</svg>

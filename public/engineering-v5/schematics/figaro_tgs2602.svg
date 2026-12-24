@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="570" viewBox="0 0 1240 570" role="img" aria-labelledby="heading info">
+<title id="heading">TGS2602-B00   ·   Схема подключения</title>
+<desc id="info">Цепи нагревателя и чувствительного элемента. Цифрами обозначены выводы датчика.</desc>
+<rect width="1240" height="570" fill="#fff"/>
+<text x="48" y="46" text-anchor="start" fill="#00644a" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="25">TGS2602-B00   ·   Схема подключения</text>
+<text x="48" y="79" text-anchor="start" fill="#425e53" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="18">Цепи нагревателя и чувствительного элемента. Цифрами обозначены выводы датчика.</text>
+<rect x="366" y="183" width="470" height="180" fill="#fff" stroke="#142420" stroke-width="2"/>
+<text x="390" y="217" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="19">X1</text>
+<line x1="526" y1="125" x2="526" y2="248" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<circle cx="526" cy="125" r="5" stroke="#142420" stroke-width="2" fill="#fff"/>
+<text x="508" y="131" text-anchor="end" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="20">+VH</text>
+<rect x="515" y="248" width="22" height="50" fill="#fff" stroke="#142420" stroke-width="2"/>
+<text x="550" y="279" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="19">RH</text>
+<line x1="526" y1="298" x2="526" y2="513" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<circle cx="526" cy="183" r="5" stroke="#142420" stroke-width="2" fill="#fff"/>
+<circle cx="526" cy="363" r="5" stroke="#142420" stroke-width="2" fill="#fff"/>
+<text x="508" y="209" text-anchor="end" fill="#00644a" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">4</text>
+<text x="508" y="346" text-anchor="end" fill="#00644a" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">1</text>
+<line x1="506" y1="513" x2="546" y2="513" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<line x1="513" y1="520" x2="539" y2="520" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<line x1="520" y1="527" x2="532" y2="527" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<text x="559" y="520" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="17">0 В</text>
+<line x1="721" y1="125" x2="721" y2="248" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<circle cx="721" cy="125" r="5" stroke="#142420" stroke-width="2" fill="#fff"/>
+<text x="703" y="131" text-anchor="end" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="20">+VC</text>
+<rect x="710" y="248" width="22" height="50" fill="#fff" stroke="#142420" stroke-width="2"/>
+<text x="745" y="279" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="19">RS</text>
+<line x1="721" y1="298" x2="721" y2="395" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<circle cx="721" cy="183" r="5" stroke="#142420" stroke-width="2" fill="#fff"/>
+<circle cx="721" cy="363" r="5" stroke="#142420" stroke-width="2" fill="#fff"/>
+<text x="703" y="209" text-anchor="end" fill="#00644a" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">3 (+)</text>
+<text x="703" y="346" text-anchor="end" fill="#00644a" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">2 (−)</text>
+<line x1="701" y1="513" x2="741" y2="513" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<line x1="708" y1="520" x2="734" y2="520" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<line x1="715" y1="527" x2="727" y2="527" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<text x="754" y="520" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="17">0 В</text>
+<line x1="721" y1="395" x2="721" y2="429" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<rect x="710" y="429" width="22" height="50" fill="#fff" stroke="#142420" stroke-width="2"/>
+<text x="745" y="460" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="19">RL</text>
+<line x1="721" y1="479" x2="721" y2="513" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<line x1="721" y1="395" x2="929" y2="395" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<circle cx="721" cy="395" r="4" stroke="#142420" stroke-width="2" fill="#142420"/>
+<circle cx="929" cy="395" r="5" stroke="#142420" stroke-width="2" fill="#fff"/>
+<text x="949" y="401" text-anchor="start" fill="#00644a" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="20">VOUT</text>
+<text x="949" y="429" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="18">Напряжение на RL</text>
+<text x="949" y="454" text-anchor="start" fill="#425e53" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="17">Сигнал для АЦП</text>
+<text x="48" y="205" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="19">Нагреватель</text>
+<text x="48" y="237" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="19">VH = 5,0 ± 0,2 В</text>
+<text x="48" y="266" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="19">IH = 56 ± 5 мА</text>
+<text x="48" y="307" text-anchor="start" fill="#425e53" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="17">RH — сопротивление</text>
+<text x="48" y="331" text-anchor="start" fill="#425e53" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="17">нагревателя</text>
+<text x="888" y="205" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="19">Измерительная цепь</text>
+<text x="888" y="237" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="19">VC = 5,0 ± 0,2 В</text>
+<text x="888" y="266" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="19">Мощность PS ≤ 15 мВт</text>
+<text x="888" y="307" text-anchor="start" fill="#425e53" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="17">RS — сопротивление</text>
+<text x="888" y="331" text-anchor="start" fill="#425e53" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="17">чувствительного слоя</text>
+<text x="48" y="449" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="19">Резистор нагрузки</text>
+<text x="48" y="480" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="19">RL ≥ 0,45 кОм</text>
+</svg>

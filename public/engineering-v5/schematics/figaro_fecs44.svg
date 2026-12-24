@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="570" viewBox="0 0 1240 570" role="img" aria-labelledby="heading info">
+<title id="heading">FECS44-100 и FECS44-200   ·   Подключение к EM-FECS(B)</title>
+<desc id="info">Электрохимическая ячейка NH₃ и оценочный модуль FIGARO. Справа показан разъём CN1.</desc>
+<rect width="1240" height="570" fill="#fff"/>
+<text x="48" y="46" text-anchor="start" fill="#00644a" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="25">FECS44-100 и FECS44-200   ·   Подключение к EM-FECS(B)</text>
+<text x="48" y="79" text-anchor="start" fill="#425e53" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="18">Электрохимическая ячейка NH₃ и оценочный модуль FIGARO. Справа показан разъём CN1.</text>
+<rect x="48" y="134" width="286" height="270" fill="#fff" stroke="#142420" stroke-width="2"/>
+<rect x="535" y="134" width="318" height="270" fill="#fff" stroke="#142420" stroke-width="2"/>
+<text x="69" y="169" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="21">X1   FECS44</text>
+<text x="69" y="199" text-anchor="start" fill="#425e53" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="18">Датчик аммиака</text>
+<text x="557" y="169" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="21">A1   EM-FECS(B)</text>
+<text x="557" y="199" text-anchor="start" fill="#425e53" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="18">Потенциостат</text>
+<text x="557" y="225" text-anchor="start" fill="#425e53" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="18">и преобразователь тока</text>
+<text x="69" y="267" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="17">Рабочий электрод</text>
+<text x="315" y="267" text-anchor="end" fill="#00644a" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">W</text>
+<line x1="334" y1="261" x2="535" y2="261" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<circle cx="334" cy="261" r="5" stroke="#142420" stroke-width="2" fill="#fff"/>
+<circle cx="535" cy="261" r="5" stroke="#142420" stroke-width="2" fill="#fff"/>
+<text x="553" y="267" text-anchor="start" fill="#00644a" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">W</text>
+<text x="69" y="319" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="17">Электрод сравнения</text>
+<text x="315" y="319" text-anchor="end" fill="#00644a" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">R</text>
+<line x1="334" y1="313" x2="535" y2="313" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<circle cx="334" cy="313" r="5" stroke="#142420" stroke-width="2" fill="#fff"/>
+<circle cx="535" cy="313" r="5" stroke="#142420" stroke-width="2" fill="#fff"/>
+<text x="553" y="319" text-anchor="start" fill="#00644a" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">R</text>
+<text x="69" y="371" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="17">Противоэлектрод</text>
+<text x="315" y="371" text-anchor="end" fill="#00644a" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">C</text>
+<line x1="334" y1="365" x2="535" y2="365" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<circle cx="334" cy="365" r="5" stroke="#142420" stroke-width="2" fill="#fff"/>
+<circle cx="535" cy="365" r="5" stroke="#142420" stroke-width="2" fill="#fff"/>
+<text x="553" y="371" text-anchor="start" fill="#00644a" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">C</text>
+<text x="868" y="155" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="16">1   VIN</text>
+<line x1="853" y1="165" x2="960" y2="165" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<circle cx="960" cy="165" r="5" stroke="#142420" stroke-width="2" fill="#fff"/>
+<text x="979" y="171" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="17">Вход питания 5,0 ± 0,2 В</text>
+<text x="868" y="207" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="16">2   VBASE</text>
+<line x1="853" y1="217" x2="960" y2="217" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<circle cx="960" cy="217" r="5" stroke="#142420" stroke-width="2" fill="#fff"/>
+<text x="979" y="223" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="17">Опорный выход</text>
+<text x="979" y="246" text-anchor="start" fill="#425e53" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="16">1,00 ± 0,05 В</text>
+<text x="868" y="259" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="16">3   VOUT</text>
+<line x1="853" y1="269" x2="960" y2="269" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<circle cx="960" cy="269" r="5" stroke="#142420" stroke-width="2" fill="#fff"/>
+<text x="979" y="275" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="17">Выход сигнала на АЦП</text>
+<text x="868" y="311" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="16">4   NC</text>
+<line x1="853" y1="321" x2="960" y2="321" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<path d="M955,316l10,10m-10,0l10,-10" stroke="#142420" fill="none" stroke-width="2"/>
+<text x="979" y="327" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="17">Не подключать</text>
+<text x="868" y="363" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="16">5   GND</text>
+<line x1="853" y1="373" x2="960" y2="373" stroke="#142420" stroke-width="2" stroke-linecap="square"/>
+<circle cx="960" cy="373" r="5" stroke="#142420" stroke-width="2" fill="#fff"/>
+<text x="979" y="379" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="17">Общий провод 0 В</text>
+<text x="48" y="453" text-anchor="start" fill="#00644a" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">Установка перемычек</text>
+<text x="48" y="490" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">FECS44-100</text>
+<text x="199" y="490" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="18">JP3, JP6, JP8</text>
+<text x="48" y="524" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">FECS44-200</text>
+<text x="199" y="524" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="18">JP4, JP6, JP8</text>
+<text x="535" y="453" text-anchor="start" fill="#00644a" font-family="Arial, DejaVu Sans, sans-serif" font-weight="700" font-size="18">Коэффициент преобразования тока в напряжение</text>
+<text x="535" y="490" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="18">JP3 — 100 кОм. JP4 — 200 кОм.</text>
+<text x="535" y="524" text-anchor="start" fill="#142420" font-family="Arial, DejaVu Sans, sans-serif" font-weight="400" font-size="18">JP6 — без смещения. JP8 — нагрузка 33 Ом.</text>
+</svg>
