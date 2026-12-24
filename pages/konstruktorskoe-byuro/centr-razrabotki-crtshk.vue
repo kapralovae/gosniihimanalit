@@ -1,148 +1,168 @@
 <template>
   <div class="kb-page">
     <div class="container">
-      <!-- Хлебные крошки -->
-      <nav class="breadcrumb">
+      <nav class="breadcrumb" aria-label="Хлебные крошки">
         <NuxtLink to="/">Главная</NuxtLink>
-        <span class="separator">/</span>
+        <span class="separator" aria-hidden="true">/</span>
         <NuxtLink to="/konstruktorskoe-byuro">Конструкторское бюро</NuxtLink>
-        <span class="separator">/</span>
-        <span class="current">Центр разработки технических средств химического контроля</span>
+        <span class="separator" aria-hidden="true">/</span>
+        <span class="current" aria-current="page">Центр разработки технических средств химического контроля</span>
       </nav>
-      
-      <!-- Заголовок -->
+
       <div class="page-header">
         <h1 class="page-title">Центр разработки технических средств химического контроля (ЦРТСХК)</h1>
       </div>
 
-      <!-- Промо-баннер -->
       <div class="promo-banner">
-        <img 
-          src="/images/crtshk4.webp" 
+        <img
+          src="/images/crtshk.webp"
           alt="ЦРТСХК — Центр разработки технических средств химического контроля"
           class="promo-image"
         />
       </div>
-      
-      <!-- Вводный блок -->
-      <!-- <div class="intro-card">
-        
-      </div> -->
-      
-      <!-- О центре -->
-      <div class="info-card">
-        <h2 class="section-subtitle">О центре</h2>
-        <p>
-          На базе предприятия создан специализированный центр разработки приборов и систем РХБЗ контроля и защиты,
-          приборов и систем для самых различных отраслей промышленности и науки, оборонных задач.
-        </p>
-        <p>
-          В ЦРТСХК трудятся высококвалифицированные ученые, инженеры-конструкторы, разработчики электроники,
-          программисты систем высокого и низкого уровней, технические писатели, инженеры-технологи.
-        </p>
-        <p>
-          В центре трудятся высококвалифицированные инженеры-разработчики электроники, программисты, инженеры-конструкторы,
-          инженеры-технологи, способные реализовать широкий спектр задач и идей в разнообразных сферах.
-        </p>
-        <p>
-          Дружелюбная атмосфера, молодой и сплоченный коллектив, современное оснащение, человеко-ориентированная культура,
-          нацеленность на реальный результат, современные технологии управления проектами располагают к эффективной
-          и качественной работе.
-        </p>
+
+      <div class="about-card">
+        <section class="about-section" aria-labelledby="about-title-1">
+          <h2 id="about-title-1" class="section-subtitle">О центре</h2>
+          <p>Центр разработки технических средств химического контроля (ЦРТСХК) АО «ГосНИИхиманалит» объединяет учёных, преподавателей университетов, инженеров-конструкторов, разработчиков электронной аппаратуры, специалистов в области системного и прикладного программирования, инженеров-технологов и технических писателей.</p>
+        </section>
+        <section class="about-section" aria-labelledby="about-title-2">
+          <h2 id="about-title-2" class="section-subtitle">Научно-технические и инженерные возможности</h2>
+          <p>Объединение специалистов различных профилей под единым опытным научно-техническим руководством позволяет осуществлять комплексную разработку изделий — от постановки задачи и проведения исследований до создания опытных образцов, их испытаний и подготовки к серийному производству.</p>
+          <p>Инженерные компетенции Центра охватывают аналоговую, цифровую и силовую электронику, микропроцессорную технику, разработку устройств на базе программируемых логических интегральных схем, оптоэлектронику, точную механику, электромеханику, измерительную технику, системы связи и управления, встроенное, системное и прикладное программное обеспечение.</p>
+          <p>Для решения задач, требующих специальных знаний и компетенций, к разработкам привлекаются учёные и профильные специалисты высших учебных заведений.</p>
+        </section>
+        <section class="about-section" aria-labelledby="about-title-3">
+          <h2 id="about-title-3" class="section-subtitle">Коллектив и преемственность поколений</h2>
+          <p>Особое внимание в ЦРТСХК уделяется сохранению и развитию отечественных научных и инженерных традиций, преемственности поколений, подготовке и профессиональному становлению молодых специалистов.</p>
+          <p>Центр поддерживает тесные связи с ведущими техническими вузами Санкт-Петербурга. На базе Центра студенты проходят практическую подготовку, а некоторые из них уже в период обучения начинают свою трудовую деятельность и принимают непосредственное участие в научно-исследовательских и опытно-конструкторских работах.</p>
+          <p>Совместная работа опытных специалистов, молодых инженеров и студентов способствует передаче накопленных знаний и опыта, развитию самостоятельного технического мышления и формированию современной инженерной культуры. Она воспитывает чувство причастности к большому и важному делу.</p>
+          <p>В коллективе особенно ценятся творческая инициатива, самостоятельность мышления, профессиональная добросовестность, взаимное уважение, готовность учиться и делиться знаниями. Доброжелательная, тёплая рабочая атмосфера, современное техническое оснащение и рациональная организация труда создают благоприятные условия для раскрытия творческого потенциала каждого сотрудника.</p>
+        </section>
       </div>
-      
-      <!-- Компетенции центра -->
-      <h2 class="section-title text-left">Компетенции центра:</h2>
-      
-      <div class="competencies">
-        <!-- Разработка  -->
-        <div class="competency-card">
-          <h3 class="competency-title">
-            Разработка 
-          </h3>
-          <ul class="competency-list">
-            <li>Носимых и стационарных приборов контроля уровня загазованности, уровня радиоактивного заражения, обитаемости</li>
-            <li>Приборов и систем контроля утечки компонентов жидких ракетных топлив (гептил, амил, гидразин)</li>
-            <li>Сложных распределенных стационарных систем газового контроля, контроля обитаемости, контроля по любым необходимым параметрам: освещенность, различные виды излучений, электрических и физических величин</li>
-            <li>Систем с электрической или оптоволоконной связью между блоками, с пультами сбора и обработки данных</li>
-            <li>АРМ Оператора</li>
-            <li>Узлов электроники (схемотехника, трассировка печатных плат, код) и функционально законченных приборов самого разнообразного назначения</li>
-            <li>Узлов оптико-электронных комплексов и платформ (контроллеров, сервоприводов, BLDC)</li>
-            <li>Источников питания (напряжения и тока, в т.ч. прецизионных) мощностью от 1 Вт до 1 кВт</li>
-            <li>Специализированного программного обеспечения под ОС Windows и Astra Linux</li>
-          </ul>
-        </div>
-        
-        <!-- Разработка ПО -->
-        <div class="competency-card">
-          <h3 class="competency-title">
-            Разработка специализированного программного обеспечения
-          </h3>
-          <ul class="competency-list">
-            <li>Автоматического метеорологического оборудования (стационарного и переносного)</li>
-            <li>Приложений под мобильные ОС Android и веб-приложений (фронт и бэкенд)</li>
-            <li>Прототипов (автоматических, с дистанционным управлением, носимых и стационарных)</li>
-            <li>Анализаторов качества воды и технических жидкостей</li>
-            <li>Систем цифровой связи и телеметрии (LORA, LTE, Nb-IoT, FSK)</li>
-            <li>Систем лазерной подсветки</li>
-            <li>Полезных нагрузок для БПЛА</li>
-            <li>Наземных станций управления нагрузками БПЛА с цифровыми каналами связи</li>
-            <li>Медицинских приборов и приборов контроля состояния оператора</li>
-            <li>Кода для микроконтроллеров с ядром ARM (STM32, Gigadevice) на языках C, C++</li>
-            <li>Схемотехники на ПЛИС и программ конфигурации ПЛИС на System Verilog</li>
-            <li>Испытательного оборудования</li>
-            <li>Механических конструкций, механизмов и комплектующих изделий</li>
-            <li>Универсальных программируемых логических контроллеров и расширителей к ним, аналого-цифровых преобразователей, радиомодемов</li>
-            <li>Иных систем и комплексов</li>
-          </ul>
-        </div>
-      </div>
-      
-      <!-- Направления деятельности -->
-      <!-- <h2 class="section-title translate-x-2">Разработка специализированного ПО</h2>
-      <div class="activities-grid">
-        <div class="activity-item">
-          <p>Разработка специализированного программного обеспечения под ОС Windows и Astra Linux; приложений под мобильные ОС Android и веб-приложений (фронт и бэкенд)</p>
-        </div>
-        <div class="activity-item">
-          <p>Разработка схемотехники узлов и приборов электронной техники</p>
-        </div>
-        <div class="activity-item">
-          <p>Разработка конструкции приборов и систем, узлов и механизмов</p>
-        </div>
-      </div> -->
-      
-      <!-- Работы -->
-      <!-- <h2 class="section-title -translate-y-px">Работы</h2>
-      <div class="info-card">
-        <ul class="works-list">
-          <li>Переработка, доработка, доводка приборов и систем Заказчика</li>
-          <li>Импортозамещение в области приборостроения</li>
-          <li>Кооперации с любыми предприятиями РФ и СНГ, необходимых Заказчику</li>
-          <li>Разработка конструкторских и технологических документов</li>
-        </ul>
-      </div> -->
-      
-      <!-- Стандарты -->
-      <div class="standards-note">
-        <p>
-          <strong>Все разработки ведутся в соответствии с</strong> ГОСТ, ГОСТ Р,
-          СМК ГОСТ Р ИСО 9001-2015.
-        </p>
-      </div>
+
+      <section class="competencies-section" aria-labelledby="competencies-title">
+        <h2 id="competencies-title" class="section-title">Компетенции центра</h2>
+
+        <section
+          v-for="(group, groupIndex) in competencyGroups"
+          :key="group.title"
+          class="competency-group"
+          :aria-labelledby="'competency-group-' + groupIndex"
+        >
+          <h3 :id="'competency-group-' + groupIndex" class="group-title">{{ group.title }}</h3>
+          <div class="competencies" :class="{ 'equipment-grid': groupIndex === 0 }">
+            <article
+              v-for="item in group.items"
+              :key="item.title"
+              class="competency-card"
+            >
+              <h4 class="competency-title">{{ item.title }}</h4>
+              <ul class="competency-list">
+                <li v-for="entry in item.entries" :key="entry">{{ entry }}</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <section class="standards-note" aria-labelledby="standards-title">
+        <h2 id="standards-title" class="section-subtitle">Стандартизация и обеспечение качества</h2>
+        <p>Разработки ведутся в соответствии с требованиями применимых межгосударственных и национальных стандартов (ГОСТ и ГОСТ Р). Система менеджмента качества АО «ГосНИИхиманалит» соответствует требованиям ГОСТ Р ИСО 9001-2015.</p>
+      </section>
     </div>
   </div>
 </template>
 
 <script setup>
+const competencyGroups = [
+  {
+    "title": "Приборы, системы и комплексы",
+    "items": [
+      {
+        "title": "Химический и радиационный контроль",
+        "entries": [
+          "Носимые и стационарные приборы контроля загазованности воздуха и уровня радиоактивного заражения.",
+          "Приборы и системы обнаружения утечек компонентов жидких ракетных топлив.",
+          "Анализаторы воды и технических жидкостей."
+        ]
+      },
+      {
+        "title": "Контроль параметров обитаемости и окружающей среды",
+        "entries": [
+          "Носимые и стационарные приборы контроля параметров обитаемости.",
+          "Распределённые стационарные системы газового контроля и контроля параметров обитаемости.",
+          "Распределённые системы измерения различных видов излучения, электрических и других физических величин.",
+          "Стационарное и переносное автоматическое метеорологическое оборудование."
+        ]
+      },
+      {
+        "title": "Медицинское приборостроение",
+        "entries": [
+          "Медицинские приборы.",
+          "Средства контроля функционального состояния оператора."
+        ]
+      },
+      {
+        "title": "Оптико-электронная аппаратура и электроприводы",
+        "entries": [
+          "Электронные и электромеханические узлы оптико-электронных комплексов и платформ.",
+          "Контроллеры, сервоприводы и электроприводы на базе бесколлекторных двигателей постоянного тока (BLDC)."
+        ]
+      },
+      {
+        "title": "Искусственный интеллект",
+        "entries": [
+          "Промышленное машинное зрение.",
+          "Автономные приборы различного назначения."
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Инженерные решения и разработка ПО",
+    "items": [
+      {
+        "title": "Электроника, автоматика и источники питания",
+        "entries": [
+          "Разработка электрических принципиальных схем, проектирование и трассировка печатных плат. Проектирование цифровых устройств на базе ПЛИС.",
+          "Универсальные программируемые логические контроллеры (ПЛК).",
+          "Источники напряжения и тока мощностью от 1 Вт до 100 и более кВт (модульного типа), в том числе с программируемыми выходными характеристиками (сварка, гальваника)."
+        ]
+      },
+      {
+        "title": "Сбор данных, цифровая связь и телеметрия",
+        "entries": [
+          "Пульты сбора и обработки данных, автоматизированные рабочие места (АРМ) операторов.",
+          "Системы цифровой связи и телеметрии на основе технологий LoRa, LTE и NB-IoT."
+        ]
+      },
+      {
+        "title": "Встроенное и прикладное программное обеспечение",
+        "entries": [
+          "Встроенное программное обеспечение на языках C и C++ для микроконтроллеров.",
+          "Специализированное программное обеспечение для ОС Windows и Linux.",
+          "Мобильные приложения для Android.",
+          "Веб-приложения, включая клиентскую и серверную части."
+        ]
+      },
+      {
+        "title": "Механика, прототипирование и испытательное оборудование",
+        "entries": [
+          "Проектирование механических конструкций, механизмов и комплектующих изделий.",
+          "Разработка испытательного оборудования."
+        ]
+      }
+    ]
+  }
+]
+
 useHead({
-  title: 'Центр разработки технических средств химического контроля - ГосНИИХиманалит',
-  meta: [
-    { 
-      name: 'description', 
-      content: 'ЦРТСХК ГосНИИХиманалит: разработка приборов и систем РХБЗ контроля, электроники, ПО, конструкций' 
-    }
-  ]
+  title: 'Центр разработки технических средств химического контроля — ГосНИИхиманалит',
+  meta: [{
+    name: 'description',
+    content: 'ЦРТСХК АО «ГосНИИхиманалит»: научно-технические и инженерные возможности, разработка приборов, электроники, программного обеспечения, систем связи и управления.'
+  }]
 })
 </script>
 
@@ -158,278 +178,205 @@ useHead({
   padding: 0 20px;
 }
 
-/* Хлебные крошки */
 .breadcrumb {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 2rem;
   font-size: 14px;
-  flex-wrap: wrap;
 }
+.breadcrumb a { color: #103d33; text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+.separator { color: #9ca3af; }
+.current { color: #62685f; }
 
-.breadcrumb a {
-  color: #103d33;
-  text-decoration: none;
-}
-
-.breadcrumb a:hover {
-  text-decoration: underline;
-}
-
-.separator {
-  color: #9ca3af;
-}
-
-.current {
-  color: #6b7280;
-}
-
-/* Заголовок */
 .page-header {
   text-align: center;
   margin-bottom: 2rem;
 }
 
 .page-title {
+  color: #103d33;
   font-size: 2rem;
   font-weight: 700;
-  color: #103d33;
   line-height: 1.3;
 }
 
-/* Вводный блок */
-.intro-card {
-  background: linear-gradient(135deg, #103d33 0%, #0b2f27 100%);
-  color: #fff;
-  border-radius: 12px;
-  padding: 2rem;
-  margin-bottom: 2rem;
-  font-size: 1.1rem;
-  line-height: 1.7;
+.promo-banner {
+  width: 100%;
+  margin: 0 auto 2rem;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 5px 16px rgba(16, 61, 51, .11);
+}
+.promo-image {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-/* Секции */
-.section-title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #103d33;
-  margin: 2.5rem 0 1.5rem;
-  padding-bottom: 0.5rem;
-  /*border-bottom: 3px solid #103d33;*/
+.about-card {
+  background: #fbfaf5;
+  border: 1px solid #d9d5c6;
+  border-top: 3px solid #103d33;
+  border-radius: 5px;
+  padding: 0 25px;
+  margin-bottom: 2rem;
+}
+
+.about-section {
+  padding: 22px 0;
+}
+
+.about-section + .about-section {
+  border-top: 1px solid #dfdac9;
 }
 
 .section-subtitle {
+  margin: 0 0 12px;
+  color: #103d33;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.about-section p, .standards-note p {
+  margin: 0 0 12px;
+  color: #37433b;
+  font-size: 1rem;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.about-section p:last-child, .standards-note p:last-child { margin-bottom: 0; }
+
+.competencies-section {
+  margin: 2.4rem 0 0;
+}
+
+.section-title {
+  margin: 0 0 1.2rem;
+  padding-bottom: .65rem;
+  border-bottom: 1px solid #b5a888;
+  color: #103d33;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.competency-group {
+  margin-bottom: 1.65rem;
+}
+
+.group-title {
+  margin: 0 0 12px;
+  color: #103d33;
   font-size: 1.25rem;
   font-weight: 600;
-  color: #103d33;
-  margin-bottom: 1rem;
+  line-height: 1.4;
 }
 
-.info-card {
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-left: 4px solid #103d33;
-  border-radius: 8px;
-  padding: 1.5rem;
-  margin-bottom: 1.5rem;
-}
-
-.info-card p {
-  color: #4b5563;
-  line-height: 1.8;
-  margin-bottom: 1rem;
-}
-
-.info-card p:last-child {
-  margin-bottom: 0;
-}
-
-/* Компетенции */
 .competencies {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 25px;
-  margin-bottom: 2rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
 }
 
 .competency-card {
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  padding: 1.5rem;
-  transition: all 0.3s;
+  min-width: 0;
+  grid-column: span 3;
+  background: #fbfaf5;
+  border: 1px solid #d8d5c7;
+  border-top: 2px solid #103d33;
+  border-radius: 5px;
+  padding: 18px 19px;
+  overflow-wrap: break-word;
 }
 
-.competency-card:hover {
-  box-shadow: 0 10px 30px rgba(16, 61, 51, 0.1);
-  border-color: #103d33;
+/* Первые два направления имеют более подробные перечни.
+   Три оставшихся карточки первого раздела располагаются в одном ряду. */
+.equipment-grid .competency-card:nth-child(n + 3) {
+  grid-column: span 2;
 }
 
 .competency-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 1.15rem;
-  font-weight: 700;
+  margin: 0 0 10px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #e1dfd3;
   color: #103d33;
-  margin-bottom: 1rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 2px solid #f0f5f0;
+  font-size: 1.075rem;
+  line-height: 1.38;
+  font-weight: 600;
 }
 
 .competency-list {
   list-style: none;
   padding: 0;
+  margin: 0;
 }
 
 .competency-list li {
   position: relative;
-  padding: 0.5rem 0 0.5rem 1.5rem;
-  color: #4b5563;
-  line-height: 1.6;
-  font-size: 0.925rem;
-  border-bottom: 1px solid #f5f5f5;
-}
-
-.competency-list li:last-child {
-  border-bottom: none;
+  padding: 5px 0 5px 14px;
+  color: #414b42;
+  font-size: .925rem;
+  line-height: 1.62;
 }
 
 .competency-list li::before {
-  content: '▸';
+  content: '';
   position: absolute;
-  left: 0;
-  color: #103d33;
-  font-weight: bold;
-  font-size: 1rem;
+  top: 14px;
+  left: 1px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #407263;
 }
 
-/* Направления деятельности */
-.activities-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-bottom: 2rem;
-}
-
-.activity-item {
-  background: #f0f5f0;
-  border-radius: 12px;
-  padding: 1.5rem;
-  text-align: center;
-  transition: all 0.3s;
-}
-
-.activity-item:hover {
-  background: #e0efe0;
-  transform: translateY(-3px);
-}
-
-.activity-item p {
-  color: #333;
-  font-size: 0.925rem;
-  line-height: 1.5;
-  margin: 0;
-}
-
-/* Работы */
-.works-list {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.works-list li {
-  position: relative;
-  padding: 0.5rem 0 0.5rem 1.5rem;
-  color: #4b5563;
-  line-height: 1.6;
-}
-
-.works-list li::before {
-  content: '✓';
-  position: absolute;
-  left: 0;
-  color: #103d33;
-  font-weight: bold;
-  font-size: 1.1rem;
-}
-
-/* Стандарты */
 .standards-note {
-  background: #f0f5f0;
+  margin-top: 1.8rem;
+  padding: 18px 23px;
+  background: #e6e9dc;
+  border: 1px solid #d0d5c6;
   border-left: 4px solid #103d33;
-  border-radius: 8px;
-  padding: 1.25rem 1.5rem;
-  margin-top: 2rem;
+  border-radius: 5px;
 }
 
-.standards-note p {
-  color: #333;
-  margin: 0;
-  line-height: 1.6;
+.standards-note .section-subtitle {
+  margin-bottom: 8px;
 }
 
-.standards-note strong {
-  color: #103d33;
-}
-
-/* Промо-баннер */
-.promo-banner {
-  width: 100%;
-  margin: 0 auto 2rem;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 8px 24px rgba(16, 61, 51, 0.15);
-}
-
-.promo-image {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-@media (max-width: 768px) {
-  .promo-banner {
-    border-radius: 8px;
-    margin-bottom: 1.25rem;
-  }
-}
-
-/* Адаптив */
-@media (max-width: 1024px) {
-  .activities-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (max-width: 768px) {
-  .page-title {
-    font-size: 1.5rem;
-  }
-  
+@media (max-width: 960px) {
   .competencies {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  
-  .activities-grid {
-    grid-template-columns: 1fr;
+  .competency-card,
+  .equipment-grid .competency-card:nth-child(n + 3) {
+    grid-column: span 1;
   }
-  
-  .works-list {
-    grid-template-columns: 1fr;
-  }
-  
-  .section-title {
-    font-size: 1.25rem;
-  }
-  
-  .intro-card {
-    padding: 1.5rem;
-    font-size: 1rem;
-  }
+}
+
+@media (max-width: 768px) {
+  .kb-page { padding: 1.25rem 0 2rem; }
+  .container { padding: 0 14px; }
+  .breadcrumb { margin-bottom: 1.25rem; font-size: 13px; }
+  .page-header { margin-bottom: 1.25rem; }
+  .page-title { font-size: 1.55rem; }
+  .promo-banner { margin-bottom: 1.25rem; }
+  .about-card { padding: 0 15px; }
+  .about-section { padding: 17px 0; }
+  .section-subtitle { font-size: 1.18rem; }
+  .about-section p, .standards-note p { font-size: .96rem; line-height: 1.65; }
+  .competencies-section { margin-top: 1.7rem; }
+  .section-title { font-size: 1.5rem; }
+  .group-title { font-size: 1.15rem; }
+  .competency-card { padding: 14px; }
+  .standards-note { padding: 15px; }
+}
+
+@media (max-width: 600px) {
+  .competencies { grid-template-columns: minmax(0, 1fr); gap: 10px; }
 }
 </style>

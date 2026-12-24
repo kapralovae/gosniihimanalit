@@ -38,3 +38,7 @@ public/models/
 # Бэкапы
 *.bak
 *.bak-*
+
+# Runtime cache for 3D model previews
+/data/.model-preview-cache.json
+/data/.model-preview.lock
