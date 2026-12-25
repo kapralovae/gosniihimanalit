@@ -10,35 +10,49 @@
       </nav>
 
       <div class="page-header">
+        <div class="center-logo">
+          <img
+            src="/images/crtshk-logo.svg"
+            alt="Эмблема ЦРТСХК"
+            class="center-logo-image"
+            width="343"
+            height="439"
+            decoding="async"
+          />
+        </div>
         <h1 class="page-title">Центр разработки технических средств химического контроля (ЦРТСХК)</h1>
       </div>
+
+      <section class="about-overview" aria-labelledby="about-title-1">
+        <h2 id="about-title-1" class="section-title">О центре</h2>
+        <div class="about-grid">
+          <div class="competency-card about-intro">
+            <p>Центр разработки технических средств химического контроля (ЦРТСХК) АО «ГосНИИхиманалит» объединяет учёных, преподавателей университетов, инженеров-конструкторов, разработчиков электронной аппаратуры, специалистов в области системного и прикладного программирования, инженеров-технологов и технических писателей.</p>
+          </div>
+          <section class="competency-card" aria-labelledby="about-title-2">
+            <h3 id="about-title-2" class="competency-title">Научно-технические и инженерные возможности</h3>
+            <p>Объединение специалистов различных профилей под единым опытным научно-техническим руководством позволяет осуществлять комплексную разработку изделий — от постановки задачи и проведения исследований до создания опытных образцов, их испытаний и подготовки к серийному производству.</p>
+            <p>Инженерные компетенции Центра охватывают аналоговую, цифровую и силовую электронику, микропроцессорную технику, разработку устройств на базе программируемых логических интегральных схем, оптоэлектронику, точную механику, электромеханику, измерительную технику, системы связи и управления, встроенное, системное и прикладное программное обеспечение.</p>
+            <p>Для решения задач, требующих специальных знаний и компетенций, к разработкам привлекаются учёные и профильные специалисты высших учебных заведений.</p>
+          </section>
+          <section class="competency-card" aria-labelledby="about-title-3">
+            <h3 id="about-title-3" class="competency-title">Коллектив и преемственность поколений</h3>
+            <p>Особое внимание в ЦРТСХК уделяется сохранению и развитию отечественных научных и инженерных традиций, преемственности поколений, подготовке и профессиональному становлению молодых специалистов.</p>
+            <p>Центр поддерживает тесные связи с ведущими техническими вузами Санкт-Петербурга. На базе Центра студенты проходят практическую подготовку, а некоторые из них уже в период обучения начинают свою трудовую деятельность и принимают непосредственное участие в научно-исследовательских и опытно-конструкторских работах.</p>
+            <p>Совместная работа опытных специалистов, молодых инженеров и студентов способствует передаче накопленных знаний и опыта, развитию самостоятельного технического мышления и формированию современной инженерной культуры. Она воспитывает чувство причастности к большому и важному делу.</p>
+            <p>В коллективе особенно ценятся творческая инициатива, самостоятельность мышления, профессиональная добросовестность, взаимное уважение, готовность учиться и делиться знаниями. Доброжелательная, тёплая рабочая атмосфера, современное техническое оснащение и рациональная организация труда создают благоприятные условия для раскрытия творческого потенциала каждого сотрудника.</p>
+          </section>
+        </div>
+      </section>
 
       <div class="promo-banner">
         <img
           src="/images/crtshk.webp"
           alt="ЦРТСХК — Центр разработки технических средств химического контроля"
           class="promo-image"
+          loading="lazy"
+          decoding="async"
         />
-      </div>
-
-      <div class="about-card">
-        <section class="about-section" aria-labelledby="about-title-1">
-          <h2 id="about-title-1" class="section-subtitle">О центре</h2>
-          <p>Центр разработки технических средств химического контроля (ЦРТСХК) АО «ГосНИИхиманалит» объединяет учёных, преподавателей университетов, инженеров-конструкторов, разработчиков электронной аппаратуры, специалистов в области системного и прикладного программирования, инженеров-технологов и технических писателей.</p>
-        </section>
-        <section class="about-section" aria-labelledby="about-title-2">
-          <h2 id="about-title-2" class="section-subtitle">Научно-технические и инженерные возможности</h2>
-          <p>Объединение специалистов различных профилей под единым опытным научно-техническим руководством позволяет осуществлять комплексную разработку изделий — от постановки задачи и проведения исследований до создания опытных образцов, их испытаний и подготовки к серийному производству.</p>
-          <p>Инженерные компетенции Центра охватывают аналоговую, цифровую и силовую электронику, микропроцессорную технику, разработку устройств на базе программируемых логических интегральных схем, оптоэлектронику, точную механику, электромеханику, измерительную технику, системы связи и управления, встроенное, системное и прикладное программное обеспечение.</p>
-          <p>Для решения задач, требующих специальных знаний и компетенций, к разработкам привлекаются учёные и профильные специалисты высших учебных заведений.</p>
-        </section>
-        <section class="about-section" aria-labelledby="about-title-3">
-          <h2 id="about-title-3" class="section-subtitle">Коллектив и преемственность поколений</h2>
-          <p>Особое внимание в ЦРТСХК уделяется сохранению и развитию отечественных научных и инженерных традиций, преемственности поколений, подготовке и профессиональному становлению молодых специалистов.</p>
-          <p>Центр поддерживает тесные связи с ведущими техническими вузами Санкт-Петербурга. На базе Центра студенты проходят практическую подготовку, а некоторые из них уже в период обучения начинают свою трудовую деятельность и принимают непосредственное участие в научно-исследовательских и опытно-конструкторских работах.</p>
-          <p>Совместная работа опытных специалистов, молодых инженеров и студентов способствует передаче накопленных знаний и опыта, развитию самостоятельного технического мышления и формированию современной инженерной культуры. Она воспитывает чувство причастности к большому и важному делу.</p>
-          <p>В коллективе особенно ценятся творческая инициатива, самостоятельность мышления, профессиональная добросовестность, взаимное уважение, готовность учиться и делиться знаниями. Доброжелательная, тёплая рабочая атмосфера, современное техническое оснащение и рациональная организация труда создают благоприятные условия для раскрытия творческого потенциала каждого сотрудника.</p>
-        </section>
       </div>
 
       <section class="competencies-section" aria-labelledby="competencies-title">
@@ -203,6 +217,20 @@ useHead({
   line-height: 1.3;
 }
 
+.center-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 2rem;
+}
+.center-logo-image {
+  display: block;
+  width: min(240px, 62vw);
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
 .promo-banner {
   width: 100%;
   margin: 0 auto 2rem;
@@ -216,21 +244,19 @@ useHead({
   height: auto;
 }
 
-.about-card {
-  background: #fbfaf5;
-  border: 1px solid #d9d5c6;
-  border-top: 3px solid #103d33;
-  border-radius: 5px;
-  padding: 0 25px;
+.about-overview {
   margin-bottom: 2rem;
 }
-
-.about-section {
-  padding: 22px 0;
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
-
-.about-section + .about-section {
-  border-top: 1px solid #dfdac9;
+.about-grid > .competency-card {
+  grid-column: span 1;
+}
+.about-grid > .about-intro {
+  grid-column: 1 / -1;
 }
 
 .section-subtitle {
@@ -241,14 +267,14 @@ useHead({
   line-height: 1.35;
 }
 
-.about-section p, .standards-note p {
+.about-overview p, .standards-note p {
   margin: 0 0 12px;
   color: #37433b;
   font-size: 1rem;
   line-height: 1.75;
   overflow-wrap: break-word;
 }
-.about-section p:last-child, .standards-note p:last-child { margin-bottom: 0; }
+.about-overview p:last-child, .standards-note p:last-child { margin-bottom: 0; }
 
 .competencies-section {
   margin: 2.4rem 0 0;
@@ -365,10 +391,12 @@ useHead({
   .page-header { margin-bottom: 1.25rem; }
   .page-title { font-size: 1.55rem; }
   .promo-banner { margin-bottom: 1.25rem; }
-  .about-card { padding: 0 15px; }
-  .about-section { padding: 17px 0; }
+  .center-logo { margin-bottom: 1.25rem; }
+  .center-logo-image { width: min(195px, 60vw); }
+  .about-overview { margin-bottom: 1.25rem; }
+  .about-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .section-subtitle { font-size: 1.18rem; }
-  .about-section p, .standards-note p { font-size: .96rem; line-height: 1.65; }
+  .about-overview p, .standards-note p { font-size: .96rem; line-height: 1.65; }
   .competencies-section { margin-top: 1.7rem; }
   .section-title { font-size: 1.5rem; }
   .group-title { font-size: 1.15rem; }
@@ -379,4 +407,40 @@ useHead({
 @media (max-width: 600px) {
   .competencies { grid-template-columns: minmax(0, 1fr); gap: 10px; }
 }
+
+/* Компактная шапка ЦРТСХК */
+.page-header {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  text-align: left;
+}
+
+.page-header .center-logo {
+  margin: 0;
+}
+
+.page-header .center-logo-image {
+  width: 100%;
+  height: auto;
+}
+
+.page-header .page-title {
+  margin: 0;
+  transform: translateY(10px);
+}
+
+@media (max-width: 768px) {
+  .page-header {
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .page-header .page-title {
+    font-size: clamp(1.05rem, 3.8vw, 1.35rem);
+    transform: translateY(4px);
+  }
+}
+
 </style>
